@@ -38,7 +38,7 @@ ATOM Window::MyRegisterClass()
     wcex.cbClsExtra = 0;
     wcex.cbWndExtra = 0;
     wcex.hInstance = m_hInst;
-    wcex.hIcon = LoadIcon(m_hInst, MAKEINTRESOURCE(IDI_MY202621WINAPIFRAMEWORK));
+    wcex.hIcon = LoadIcon(m_hInst, MAKEINTRESOURCE(IDI_MY261026WIN32PROJECT));
     wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
     wcex.hbrBackground = (HBRUSH)::GetStockObject(WHITE_BRUSH);
     wcex.lpszMenuName = nullptr;
