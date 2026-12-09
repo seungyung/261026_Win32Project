@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "TitleScene.h"
 #include "SceneManager.h"
+#include "MapManager.h"
 void TitleScene::Init()
 {
 }
@@ -8,7 +9,9 @@ void TitleScene::Init()
 void TitleScene::OnUpdate()
 {
 	if (GET_KEYDOWN(Key::ENTER))
-		GET_SINGLE(SceneManager)->LoadScene(L"Game");
+	{
+		GET_SINGLE(MapManager)->StartRun();
+	}
 }
 
 void TitleScene::OnRender(HDC hdc)

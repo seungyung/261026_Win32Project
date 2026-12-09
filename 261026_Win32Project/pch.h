@@ -18,6 +18,7 @@
 #include<crtdbg.h>
 #include<filesystem>
 #include<functional>
+#include <random>
 namespace fs = std::filesystem;
 
 #ifdef _DEBUG
@@ -33,6 +34,7 @@ using std::wstring;
 // 99. Headers(My Header)
 #include "Defines.h"
 #include "Vec2.h"
+#include "Ease.h"
 #include "Utils.h"
 #include "Time.h"
 #include "Input.h"

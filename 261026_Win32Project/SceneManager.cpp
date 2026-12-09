@@ -2,11 +2,17 @@
 #include "SceneManager.h"
 #include "GameScene.h"
 #include "TitleScene.h"
+#include "RewardScene.h"
+#include "EventScene.h"
+#include "RestScene.h"
 #include "CollisionManager.h"
 void SceneManager::Init()
 {
 	RegisterScene<GameScene>(L"Game");
 	RegisterScene<TitleScene>(L"Title");
+	RegisterScene<RewardScene>(L"Reward");
+	RegisterScene<EventScene>(L"Event");
+	RegisterScene<RestScene>(L"Rest");
 
 	LoadScene(L"Title");
 }

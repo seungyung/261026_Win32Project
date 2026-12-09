@@ -38,6 +38,8 @@ bool Core::Init(HWND hWnd)
 	m_hDC = ::GetDC(m_hWnd);
 	::SetStretchBltMode(m_hDC, COLORONCOLOR);
 
+	srand(static_cast<unsigned int>(time(nullptr)));
+
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
 	GET_SINGLE(SceneManager)->Init();
@@ -65,12 +67,19 @@ void Core::ReleaseBackBuffer()
 
 	::DeleteDC(m_hBackDC);
 	::DeleteObject(m_hBackBit);
+
+	::DeleteDC(m_hHighBackDC);
+	::DeleteObject(m_hHighBackBit);
 }
 void Core::CreateBackBuffer()
 {
 	m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
 	m_hBackDC = ::CreateCompatibleDC(m_hDC);
 	::SelectObject(m_hBackDC, m_hBackBit);
+
+	m_hHighBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE);
+	m_hHighBackDC = ::CreateCompatibleDC(m_hDC);
+	::SelectObject(m_hHighBackDC, m_hHighBackBit);
 
 	m_hTempBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
 	m_hTempDC = ::CreateCompatibleDC(m_hDC);
@@ -92,6 +101,12 @@ void Core::MainRender()
 {
 	//::SetWindowPos();
 	//::MoveWindow();
+	Scene* curScene = GET_SINGLE(SceneManager)->GetCurScene();
+	if (curScene != nullptr && curScene->IsHighResolution())
+	{
+		MainRenderHighResolution();
+		return;
+	}
 	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
 	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
@@ -115,6 +130,22 @@ void Core::MainRender()
 
 
 
+
+void Core::MainRenderHighResolution()
+{
+	// 논리 좌표(WINDOW_WIDTH x WINDOW_HEIGHT)를 창 크기로 매핑해서 그대로 그림
+	::SetMapMode(m_hHighBackDC, MM_ANISOTROPIC);
+	::SetWindowExtEx(m_hHighBackDC, WINDOW_WIDTH, WINDOW_HEIGHT, nullptr);
+	::SetViewportExtEx(m_hHighBackDC, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE, nullptr);
+
+	::PatBlt(m_hHighBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS);
+	GET_SINGLE(SceneManager)->Render(m_hHighBackDC);
+
+	// 복사할 때는 매핑 없이 픽셀 그대로
+	::SetMapMode(m_hHighBackDC, MM_TEXT);
+	::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
+		m_hHighBackDC, 0, 0, SRCCOPY);
+}
 
 void Core::GameLoop()
 {

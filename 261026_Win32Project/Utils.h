@@ -49,6 +49,53 @@ namespace Utils
 		::SetTextColor(hdc, color);		
 		::DrawText(hdc, text.c_str(), text.length(), &rt, format);
 	}
+	// 글자 - 크기 / 굵기 지정
+	inline void DrawTextFont(HDC hdc, Vec2 pos, Vec2 size,
+		const wstring& text, COLORREF color, int fontHeight,
+		int weight = FW_NORMAL,
+		UINT format = DT_CENTER | DT_VCENTER | DT_SINGLELINE)
+	{
+		HFONT hFont = ::CreateFontW(-fontHeight, 0, 0, 0, weight, FALSE, FALSE, FALSE,
+			DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+			NONANTIALIASED_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"DungGeunMo");
+		HFONT hOldFont = (HFONT)::SelectObject(hdc, hFont);
+		RECT rt = MakeRect(pos, size);
+		::SetBkMode(hdc, TRANSPARENT);
+		::SetTextColor(hdc, color);
+		::DrawText(hdc, text.c_str(), (int)text.length(), &rt, format);
+		::SelectObject(hdc, hOldFont);
+		::DeleteObject(hFont);
+	}
+	// 글자 - 외곽선 포함
+	inline void DrawTextOutline(HDC hdc, Vec2 pos, Vec2 size,
+		const wstring& text, COLORREF color, COLORREF outlineColor,
+		int fontHeight, int weight = FW_BOLD,
+		UINT format = DT_CENTER | DT_VCENTER | DT_SINGLELINE)
+	{
+		HFONT hFont = ::CreateFontW(-fontHeight, 0, 0, 0, weight, FALSE, FALSE, FALSE,
+			DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+			NONANTIALIASED_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"DungGeunMo");
+		HFONT hOldFont = (HFONT)::SelectObject(hdc, hFont);
+		::SetBkMode(hdc, TRANSPARENT);
+
+		RECT base = MakeRect(pos, size);
+		::SetTextColor(hdc, outlineColor);
+		for (int dy = -1; dy <= 1; ++dy)
+		{
+			for (int dx = -1; dx <= 1; ++dx)
+			{
+				if (dx == 0 && dy == 0)
+					continue;
+				RECT rt = { base.left + dx, base.top + dy, base.right + dx, base.bottom + dy };
+				::DrawText(hdc, text.c_str(), (int)text.length(), &rt, format);
+			}
+		}
+		::SetTextColor(hdc, color);
+		::DrawText(hdc, text.c_str(), (int)text.length(), &base, format);
+
+		::SelectObject(hdc, hOldFont);
+		::DeleteObject(hFont);
+	}
 	// todo
 	void DrawTexture(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size);
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, float deg);

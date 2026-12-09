@@ -27,3 +27,19 @@ enum class FontType
 {
 
 };
+
+enum class StageType
+{
+	Battle,
+	Reward,
+	Event,
+	Rest,
+	MiniBoss,
+	Boss
+};
+
+enum class CycleType
+{
+	Normal,	
+	Final	
+};

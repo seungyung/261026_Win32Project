@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "ResourceManager.h"
 
 bool ResourceManager::Init()
@@ -9,6 +9,7 @@ bool ResourceManager::Init()
 	m_resPath = parentPath.parent_path() / L"build" / L"Resource";
 	if(!fs::exists(m_resPath))
 		return false;
+	RegisterFonts();
 	RegisterTextures();
 	RegisterBrushes();
 	RegisterPens();
@@ -26,8 +27,21 @@ void ResourceManager::RegisterPens()
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
 }
 
+void ResourceManager::RegisterFonts()
+{
+	// 시스템에 설치하지 않고 이 프로세스에서만 쓰도록 등록
+	m_fontPath = m_resPath / L"Font" / L"DungGeunMo.ttf";
+	::AddFontResourceExW(m_fontPath.c_str(), FR_PRIVATE, nullptr);
+}
+
+void ResourceManager::ReleaseFonts()
+{
+	::RemoveFontResourceExW(m_fontPath.c_str(), FR_PRIVATE, nullptr);
+}
+
 void ResourceManager::Release()
 {
+	ReleaseFonts();
 	for (int i = 0; i < (int)PenType::END; ++i)
 	{
 		::DeleteObject(m_pens[i]);
@@ -54,6 +68,13 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Player_m", L"Texture\\water_player_m.bmp");
 	LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
 	LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
+
+	// 보상 / 사건 / 휴식 방 그림
+	LoadTexture(L"Chest_closed", L"Texture\\chest_closed.bmp");
+	LoadTexture(L"Chest_open", L"Texture\\chest_open.bmp");
+	LoadTexture(L"Campfire_0", L"Texture\\campfire_0.bmp");
+	LoadTexture(L"Campfire_1", L"Texture\\campfire_1.bmp");
+	LoadTexture(L"Heart", L"Texture\\heart.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

@@ -65,8 +65,17 @@
     <Filter Include="Game\KDS\Scene">
       <UniqueIdentifier>{fbd64193-8e1a-4e62-9598-1179d7461870}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\KDS\UI">
+      <UniqueIdentifier>{6a99eac3-a2ba-45d4-bc23-3f2f2707abfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KDS\MapSystem">
+      <UniqueIdentifier>{479e37b4-0a39-41d5-86d5-0599826de392}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Engine\02. Manager</Filter>
+    </ClInclude>
     <ClInclude Include="261026_Win32Project.h">
       <Filter>Default</Filter>
     </ClInclude>
@@ -107,9 +116,6 @@
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="SceneManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="SoundManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="Time.h">
@@ -172,6 +178,33 @@
     <ClInclude Include="Utils.h">
       <Filter>Engine\08. Module</Filter>
     </ClInclude>
+    <ClInclude Include="EventScene.h">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="RestScene.h">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="StageUI.h">
+      <Filter>Game\KDS\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="RewardScene.h">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Ease.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="ContentLibrary.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MapData.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MapGenerator.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="261026_Win32Project.rc">
@@ -187,6 +220,9 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>Engine\99. Headers</Filter>
     </ClCompile>
@@ -209,9 +245,6 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="SoundManager.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="Time.cpp">
@@ -273,6 +306,27 @@
     </ClCompile>
     <ClCompile Include="Utils.cpp">
       <Filter>Engine\08. Module</Filter>
+    </ClCompile>
+    <ClCompile Include="EventScene.cpp">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="RestScene.cpp">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="StageUI.cpp">
+      <Filter>Game\KDS\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="RewardScene.cpp">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="ContentLibrary.cpp">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="MapGenerator.cpp">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>Game\KDS\MapSystem</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

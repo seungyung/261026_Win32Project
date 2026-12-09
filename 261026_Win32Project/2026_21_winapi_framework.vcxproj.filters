@@ -58,6 +58,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Engine\02. Manager</Filter>
+    </ClInclude>
     <ClInclude Include="2026_21_winapi_framework.h">
       <Filter>Default</Filter>
     </ClInclude>
@@ -160,9 +163,6 @@
     <ClInclude Include="Rigidbody.h">
       <Filter>Engine\06. Component\Physics</Filter>
     </ClInclude>
-    <ClInclude Include="SoundManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -178,6 +178,9 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>Engine\01. Core</Filter>
     </ClCompile>
@@ -260,9 +263,6 @@
       <Filter>Engine\06. Component\Physics</Filter>
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="SoundManager.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
   </ItemGroup>

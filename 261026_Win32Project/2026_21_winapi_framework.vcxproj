@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -157,6 +157,10 @@
     <ClInclude Include="Formation.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="RewardScene.h" />
+    <ClInclude Include="StageUI.h" />
+    <ClInclude Include="EventScene.h" />
+    <ClInclude Include="RestScene.h" />
     <ClInclude Include="GDISelector.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Object.h" />
@@ -174,6 +178,7 @@
     <ClInclude Include="Time.h" />
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="Utils.h" />
+    <ClInclude Include="Ease.h" />
     <ClInclude Include="Vec2.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
@@ -190,6 +195,10 @@
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Formation.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="RewardScene.cpp" />
+    <ClCompile Include="StageUI.cpp" />
+    <ClCompile Include="EventScene.cpp" />
+    <ClCompile Include="RestScene.cpp" />
     <ClCompile Include="GDISelector.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="main.cpp" />
