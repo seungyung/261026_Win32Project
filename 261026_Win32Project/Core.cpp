@@ -40,6 +40,8 @@ bool Core::Init(HWND hWnd)
 
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
+	// 사운드 경로가 ResourceManager의 리소스 경로를 쓰므로 그 다음에 초기화
+	GET_SINGLE(SoundManager)->Init();
 	GET_SINGLE(SceneManager)->Init();
 	CreateBackBuffer();
 	return true;
@@ -48,6 +50,7 @@ void Core::CleanUp()
 {
 	//m_gameScene.Release();
 	GET_SINGLE(SceneManager)->Release();
+	GET_SINGLE(SoundManager)->Release();
 	GET_SINGLE(ResourceManager)->Release();
 	ReleaseBackBuffer();
 	::ReleaseDC(m_hSubWnd, m_hSubDC);
@@ -92,7 +95,7 @@ void Core::MainRender()
 {
 	//::SetWindowPos();
 	//::MoveWindow();
-	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
+	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, BLACKNESS); // 값 채울때
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
 	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
 	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,

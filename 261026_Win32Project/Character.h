@@ -1,0 +1,25 @@
+#pragma once
+#include "Object.h"
+
+class Character : public Object
+{
+public:
+	Character()
+	{
+		m_hp = 20;
+	}
+	virtual ~Character() = default;
+public:
+	//나중에 stat 시스템을 만들면 게터들 활용할 듯
+	int GetHp() const { return m_hp; }
+	int GetMaxHp() const { return DEFAULT_MAXHP; }
+	int GetAtk() const { return DEFAULT_ATK; }
+	int GetDef() const { return DEFAULT_DEF; }
+	bool IsDead() const { return m_hp <= 0; }
+protected:
+	static constexpr int DEFAULT_ATK = 10;
+	static constexpr int DEFAULT_MAXHP = 20;
+	static constexpr int DEFAULT_DEF = 1;
+private:
+	int m_hp = 20;
+};

@@ -1,5 +1,7 @@
 ﻿#pragma once
+#include "pch.h"
 #include "Scene.h"
+
 class TitleScene : public Scene
 {
 public:

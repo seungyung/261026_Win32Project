@@ -5,25 +5,39 @@ enum class Layer
 	Default,
 	Enemy,
 	Player,
-	PlayerBullet,
-	EnemyBullet,
+	Bullet,
 	Effect,
-	END
+	UI,
+	END,
 };
 
 enum class BrushType
 {
-	Hollow,
+	Red,
+	DarkRed,
+	Yellow,
+	Green,
 	Pink,
+	White,
+	Gray,
+	Hollow,
 	END
 };
 enum class PenType
 {
-	Green,
 	Red,
+	DarkRed,
+	Yellow,
+	Green,
+	White1,
+	White2,
+	White3,
+	Gray,
 	END
 };
 enum class FontType
 {
-
+	TITLE,
+	SUBTITLE,
+	END
 };

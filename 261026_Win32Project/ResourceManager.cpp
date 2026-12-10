@@ -12,30 +12,67 @@ bool ResourceManager::Init()
 	RegisterTextures();
 	RegisterBrushes();
 	RegisterPens();
+	RegisterFonts();
 	return true;
 }
 void ResourceManager::RegisterBrushes()
 {
-	m_brushes[(int)BrushType::Pink] = ::CreateSolidBrush(RGB(255, 0, 255));
 	m_brushes[(int)BrushType::Hollow] = (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
+	m_brushes[(int)BrushType::Pink] = ::CreateSolidBrush(RGB(255, 0, 255));
+	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(255, 255, 255));
+	m_brushes[(int)BrushType::Gray] = ::CreateSolidBrush(RGB(120, 120, 120));
+	m_brushes[(int)BrushType::Green] = ::CreateSolidBrush(RGB(40, 200, 80));
+	m_brushes[(int)BrushType::DarkRed] = ::CreateSolidBrush(RGB(120, 0, 0));
+	m_brushes[(int)BrushType::Yellow] = ::CreateSolidBrush(RGB(255, 220, 0));
+	m_brushes[(int)BrushType::Red] = ::CreateSolidBrush(RGB(255, 40, 40));
 }
 
 void ResourceManager::RegisterPens()
 {
-	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
-	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
+	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 40, 40));
+	m_pens[(int)PenType::DarkRed] = ::CreatePen(PS_SOLID, 1, RGB(120, 0, 0));
+	m_pens[(int)PenType::Yellow] = ::CreatePen(PS_SOLID, 1, RGB(255, 220, 0));
+	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(40, 200, 80));
+	m_pens[(int)PenType::White1] = ::CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
+	m_pens[(int)PenType::White2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 255));
+	m_pens[(int)PenType::White3] = ::CreatePen(PS_SOLID, 3, RGB(255, 255, 255));
+	m_pens[(int)PenType::Gray] = ::CreatePen(PS_SOLID, 1, RGB(120, 120, 120));
+}
+
+void ResourceManager::RegisterFonts()
+{
+	//HFONT CreateFontW(
+	//	int     cHeight,          // 1  높이
+	//	int     cWidth,           // 2  폭
+	//	int     cEscapement,      // 3  글줄 기울기 각도
+	//	int     cOrientation,     // 4  글자 하나하나의 각도
+	//	int     cWeight,          // 5  굵기
+	//	DWORD   bItalic,          // 6  기울임
+	//	DWORD   bUnderline,       // 7  밑줄
+	//	DWORD   bStrikeOut,       // 8  취소선
+	//	DWORD   iCharSet,         // 9  문자 집합
+	//	DWORD   iOutPrecision,    // 10 출력 정밀도
+	//	DWORD   iClipPrecision,   // 11 클리핑 정밀도
+	//	DWORD   iQuality,         // 12 렌더링 품질
+	//	DWORD   iPitchAndFamily,  // 13 고정폭 여부, 계열
+	//	LPCWSTR pszFaceName       // 14 폰트 이름
+	//);
+	m_fonts[(int)FontType::TITLE] = ::CreateFontW(32, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
+		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+		NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"맑은 고딕");
+	m_fonts[(int)FontType::SUBTITLE] = ::CreateFontW(16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+		NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"맑은 고딕");
 }
 
 void ResourceManager::Release()
 {
 	for (int i = 0; i < (int)PenType::END; ++i)
-	{
 		::DeleteObject(m_pens[i]);
-	}
 	for (int i = 1; i < (int)BrushType::END; ++i)
-	{
 		::DeleteObject(m_brushes[i]);
-	}
+	for (int i = 0; i < (int)FontType::END; ++i)
+		::DeleteObject(m_fonts[i]);
 
 	m_textures.clear();
 }

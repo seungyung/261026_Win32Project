@@ -7,9 +7,9 @@ constexpr float DegToRad(float deg) { return deg * (PI / 180.f); }
 constexpr float RadToDeg(float rad) { return rad * (180.f / PI); }
 struct Vec2
 {
-	Vec2() = default;
+	constexpr Vec2() = default;
 	template<Number X, Number Y>
-	Vec2(X x, Y y)
+	constexpr Vec2(X x, Y y)
 		: x((float)x)
 		, y((float)y)
 	{}

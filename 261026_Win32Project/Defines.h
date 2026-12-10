@@ -32,3 +32,12 @@ constexpr int WINDOW_WIDTH = TILE * 20;
 constexpr int WINDOW_HEIGHT = WINDOW_WIDTH * 9 / 16;
 constexpr int SCALE = 2;
 constexpr float FIXED_DT = 1.f / 60.f;
+
+//»ö ÁöÁ¤
+namespace Colors
+{
+	constexpr COLORREF White = RGB(255, 255, 255);
+	constexpr COLORREF Black = RGB(0, 0, 0);
+	constexpr COLORREF Gray = RGB(120, 120, 120);
+	constexpr COLORREF Red = RGB(255, 40, 40);
+}
