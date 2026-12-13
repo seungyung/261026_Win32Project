@@ -11,6 +11,7 @@ public:
 	Texture* GetTexture(const wstring& key) const;
 	HBRUSH GetBrush(BrushType type) const { return m_brushes[(int)type]; }
 	HPEN GetPen(PenType type) const { return m_pens[(int)type]; }
+	HFONT GetFont(FontType type) const { return m_fonts[(int)type]; }
 private:
 	void RegisterTextures();
 	void LoadTexture(const wstring& key, const wstring& path);
@@ -21,6 +22,7 @@ private:
 private:
 	HPEN m_pens[(int)PenType::END] = {};
 	HBRUSH m_brushes[(int)BrushType::END] = {};
+	HFONT m_fonts[(int)FontType::END] = {};
 	fs::path m_resPath;
 	fs::path m_fontPath;
 	std::unordered_map<wstring, std::unique_ptr<Texture>> m_textures;

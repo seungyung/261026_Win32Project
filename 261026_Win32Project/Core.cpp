@@ -42,6 +42,8 @@ bool Core::Init(HWND hWnd)
 
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
+	// 사운드 경로가 ResourceManager의 리소스 경로를 쓰므로 그 다음에 초기화
+	GET_SINGLE(SoundManager)->Init();
 	GET_SINGLE(SceneManager)->Init();
 	CreateBackBuffer();
 	return true;
@@ -50,6 +52,7 @@ void Core::CleanUp()
 {
 	//m_gameScene.Release();
 	GET_SINGLE(SceneManager)->Release();
+	GET_SINGLE(SoundManager)->Release();
 	GET_SINGLE(ResourceManager)->Release();
 	ReleaseBackBuffer();
 	::ReleaseDC(m_hSubWnd, m_hSubDC);

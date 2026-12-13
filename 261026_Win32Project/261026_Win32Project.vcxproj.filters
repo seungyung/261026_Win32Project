@@ -85,6 +85,35 @@
     <ClInclude Include="Resource.h">
       <Filter>Default</Filter>
     </ClInclude>
+    <Filter Include="Engine\03. Object\Teacher">
+      <UniqueIdentifier>{8d6d1949-67ce-400e-91d4-fd4a24684876}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\03. Object\Teacher\Effect">
+      <UniqueIdentifier>{4c8feac5-1b36-43f5-a642-3e3b082d532b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KSY\BattleScene">
+      <UniqueIdentifier>{0564be4e-35e3-4e75-8bc4-9627b2ce60b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KSY\Player">
+      <UniqueIdentifier>{02cd48f3-80c6-4715-a7eb-eb620ab32cda}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KSY\Enemy">
+      <UniqueIdentifier>{e4337b19-575a-464e-b423-b10485977d8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KSY\Player\ActionCommand">
+      <UniqueIdentifier>{8eae9c11-6dd7-43cd-91ef-78228f18856a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="261026_Win32Project.h">
+      <Filter>Default</Filter>
+    </ClInclude>
+    <ClInclude Include="framework.h">
+      <Filter>Default</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Default</Filter>
+    </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Default</Filter>
     </ClInclude>
@@ -118,6 +147,9 @@
     <ClInclude Include="SceneManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Engine\02. Manager</Filter>
+    </ClInclude>
     <ClInclude Include="Time.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
@@ -132,6 +164,7 @@
     </ClInclude>
     <ClInclude Include="Formation.h">
       <Filter>Engine\03. Object</Filter>
+      <Filter>Engine\03. Object\Teacher\Effect</Filter>
     </ClInclude>
     <ClInclude Include="Object.h">
       <Filter>Engine\03. Object</Filter>
@@ -204,6 +237,41 @@
     </ClInclude>
     <ClInclude Include="MapManager.h">
       <Filter>Game\KDS\MapSystem</Filter>
+    <ClInclude Include="MainBox.h">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="BattlePahse.h">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Formation.h">
+      <Filter>Engine\03. Object\Teacher</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Game\KSY\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="ActionCommand.h">
+      <Filter>Game\KSY\Player\ActionCommand</Filter>
+    </ClInclude>
+    <ClInclude Include="TimingBar.h">
+      <Filter>Game\KSY\Player\ActionCommand</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleScene.h">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Character.h">
+      <Filter>Game\KSY</Filter>
+    </ClInclude>
+    <ClInclude Include="TestEnemy.h">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleSettings.h">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="HealthBar.h">
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -247,6 +315,9 @@
     <ClCompile Include="SceneManager.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
     <ClCompile Include="Time.cpp">
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
@@ -261,6 +332,7 @@
     </ClCompile>
     <ClCompile Include="Formation.cpp">
       <Filter>Engine\03. Object</Filter>
+      <Filter>Engine\03. Object\Teacher\Effect</Filter>
     </ClCompile>
     <ClCompile Include="Object.cpp">
       <Filter>Engine\03. Object</Filter>
@@ -327,6 +399,35 @@
     </ClCompile>
     <ClCompile Include="MapManager.cpp">
       <Filter>Game\KDS\MapSystem</Filter>
+    <ClCompile Include="MainBox.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Formation.cpp">
+      <Filter>Engine\03. Object\Teacher</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Game\KSY\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="ActionCommand.cpp">
+      <Filter>Game\KSY\Player\ActionCommand</Filter>
+    </ClCompile>
+    <ClCompile Include="TimingBar.cpp">
+      <Filter>Game\KSY\Player\ActionCommand</Filter>
+    </ClCompile>
+    <ClCompile Include="BattleScene.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Character.cpp">
+      <Filter>Game\KSY</Filter>
+    </ClCompile>
+    <ClCompile Include="TestEnemy.cpp">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthBar.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

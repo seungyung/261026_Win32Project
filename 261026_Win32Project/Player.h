@@ -1,23 +1,26 @@
 #pragma once
-#include "Object.h"
-class Texture; class Animator;
-class Rigidbody;
-class Player :
-    public Object
+#include "Character.h"
+
+class MainBox;
+
+class Player : public Character
 {
 public:
-    Player();
-    void Update() override;
-    bool StandOnScreenBottom();
-    //void Render(HDC hdc) override;
-    //void SetScene(Scene* scene) { m_scene = scene; }
+	Player();
+	void Update() override;
+	void Render(HDC hdc) override;
+public:
+	void SetBox(MainBox* box) { m_mainBox = box; }
+	bool IsMoving() const { return m_isMoving; }
+public:
+	void Move();
+	void KeepInMainBox();
 private:
-    void Fire();
+	static constexpr float DEFAULT_SPEED = 120.f;
 private:
-    Rigidbody* m_rb;
-    Animator* m_animator;
-    float m_fireTimer = 0.f;
-    Texture* m_tex;
-    //Scene* m_scene;
+	MainBox* m_mainBox = nullptr;
+	bool m_isMoving = false;
+	//Drawing¿ë »ó¼ö
+private:
+	static constexpr float RADIUS = 5.f;
 };
-

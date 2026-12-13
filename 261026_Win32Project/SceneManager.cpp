@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "SceneManager.h"
-#include "GameScene.h"
+#include "BattleScene.h"
 #include "TitleScene.h"
 #include "RewardScene.h"
 #include "EventScene.h"
@@ -8,7 +8,7 @@
 #include "CollisionManager.h"
 void SceneManager::Init()
 {
-	RegisterScene<GameScene>(L"Game");
+	RegisterScene<BattleScene>(L"Battle");
 	RegisterScene<TitleScene>(L"Title");
 	RegisterScene<RewardScene>(L"Reward");
 	RegisterScene<EventScene>(L"Event");
