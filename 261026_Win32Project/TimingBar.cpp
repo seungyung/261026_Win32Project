@@ -10,7 +10,7 @@ void TimingBar::Update()
 	if (GET_KEYDOWN(Key::ENTER))
 	{
 		m_accuracy = 1.f - std::fabs(m_progress) / HALF;
-		m_accuracy = std::clamp(m_accuracy, 0.f, 1.f);
+		//m_accuracy = std::clamp(m_accuracy, 0.f, 1.f);
 		m_done = true;
 	}
 	else if (m_progress > HALF)
@@ -35,7 +35,7 @@ void TimingBar::Render(HDC hdc)
 
 	//cursor draw
 	{
-		GDISelector pen(hdc, m_done ? PenType::Yellow : PenType::White1);
+		GDISelector pen(hdc, m_done ? PenType::Yellow1 : PenType::White1);
 		GDISelector brush(hdc, m_done ? BrushType::Yellow : BrushType::White);
 		Utils::DrawRect(hdc, {pos.x + m_progress, pos.y}, m_cursorSize);
 	}

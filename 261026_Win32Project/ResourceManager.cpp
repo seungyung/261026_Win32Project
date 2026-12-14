@@ -31,7 +31,9 @@ void ResourceManager::RegisterPens()
 {
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 40, 40));
 	m_pens[(int)PenType::DarkRed] = ::CreatePen(PS_SOLID, 1, RGB(120, 0, 0));
-	m_pens[(int)PenType::Yellow] = ::CreatePen(PS_SOLID, 1, RGB(255, 220, 0));
+	m_pens[(int)PenType::Orange2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 0));
+	m_pens[(int)PenType::Yellow1] = ::CreatePen(PS_SOLID, 1, RGB(255, 220, 0));
+	m_pens[(int)PenType::Yellow2] = ::CreatePen(PS_SOLID, 2, RGB(255, 220, 0));
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(40, 200, 80));
 	m_pens[(int)PenType::White1] = ::CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
 	m_pens[(int)PenType::White2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 255));
@@ -87,10 +89,15 @@ Texture* ResourceManager::GetTexture(const wstring& key) const
 
 void ResourceManager::RegisterTextures()
 {
-	LoadTexture(L"Player", L"Texture\\water_player.bmp");
-	LoadTexture(L"Player_m", L"Texture\\water_player_m.bmp");
-	LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
-	LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
+	//Player
+	LoadTexture(L"Heart", L"Texture\\heart.bmp");
+
+	//Bullet
+	LoadTexture(L"Bullet_Pellet", L"Texture\\Bullet\\bullet_pellet.bmp");
+	LoadTexture(L"Bullet_Triangle", L"Texture\\Bullet\\bullet_triangle.bmp");
+	LoadTexture(L"Bullet_Star", L"Texture\\Bullet\\bullet_star.bmp");
+	LoadTexture(L"Bullet_Spear", L"Texture\\Bullet\\bullet_spear.bmp");
+	LoadTexture(L"Bullet_Ring", L"Texture\\Bullet\\bullet_ring.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

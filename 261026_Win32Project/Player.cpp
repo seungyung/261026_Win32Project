@@ -3,12 +3,10 @@
 #include "CircleCollider.h"
 #include "MainBox.h"
 #include "BattleSettings.h"
+#include "ResourceManager.h"
 
 Player::Player()
 {
-	SetPos(Layout::DEFAULT_PLAYER_POS);
-	SetSize(Layout::DEFAULT_PLAYER_SIZE);
-
 	AddComponent<CircleCollider>(RADIUS);
 }
 
@@ -22,7 +20,9 @@ void Player::Render(HDC hdc)
 {
 	GDISelector pen(hdc, PenType::Red);
 	GDISelector brush(hdc, BrushType::Red);
-	Utils::DrawRect(hdc, GetPos(), GetSize());
+
+	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"Heart");
+	Utils::DrawTexture(hdc, tex, GetPos(), GetSize());
 }
 
 void Player::Move()

@@ -208,6 +208,15 @@
     <ClInclude Include="HealthBar.h">
       <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyPattern.h">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="261026_Win32Project.rc">
@@ -324,6 +333,15 @@
     </ClCompile>
     <ClCompile Include="HealthBar.cpp">
       <Filter>Game\KSY\BattleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>Game\KSY\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyPattern.cpp">
+      <Filter>Game\KSY\Enemy</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
