@@ -7,6 +7,7 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "SceneManager.h"
+#include "MapManager.h"
 #include "TestEnemy.h"
 
 void BattleScene::Init()
@@ -18,6 +19,7 @@ void BattleScene::Init()
 	m_mainBox->SnapToTarget();
 
 	m_player = AddObject<Player>(Layer::Player);
+	m_player->SetStats(GET_SINGLE(MapManager)->GetPlayerStats());
 	m_player->SetBox(m_mainBox);
 	m_player->SetActive(false);
 
@@ -67,15 +69,28 @@ void BattleScene::OnUpdate()
 			ChangePhase(BattlePhase::Menu);
 		break;
 	case BattlePhase::Win:
+		if (ConfirmDown())
+			GET_SINGLE(MapManager)->CompleteStage();
+		break;
 	case BattlePhase::GameOver:
-		if (GET_KEYDOWN(Key::ENTER))
+		if (ConfirmDown())
 			GET_SINGLE(SceneManager)->LoadScene(L"Title");
 		break;
 	}
 }
 
+void BattleScene::OnRender(HDC hdc)
+{
+	if (m_phase != BattlePhase::Win)
+		return;
+
+	Utils::DrawTextColorBox(hdc, Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE,
+		L"Victory!   [Enter] Continue", Colors::White);
+}
+
 void BattleScene::OnRelease()
 {
+	GET_SINGLE(MapManager)->SavePlayerHp(m_player->GetHp());
 }
 
 void BattleScene::ApplyPlayerAttack()
@@ -86,10 +101,9 @@ void BattleScene::ApplyPlayerAttack()
 		m_lastDamage = -1;
 		return;
 	}
-	int raw = (m_player->GetAtk() - m_enemy->GetDef() * accuracy);
+	float raw = (m_player->GetAtk() - m_enemy->GetDef()) * accuracy;
 	m_lastDamage = std::max(1, (int)std::round(raw));
-	//대미지 판정ㄴ
-	//m_enemy->TakeDamage(m_lastDamage);
+	m_enemy->TakeDamage(m_lastDamage);
 }
 
 void BattleScene::ChangePhase(BattlePhase next)

@@ -13,7 +13,6 @@ bool ResourceManager::Init()
 	RegisterTextures();
 	RegisterBrushes();
 	RegisterPens();
-	RegisterFonts();
 	return true;
 }
 void ResourceManager::RegisterBrushes()
@@ -42,35 +41,32 @@ void ResourceManager::RegisterPens()
 
 void ResourceManager::RegisterFonts()
 {
-	//HFONT CreateFontW(
-	//	int     cHeight,          // 1  ³ôÀÌ
-	//	int     cWidth,           // 2  Æø
-	//	int     cEscapement,      // 3  ±ÛÁÙ ±â¿ï±â °¢µµ
-	//	int     cOrientation,     // 4  ±ÛÀÚ ÇÏ³ªÇÏ³ªÀÇ °¢µµ
-	//	int     cWeight,          // 5  ±½±â
-	//	DWORD   bItalic,          // 6  ±â¿ïÀÓ
-	//	DWORD   bUnderline,       // 7  ¹ØÁÙ
-	//	DWORD   bStrikeOut,       // 8  Ãë¼Ò¼±
-	//	DWORD   iCharSet,         // 9  ¹®ÀÚ ÁıÇÕ
-	//	DWORD   iOutPrecision,    // 10 Ãâ·Â Á¤¹Ğµµ
-	//	DWORD   iClipPrecision,   // 11 Å¬¸®ÇÎ Á¤¹Ğµµ
-	//	DWORD   iQuality,         // 12 ·»´õ¸µ Ç°Áú
-	//	DWORD   iPitchAndFamily,  // 13 °íÁ¤Æø ¿©ºÎ, °è¿­
-	//	LPCWSTR pszFaceName       // 14 ÆùÆ® ÀÌ¸§
-	//);
-	m_fonts[(int)FontType::TITLE] = ::CreateFontW(32, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
-		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-		NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"¸¼Àº °íµñ");
-	m_fonts[(int)FontType::SUBTITLE] = ::CreateFontW(16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-		NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"¸¼Àº °íµñ");
-}
-
-void ResourceManager::RegisterFonts()
-{
 	// ì‹œìŠ¤í…œì— ì„¤ì¹˜í•˜ì§€ ì•Šê³  ì´ í”„ë¡œì„¸ìŠ¤ì—ì„œë§Œ ì“°ë„ë¡ ë“±ë¡
 	m_fontPath = m_resPath / L"Font" / L"DungGeunMo.ttf";
 	::AddFontResourceExW(m_fontPath.c_str(), FR_PRIVATE, nullptr);
+
+	//HFONT CreateFontW(
+	//	int     cHeight,          // 1  ë†’ì´
+	//	int     cWidth,           // 2  í­
+	//	int     cEscapement,      // 3  ê¸€ì¤„ ê¸°ìš¸ê¸° ê°ë„
+	//	int     cOrientation,     // 4  ê¸€ì í•˜ë‚˜í•˜ë‚˜ì˜ ê°ë„
+	//	int     cWeight,          // 5  êµµê¸°
+	//	DWORD   bItalic,          // 6  ê¸°ìš¸ì„
+	//	DWORD   bUnderline,       // 7  ë°‘ì¤„
+	//	DWORD   bStrikeOut,       // 8  ì·¨ì†Œì„ 
+	//	DWORD   iCharSet,         // 9  ë¬¸ì ì§‘í•©
+	//	DWORD   iOutPrecision,    // 10 ì¶œë ¥ ì •ë°€ë„
+	//	DWORD   iClipPrecision,   // 11 í´ë¦¬í•‘ ì •ë°€ë„
+	//	DWORD   iQuality,         // 12 ë Œë”ë§ í’ˆì§ˆ
+	//	DWORD   iPitchAndFamily,  // 13 ê³ ì •í­ ì—¬ë¶€, ê³„ì—´
+	//	LPCWSTR pszFaceName       // 14 í°íŠ¸ ì´ë¦„
+	//);
+	m_fonts[(int)FontType::TITLE] = ::CreateFontW(32, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
+		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+		NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"ë§‘ì€ ê³ ë”•");
+	m_fonts[(int)FontType::SUBTITLE] = ::CreateFontW(16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+		NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"ë§‘ì€ ê³ ë”•");
 }
 
 void ResourceManager::ReleaseFonts()
@@ -106,11 +102,8 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
 	LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
 
-	// ë³´ìƒ / ì‚¬ê±´ / íœ´ì‹ ë°© ê·¸ë¦¼
-	LoadTexture(L"Chest_closed", L"Texture\\chest_closed.bmp");
-	LoadTexture(L"Chest_open", L"Texture\\chest_open.bmp");
-	LoadTexture(L"Campfire_0", L"Texture\\campfire_0.bmp");
-	LoadTexture(L"Campfire_1", L"Texture\\campfire_1.bmp");
+	LoadTexture(L"ChestSheet", L"Texture\\chest_mono_sheet.bmp");
+	LoadTexture(L"CampfireSheet", L"Texture\\campfire_mono_sheet.bmp");
 	LoadTexture(L"Heart", L"Texture\\heart.bmp");
 }
 

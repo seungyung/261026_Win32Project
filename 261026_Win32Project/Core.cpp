@@ -110,7 +110,7 @@ void Core::MainRender()
 		MainRenderHighResolution();
 		return;
 	}
-	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
+	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, BLACKNESS); // 값 채울때
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
 	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
 	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
@@ -141,7 +141,7 @@ void Core::MainRenderHighResolution()
 	::SetWindowExtEx(m_hHighBackDC, WINDOW_WIDTH, WINDOW_HEIGHT, nullptr);
 	::SetViewportExtEx(m_hHighBackDC, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE, nullptr);
 
-	::PatBlt(m_hHighBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS);
+	::PatBlt(m_hHighBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, BLACKNESS);
 	GET_SINGLE(SceneManager)->Render(m_hHighBackDC);
 
 	// 복사할 때는 매핑 없이 픽셀 그대로

@@ -2,9 +2,22 @@
 #include "MapManager.h"
 #include "MapGenerator.h"
 #include "SceneManager.h"
+#include "Dagger.h"
+#include "GlassCannon.h"
+#include "Redution.h"
+#include "SecondHeart.h"
 
 void MapManager::StartRun()
 {
+	m_playerStats = {};
+	m_artifacts.clear();
+	m_rewardPool.clear();
+	m_rewardPool.push_back(std::make_unique<Redution>());
+	m_rewardPool.push_back(std::make_unique<Dagger>());
+	m_rewardPool.push_back(std::make_unique<GlassCannon>());
+	m_rewardPool.push_back(std::make_unique<SecondHeart>());
+	MapGenerator::Shuffle(m_rewardPool);
+
 	m_cycleConfigs = CreateCycleConfigs();
 
 	m_map.clear();
@@ -14,6 +27,23 @@ void MapManager::StartRun()
 	m_cycleIndex = 0;
 	m_stageIndex = 0;
 	EnterCurrentStage();
+}
+
+const Artifact* MapManager::ClaimReward()
+{
+	if (m_map.empty() || m_rewardPool.empty())
+		return nullptr;
+
+	StageNode& stage = m_map[m_cycleIndex][m_stageIndex];
+	if (stage.type != StageType::Reward || stage.rewardClaimed)
+		return nullptr;
+
+	m_artifacts.push_back(std::move(m_rewardPool.back()));
+	m_rewardPool.pop_back();
+	Artifact* artifact = m_artifacts.back().get();
+	artifact->Apply(m_playerStats);
+	stage.rewardClaimed = true;
+	return artifact;
 }
 
 void MapManager::CompleteStage()
@@ -61,14 +91,12 @@ vector<CycleConfig> MapManager::CreateCycleConfigs() const
 	act1.cycle = CycleType::Normal;
 	act1.normalEnemy = { 0, 1, 2 };
 	act1.miniBoss = { 0, 1 };
-	act1.events = { 0, 1, 2, 3, 4 };
 	act1.boss = 0;
 
 	CycleConfig finalAct;
 	finalAct.name = L"최종막";
 	finalAct.cycle = CycleType::Final;
 	finalAct.normalEnemy = { 0, 1, 2 };
-	finalAct.events = { 0, 1, 2, 3, 4 };
 	finalAct.boss = 0;
 
 	vector<CycleConfig> configs;
@@ -104,13 +132,11 @@ wstring MapManager::GetSceneName(StageType type)
 		case StageType::Battle:
 		case StageType::MiniBoss:
 		case StageType::Boss:
-			return L"Game";
+			return L"Battle";
 		case StageType::Reward:
 			return L"Reward";
-		case StageType::Event:
-			return L"Event";
 		case StageType::Rest:
 			return L"Rest";
 	}
-	return L"Game";
+	return L"Battle";
 }

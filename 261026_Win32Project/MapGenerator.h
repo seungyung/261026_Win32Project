@@ -17,8 +17,7 @@ public:
 	}
 
 private:
-	static vector<StageRule> GetStageRules(CycleType cycle);
-	static vector<StageRule> CreateNormalRules();
-	static vector<StageRule> CreateFinalRules();
-	static StageType PickStageType(const StageRule& rule);
+	static vector<StageType> GetStageRules(CycleType cycle);
+	static vector<StageType> CreateNormalRules();
+	static vector<StageType> CreateFinalRules();
 };

@@ -42,7 +42,7 @@ void TitleScene::OnRender(HDC hdc)
 			hdc,
 			pos,
 			size,
-			L"ï¿½ï¿½",
+			L"¢¾",
 			Colors::Red
 		);
 	}

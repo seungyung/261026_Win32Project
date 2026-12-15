@@ -1,5 +1,7 @@
 #pragma once
 #include "MapData.h"
+#include "Character.h"
+#include "Artifact.h"
 
 class MapManager
 {
@@ -8,6 +10,11 @@ public:
 	void StartRun();
 	void CompleteStage();
 	void FailRun();
+
+	const Artifact* ClaimReward();
+	const CharacterStats& GetPlayerStats() const { return m_playerStats; }
+	void SavePlayerHp(int hp) { m_playerStats.hp = hp; }
+	void RecoverPlayer() { m_playerStats.hp = m_playerStats.maxHp; }
 
 public:
 	const CycleConfig& GetCurrentCycleConfig() const;
@@ -26,6 +33,9 @@ private:
 private:
 	vector<CycleConfig> m_cycleConfigs;
 	GameMap m_map;
+	CharacterStats m_playerStats;
+	vector<std::unique_ptr<Artifact>> m_rewardPool;
+	vector<std::unique_ptr<Artifact>> m_artifacts;
 	int m_cycleIndex = 0;
 	int m_stageIndex = 0;
 };

@@ -5,14 +5,14 @@
 void RewardScene::Init()
 {
 	SetHighResolution(true);
+	m_chestTime = 0.f;
 	m_state = RewardState::Closed;
-	m_hp = TEMP_HP;
-	m_maxHp = TEMP_MAX_HP;
 	m_typer.Start(CLOSED_LINES);
 }
 
 void RewardScene::OnUpdate()
 {
+	m_chestTime += fDT;
 	m_typer.Update(fDT);
 	HandleInput();
 }
@@ -23,10 +23,11 @@ void RewardScene::OnRender(HDC hdc)
 
 	StageUI::DrawBackground(hdc);
 	StageUI::DrawRoomName(hdc, L"TREASURE");
-	StageUI::DrawChest(hdc, CHEST_POS, isOpen);
+	StageUI::DrawChest(hdc, CHEST_POS, isOpen, m_chestTime);
 	StageUI::DrawDialog(hdc, m_typer);
 	StageUI::DrawContinueMark(hdc, m_typer);
-	StageUI::DrawStatusBar(hdc, m_hp, m_maxHp);
+	const CharacterStats& stats = GET_SINGLE(MapManager)->GetPlayerStats();
+	StageUI::DrawStatusBar(hdc, stats.hp, stats.maxHp);
 	DrawFooter(hdc);
 }
 
@@ -52,7 +53,8 @@ void RewardScene::HandleClosedInput()
 		return;
 
 	// 상자를 열면 바로 보상 획득
-	ApplyHealthReward();
+	m_chestTime = 0.f;
+	ClaimArtifact();
 	m_state = RewardState::Result;
 }
 
@@ -62,18 +64,21 @@ void RewardScene::HandleResultInput()
 		GET_SINGLE(MapManager)->CompleteStage();
 }
 
-void RewardScene::ApplyHealthReward()
+void RewardScene::ClaimArtifact()
 {
-	// todo: 플레이어 스탯 저장소가 생기면 실제 최대 체력에 반영
-	m_maxHp += HEALTH_REWARD_AMOUNT;
-	m_hp += HEALTH_REWARD_AMOUNT;
-
-	vector<wstring> lines =
+	const Artifact* item = GET_SINGLE(MapManager)->ClaimReward();
+	if (item == nullptr)
 	{
-		L"* 상자 안에서 붉은 결정을 발견했다.",
-		std::format(L"* 최대 HP가 {} 올랐다!", HEALTH_REWARD_AMOUNT)
-	};
-	m_typer.Start(lines);
+		m_typer.Start({ L"* 상자가 비어 있다." });
+		return;
+	}
+
+	const CharacterStats& stats = GET_SINGLE(MapManager)->GetPlayerStats();
+	m_typer.Start({
+		std::format(L"* [{}] 획득!", item->GetName()),
+		L"* " + item->GetDescription(),
+		std::format(L"* 공격력 {}   방어력 {:.1f}   최대 HP {}", stats.atk, stats.def, stats.maxHp)
+	});
 }
 
 void RewardScene::DrawFooter(HDC hdc) const

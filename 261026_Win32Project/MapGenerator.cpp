@@ -6,13 +6,12 @@ Cycle MapGenerator::CreateCycle(const CycleConfig& config)
 {
     ContentLibrary enemyBag(config.normalEnemy);
     ContentLibrary miniBossBag(config.miniBoss);
-    ContentLibrary eventBag(config.events);
 
     Cycle cycle;
-    for (const StageRule& rule : GetStageRules(config.cycle))
+    for (StageType type : GetStageRules(config.cycle))
     {
         StageNode stage;
-        stage.type = PickStageType(rule);
+        stage.type = type;
 
         switch (stage.type) {
         case StageType::Battle:
@@ -20,9 +19,6 @@ Cycle MapGenerator::CreateCycle(const CycleConfig& config)
             break;
         case StageType::MiniBoss:
             stage.contentId = miniBossBag.Draw();
-            break;
-        case StageType::Event:
-            stage.contentId = eventBag.Draw();
             break;
         case StageType::Boss:
             stage.contentId = config.boss;
@@ -38,7 +34,7 @@ Cycle MapGenerator::CreateCycle(const CycleConfig& config)
     return cycle;
 }
 
-vector<StageRule> MapGenerator::GetStageRules(CycleType cycle)
+vector<StageType> MapGenerator::GetStageRules(CycleType cycle)
 {
     if (cycle == CycleType::Final)
         return CreateFinalRules();
@@ -46,38 +42,32 @@ vector<StageRule> MapGenerator::GetStageRules(CycleType cycle)
     return CreateNormalRules();
 }
 
-vector<StageRule> MapGenerator::CreateNormalRules()
+vector<StageType> MapGenerator::CreateNormalRules()
 {
-    vector<StageRule> rules =
+    vector<StageType> rules =
     {
-        { { StageType::Battle } },
-        { { StageType::Reward, StageType::Event } },
-        { { StageType::Battle, StageType::Reward, StageType::Event } },
-        { { StageType::MiniBoss } },
-        { { StageType::Battle } },
-        { { StageType::Reward, StageType::Event } },
-        { { StageType::Rest } },
-        { { StageType::Boss } },
+        StageType::Battle,
+        StageType::Reward,
+        StageType::Battle,
+        StageType::MiniBoss,
+        StageType::Battle,
+        StageType::Reward,
+        StageType::Rest,
+        StageType::Boss,
     };
 
     return rules;
 }
 
-vector<StageRule> MapGenerator::CreateFinalRules()
+vector<StageType> MapGenerator::CreateFinalRules()
 {
-    vector<StageRule> rules =
+    vector<StageType> rules =
     {
-        { { StageType::Battle } },
-        { { StageType::Reward, StageType::Event } },
-        { { StageType::Rest } },
-        { { StageType::Boss } },
+        StageType::Battle,
+        StageType::Reward,
+        StageType::Rest,
+        StageType::Boss,
     };
 
     return rules;
-}
-
-StageType MapGenerator::PickStageType(const StageRule& rule)
-{
-    int index = rand() % static_cast<int>(rule.candidates.size());
-    return rule.candidates[index];
 }

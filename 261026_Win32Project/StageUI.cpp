@@ -173,24 +173,36 @@ void StageUI::DrawHeart(HDC hdc, float x, float y)
 	DrawImage(hdc, L"Heart", x, y);
 }
 
-void StageUI::DrawChest(HDC hdc, Vec2 pos, bool isOpen)
+void StageUI::DrawSheetFrame(HDC hdc, const wstring& key, Vec2 origin, int frame, int count, int scale)
 {
-	// pos: 몸통 중심 근처
-	wstring key = L"Chest_closed";
-	if (isOpen)
-		key = L"Chest_open";
+	Texture* sheet = GET_SINGLE(ResourceManager)->GetTexture(key);
+	if (sheet == nullptr)
+		return;
 
-	DrawImage(hdc, key, pos.x - CHEST_ANCHOR_X, pos.y - CHEST_ANCHOR_Y);
+	const int width = sheet->GetWidth() / count;
+	const int height = sheet->GetHeight();
+	::TransparentBlt(hdc, (int)origin.x, (int)origin.y,
+		width * scale, height * scale,
+		sheet->GetTextureDC(), frame * width, 0, width, height, RGB(255, 0, 255));
 }
 
-void StageUI::DrawCampfire(HDC hdc, Vec2 pos, bool isFlicker)
+void StageUI::DrawChest(HDC hdc, Vec2 pos, bool isOpen, float elapsed)
 {
-	// pos: 불꽃 아래쪽 중심, 두 장을 번갈아 보여줘서 일렁이게 함
-	wstring key = L"Campfire_0";
-	if (isFlicker)
-		key = L"Campfire_1";
+	// 0~5: 잠금 상태의 반짝임, 6~11: 열림, 12~19: 보상 빛 반복
+	int frame = std::min(5, (int)(std::fmod(elapsed, 2.4f) * 12.f));
+	if (isOpen)
+	{
+		const int tick = (int)(elapsed * 12.f);
+		frame = tick < 6 ? 6 + tick : 12 + (tick - 6) % 8;
+	}
 
-	DrawImage(hdc, key, pos.x - CAMPFIRE_ANCHOR_X, pos.y - CAMPFIRE_ANCHOR_Y);
+	DrawSheetFrame(hdc, L"ChestSheet", { pos.x - CHEST_ANCHOR_X, pos.y - CHEST_ANCHOR_Y }, frame, 20, CHEST_SCALE);
+}
+
+void StageUI::DrawCampfire(HDC hdc, Vec2 pos, float elapsed)
+{
+	const int frame = (int)(elapsed * 16.f) % 16;
+	DrawSheetFrame(hdc, L"CampfireSheet", { pos.x - CAMPFIRE_ANCHOR_X, pos.y - CAMPFIRE_ANCHOR_Y }, frame, 16, CAMPFIRE_SCALE);
 }
 
 // ---------------- 입력 ----------------

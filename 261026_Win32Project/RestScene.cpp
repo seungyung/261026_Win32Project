@@ -7,26 +7,22 @@ void RestScene::Init()
 	SetHighResolution(true);
 	m_state = RestState::Ready;
 	m_selectedIndex = 0;
-	m_hp = TEMP_HP;
-	m_maxHp = TEMP_MAX_HP;
-	m_flickerTimer = 0.f;
+	m_fireTime = 0.f;
 	m_typer.Start(READY_LINES);
 }
 
 void RestScene::OnUpdate()
 {
 	m_typer.Update(fDT);
-	UpdateFlicker();
+	m_fireTime += fDT;
 	HandleInput();
 }
 
 void RestScene::OnRender(HDC hdc)
 {
-	bool isFlicker = m_flickerTimer >= FLICKER_INTERVAL;
-
 	StageUI::DrawBackground(hdc);
 	StageUI::DrawRoomName(hdc, L"REST");
-	StageUI::DrawCampfire(hdc, FIRE_POS, isFlicker);
+	StageUI::DrawCampfire(hdc, FIRE_POS, m_fireTime);
 	StageUI::DrawDialog(hdc, m_typer);
 
 	// 대사를 다 읽으면 선택지, 결과에서는 계속 표시
@@ -40,7 +36,8 @@ void RestScene::OnRender(HDC hdc)
 		StageUI::DrawContinueMark(hdc, m_typer);
 	}
 
-	StageUI::DrawStatusBar(hdc, m_hp, m_maxHp);
+	const CharacterStats& stats = GET_SINGLE(MapManager)->GetPlayerStats();
+	StageUI::DrawStatusBar(hdc, stats.hp, stats.maxHp);
 	DrawFooter(hdc);
 }
 
@@ -88,15 +85,7 @@ void RestScene::HandleRestedInput()
 
 void RestScene::RecoverPlayer()
 {
-	// todo: 플레이어 스탯 저장소가 생기면 실제 체력에 반영
-	m_hp = m_maxHp;
-}
-
-void RestScene::UpdateFlicker()
-{
-	m_flickerTimer += fDT;
-	if (m_flickerTimer >= FLICKER_INTERVAL * 2)
-		m_flickerTimer -= FLICKER_INTERVAL * 2;
+	GET_SINGLE(MapManager)->RecoverPlayer();
 }
 
 void RestScene::DrawFooter(HDC hdc) const

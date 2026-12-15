@@ -37,11 +37,7 @@ private:
 
 	// 레이아웃
 	Vec2 FIRE_POS = { WINDOW_WIDTH / 2, 150 };   // 불꽃 아래쪽 중심
-	float FLICKER_INTERVAL = 0.15f;
 
-	// todo: 플레이어 스탯 저장소가 생기면 실제 체력으로 교체
-	int TEMP_HP = 16;
-	int TEMP_MAX_HP = 20;
 
 public:
 	void Init() override;
@@ -55,15 +51,12 @@ private:
 	void HandleReadyInput();
 	void HandleRestedInput();
 	void RecoverPlayer();
-	void UpdateFlicker();
 
 	void DrawFooter(HDC hdc) const;
 
 private:
 	RestState m_state = RestState::Ready;
 	int m_selectedIndex = 0;
-	int m_hp = 0;
-	int m_maxHp = 0;
-	float m_flickerTimer = 0.f;
+	float m_fireTime = 0.f;
 	DialogTyper m_typer;
 };

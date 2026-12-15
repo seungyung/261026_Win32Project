@@ -1,25 +1,47 @@
 #pragma once
 #include "Object.h"
 
+struct CharacterStats
+{
+	int hp = 20;
+	int maxHp = 20;
+	int atk = 10;
+	float def = 1.f;
+
+	void ChangeMaxHp(int amount, int percent = 0)
+	{
+		const int previous = maxHp;
+		m_baseMaxHp += amount;
+		m_hpPercent += percent;
+		maxHp = std::max(1, (m_baseMaxHp * m_hpPercent + 50) / 100);
+		if (hp > 0)
+			hp = std::clamp(hp + maxHp - previous, 1, maxHp);
+	}
+
+private:
+	int m_baseMaxHp = 20;
+	int m_hpPercent = 100;
+};
+
 class Character : public Object
 {
 public:
-	Character()
-	{
-		m_hp = 20;
-	}
 	virtual ~Character() = default;
-public:
-	//나중에 stat 시스템을 만들면 게터들 활용할 듯
-	int GetHp() const { return m_hp; }
-	int GetMaxHp() const { return DEFAULT_MAXHP; }
-	int GetAtk() const { return DEFAULT_ATK; }
-	int GetDef() const { return DEFAULT_DEF; }
-	bool IsDead() const { return m_hp <= 0; }
-protected:
-	static constexpr int DEFAULT_ATK = 10;
-	static constexpr int DEFAULT_MAXHP = 20;
-	static constexpr int DEFAULT_DEF = 1;
+
+	int GetHp() const { return m_stats.hp; }
+	int GetMaxHp() const { return m_stats.maxHp; }
+	int GetAtk() const { return m_stats.atk; }
+	float GetDef() const { return m_stats.def; }
+	bool IsDead() const { return m_stats.hp <= 0; }
+
+	void TakeDamage(int damage)
+	{
+		if (damage > 0)
+			m_stats.hp = std::max(0, m_stats.hp - damage);
+	}
+
+	void SetStats(const CharacterStats& stats) { m_stats = stats; }
+
 private:
-	int m_hp = 20;
+	CharacterStats m_stats;
 };

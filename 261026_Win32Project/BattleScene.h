@@ -19,6 +19,7 @@ public:
 	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}
 protected:
 	void OnUpdate() override;
+	void OnRender(HDC hdc) override;
 	void OnRelease() override;
 private:
 	void ApplyPlayerAttack();

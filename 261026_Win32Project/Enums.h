@@ -46,7 +46,6 @@ enum class StageType
 {
 	Battle,
 	Reward,
-	Event,
 	Rest,
 	MiniBoss,
 	Boss

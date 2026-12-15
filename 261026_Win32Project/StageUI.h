@@ -1,5 +1,4 @@
 ﻿#pragma once
-// 보상 / 사건 / 휴식 방이 함께 쓰는 레트로 픽셀풍 UI
 // 검은 배경 + 흰 테두리 대화창 + 하트 커서 + 아래쪽 상태줄
 
 // 대화창 글자를 한 글자씩 출력
@@ -59,8 +58,8 @@ public:
 	// 그림 (Resource/Texture의 이미지)
 	static void DrawImage(HDC hdc, const wstring& key, float x, float y);
 	static void DrawHeart(HDC hdc, float x, float y);
-	static void DrawChest(HDC hdc, Vec2 pos, bool isOpen);
-	static void DrawCampfire(HDC hdc, Vec2 pos, bool isFlicker);
+	static void DrawChest(HDC hdc, Vec2 pos, bool isOpen, float elapsed);
+	static void DrawCampfire(HDC hdc, Vec2 pos, float elapsed);
 
 	// 입력
 	static bool IsConfirmDown();
@@ -93,9 +92,12 @@ private:
 	static constexpr float HP_BAR_H = 12.f;
 
 	// 그림 기준점: pos가 이미지 왼쪽 위에서 얼마나 떨어져 있는지
+	static void DrawSheetFrame(HDC hdc, const wstring& key, Vec2 origin, int frame, int count, int scale);
+	static constexpr int CHEST_SCALE = 6;
+	static constexpr int CAMPFIRE_SCALE = 9;
 	static constexpr float HEART_H = 12.f;
-	static constexpr float CHEST_ANCHOR_X = 50.f;      // 몸통 가로 중심
-	static constexpr float CHEST_ANCHOR_Y = 70.f;      // 몸통 위쪽 근처
-	static constexpr float CAMPFIRE_ANCHOR_X = 70.f;   // 불꽃 가로 중심
-	static constexpr float CAMPFIRE_ANCHOR_Y = 124.f;  // 불꽃 아래쪽
+	static constexpr float CHEST_ANCHOR_X = 48.f;
+	static constexpr float CHEST_ANCHOR_Y = 66.f;
+	static constexpr float CAMPFIRE_ANCHOR_X = 72.f;   // 불꽃 가로 중심
+	static constexpr float CAMPFIRE_ANCHOR_Y = 117.f;  // 불꽃 아래쪽
 };
