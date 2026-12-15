@@ -31,7 +31,7 @@ void HealthBar::Render(HDC hdc)
 	Vec2 fillPos = { Layout::HPFILL_START_X + fillSize.x / 2.f, Layout::HPBAR_POS.y };
 	if (hpRatio > 0.f)
 	{
-		GDISelector pen(hdc, PenType::Yellow);
+		GDISelector pen(hdc, PenType::Yellow1);
 		GDISelector brush(hdc, BrushType::Yellow);
 		Utils::DrawRect(hdc, fillPos, fillSize);
 	}

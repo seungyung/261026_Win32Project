@@ -154,6 +154,9 @@
     <ClInclude Include="ConditionalStatArtifact.h" />
     <ClInclude Include="Dagger.h" />
     <ClInclude Include="GlassCannon.h" />
+    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="Button.h" />
+    <ClInclude Include="EnemyPattern.h" />
     <ClInclude Include="HealthBar.h" />
     <ClInclude Include="MainBox.h" />
     <ClInclude Include="BattlePahse.h" />
@@ -218,6 +221,9 @@
     <ClCompile Include="ConditionalStatArtifact.cpp" />
     <ClCompile Include="Dagger.cpp" />
     <ClCompile Include="GlassCannon.cpp" />
+    <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="Button.cpp" />
+    <ClCompile Include="EnemyPattern.cpp" />
     <ClCompile Include="HealthBar.cpp" />
     <ClCompile Include="MainBox.cpp" />
     <ClCompile Include="BattleScene.cpp" />

@@ -27,7 +27,9 @@ enum class PenType
 {
 	Red,
 	DarkRed,
-	Yellow,
+	Orange2,
+	Yellow1,
+	Yellow2,
 	Green,
 	White1,
 	White2,

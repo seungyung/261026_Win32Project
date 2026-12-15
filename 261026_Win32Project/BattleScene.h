@@ -7,6 +7,7 @@ class HealthBar;
 class Player;
 class Enemy;
 class ActionCommand;
+class Button;
 
 class BattleScene : public Scene
 {
@@ -24,12 +25,19 @@ protected:
 private:
 	void ApplyPlayerAttack();
 	void ChangePhase(BattlePhase next);
+	void SelectedButton(int idx);
 private:
 	MainBox* m_mainBox;
 	HealthBar* m_healthBar;
 	Player* m_player;
 	Enemy* m_enemy;
 	ActionCommand* m_actionCommand;
+
+	Button* m_button1;
+	Button* m_button2;
+	Button* m_button3;
+	Button* m_button4;
+	int m_btnSelectedIdx;
 	
 	BattlePhase m_phase = BattlePhase::Menu;
 	int m_lastDamage;
