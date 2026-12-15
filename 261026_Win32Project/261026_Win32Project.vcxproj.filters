@@ -127,7 +127,9 @@
     <ClInclude Include="GlassCannon.h">
       <Filter>Game\KDS\Artifact</Filter>
     </ClInclude>
-    <ClInclude Include="SecondHeart.h" />
+    <ClInclude Include="SecondHeart.h">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="261026_Win32Project.h">
@@ -459,6 +461,8 @@
     <ClCompile Include="GlassCannon.cpp">
       <Filter>Game\KDS\Artifact</Filter>
     </ClCompile>
-    <ClCompile Include="SecondHeart.cpp" />
+    <ClCompile Include="SecondHeart.cpp">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

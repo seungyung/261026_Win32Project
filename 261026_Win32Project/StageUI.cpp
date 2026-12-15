@@ -1,221 +1,271 @@
 ﻿#include "pch.h"
 #include "StageUI.h"
+#include "Animator.h"
+#include "Object.h"
 #include "ResourceManager.h"
 #include "Texture.h"
 
-// ---------------- DialogTyper ----------------
-
 void DialogTyper::Start(const vector<wstring>& lines)
 {
-	m_lines = lines;
-	m_totalCount = 0;
-	for (const wstring& line : m_lines)
-		m_totalCount += (int)line.length();
-
-	m_visibleCount = 0;
-	m_timer = 0.f;
-	m_blinkTimer = 0.f;
+    m_lines = lines;
+    m_totalCount = 0;
+    
+    for (const wstring& line : lines)
+    {
+        m_totalCount += line.length();
+    }
+    
+    m_visibleCount = 0;
+    m_timer = 0.f;
+    m_blinkTimer = 0.f;
 }
 
-void DialogTyper::Update(float dt)
+void DialogTyper::Update(float deltaTime)
 {
-	if (IsDone())
-	{
-		// 다 출력하면 계속 표시를 깜빡임
-		m_blinkTimer += dt;
-		if (m_blinkTimer >= BLINK_INTERVAL * 2)
-			m_blinkTimer -= BLINK_INTERVAL * 2;
-		return;
-	}
-
-	m_timer += dt;
-	while (m_timer >= CHAR_INTERVAL && !IsDone())
-	{
-		m_timer -= CHAR_INTERVAL;
-		++m_visibleCount;
-	}
+    if (IsDone())
+    {
+        m_blinkTimer += deltaTime;
+        
+        if (m_blinkTimer >= 0.8f)
+            m_blinkTimer = std::fmod(m_blinkTimer, 0.8f);
+        
+        return;
+    }
+    
+    m_timer += deltaTime;
+    
+    while (m_timer >= 0.035f && !IsDone())
+    {
+        m_timer -= 0.035f;
+        m_visibleCount++;
+    }
 }
 
 void DialogTyper::Skip()
 {
-	m_visibleCount = m_totalCount;
-	m_blinkTimer = 0.f;
+    m_visibleCount = m_totalCount;
+    m_timer = 0.f;
+    m_blinkTimer = 0.f;
 }
 
 wstring DialogTyper::GetVisibleLine(int index) const
 {
-	// 앞줄에서 쓰고 남은 글자 수만큼만 보여줌
-	int remain = m_visibleCount;
-	for (int i = 0; i < index; ++i)
-		remain -= (int)m_lines[i].length();
+    if (index < 0 || index >= GetLineCount())
+        return L"";
+    
+    const wstring& line = m_lines[index];
+    
+    if (IsDone())
+        return line;
+    
+    int remain = m_visibleCount;
+    
+    for (int i = 0; i < index; i++)
+        remain -= m_lines[i].length();
+    
+    if (remain <= 0)
+        return L"";
+    
+    if (remain >= line.length())
+        return line;
 
-	if (remain <= 0)
-		return L"";
-
-	const wstring& line = m_lines[index];
-	if (remain >= (int)line.length())
-		return line;
-	return line.substr(0, remain);
+    return line.substr(0, remain);
 }
 
-// ---------------- 기본 도형 ----------------
-
-void StageUI::FillBox(HDC hdc, float x, float y, float w, float h, COLORREF color)
+void StageUI::DrawRoomBackground(HDC hdc, const wstring& name)
 {
-	HBRUSH hBrush = ::CreateSolidBrush(color);
-	RECT rt = { (LONG)x, (LONG)y, (LONG)(x + w), (LONG)(y + h) };
-	::FillRect(hdc, &rt, hBrush);
-	::DeleteObject(hBrush);
-}
+    Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f },
+       { WINDOW_WIDTH, WINDOW_HEIGHT }, RGB(0, 0, 0), 255);
 
-void StageUI::DrawFrame(HDC hdc, float x, float y, float w, float h, float thickness, COLORREF color)
-{
-	// 바깥을 테두리색으로 채우고 안쪽을 검은색으로 덮음
-	FillBox(hdc, x, y, w, h, color);
-	FillBox(hdc, x + thickness, y + thickness, w - thickness * 2, h - thickness * 2, COLOR_BLACK);
-}
-
-void StageUI::DrawString(HDC hdc, float x, float y, float w, float h, const wstring& text,
-	int fontHeight, COLORREF color, UINT format)
-{
-	Vec2 center = { x + w / 2, y + h / 2 };
-	Utils::DrawTextFont(hdc, center, { w, h }, text, color, fontHeight, FW_NORMAL, format);
-}
-
-// ---------------- 화면 구성 ----------------
-
-void StageUI::DrawBackground(HDC hdc)
-{
-	FillBox(hdc, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, COLOR_BLACK);
-}
-
-void StageUI::DrawRoomName(HDC hdc, const wstring& name)
-{
-	DrawString(hdc, 16, 6, 200, 14, name, FONT_SMALL, COLOR_GRAY);
+    Utils::DrawTextFont(hdc, { 116, 13 }, { 200, 14 },
+        name, RGB(128, 128, 128), 8, FW_NORMAL,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
 void StageUI::DrawDialog(HDC hdc, const DialogTyper& typer)
 {
-	DrawFrame(hdc, DIALOG_X, DIALOG_Y, DIALOG_W, DIALOG_H, DIALOG_BORDER, COLOR_WHITE);
-
-	float textW = DIALOG_W - (DIALOG_TEXT_X - DIALOG_X) * 2;
-	for (int i = 0; i < typer.GetLineCount(); ++i)
-	{
-		float y = DIALOG_TEXT_Y + i * DIALOG_LINE_GAP;
-		DrawString(hdc, DIALOG_TEXT_X, y, textW, LINE_HEIGHT, typer.GetVisibleLine(i), FONT_LARGE, COLOR_WHITE);
-	}
+    Vec2 center = {320.f, 245.f};
+    Utils::DrawAlpha(hdc, center, { 592, 110 }, RGB(255, 255, 255), 255);
+    Utils::DrawAlpha(hdc, center, { 586, 104 }, RGB(0, 0, 0), 255);
+    
+    for (int i = 0; i < typer.GetLineCount(); i++)
+    {
+        float y = 210.f + i * 24.f;
+        
+        Utils::DrawTextFont(hdc, { center.x, y}, { 552, 20 },
+            typer.GetVisibleLine(i), RGB(255, 255, 255), 16, FW_NORMAL,
+            DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    }
 }
 
 void StageUI::DrawChoices(HDC hdc, const wstring* names, int count, int selectedIndex)
 {
-	for (int i = 0; i < count; ++i)
-	{
-		float x = CHOICE_X + i * CHOICE_GAP;
-
-		// 선택된 항목은 노란 글자 + 왼쪽에 하트
-		COLORREF color = COLOR_WHITE;
-		if (i == selectedIndex)
-		{
-			color = COLOR_YELLOW;
-			DrawHeart(hdc, x + HEART_OFFSET_X, CHOICE_Y + (LINE_HEIGHT - HEART_H) / 2);
-		}
-
-		DrawString(hdc, x, CHOICE_Y, 200, LINE_HEIGHT, names[i], FONT_LARGE, color);
-	}
+    if (names == nullptr || count <= 0)
+        return;
+    
+    Texture* heart = GET_SINGLE(ResourceManager)->GetTexture(L"Heart");
+    
+    for (int i = 0; i < count; i++)
+    {
+        float x = 84.f + 1 * 24.f;
+        bool selected = i == selectedIndex;
+        
+        if (selected && heart)
+        {
+            Vec2 size = { static_cast<float>(heart->GetWidth()), 
+                        static_cast<float>(heart->GetHeight()) };
+            
+            Utils::DrawTexture(hdc, heart, { x - 22.f + size.x / 2, 280.f}, size);
+        }
+        
+        COLORREF color = selected ? RGB(255, 216, 0) : RGB(255, 255, 255);
+        
+        Utils::DrawTextFont(hdc, { x + 100.f, 280.f }, { 200, 20 }, 
+            names[i], color, 16, FW_NORMAL,
+            DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    }
 }
 
 void StageUI::DrawContinueMark(HDC hdc, const DialogTyper& typer)
 {
-	if (!typer.IsDone() || !typer.IsBlinkOn())
-		return;
-
-	FillBox(hdc, DIALOG_X + DIALOG_W - 20, DIALOG_Y + DIALOG_H - 20, 6, 6, COLOR_WHITE);
+    if (!typer.IsDone() || !typer.IsBlinking())
+        return;
+    
+    Utils::DrawAlpha(hdc, { 599, 283 }, { 6, 6 }, RGB(255, 255, 255), 255);
 }
 
 void StageUI::DrawStatusBar(HDC hdc, int hp, int maxHp)
 {
-	DrawString(hdc, 24, STATUS_Y, 100, LINE_HEIGHT, L"PLAYER", FONT_LARGE, COLOR_WHITE);
-	DrawString(hdc, 130, STATUS_Y, 80, LINE_HEIGHT, L"LV 1", FONT_LARGE, COLOR_WHITE);
-	DrawString(hdc, HP_BAR_X - 24, STATUS_Y, 20, LINE_HEIGHT, L"HP", FONT_SMALL, COLOR_WHITE);
+    Utils::DrawTextFont(hdc, { 74, 322 }, { 100, 20 },
+       L"PLAYER", RGB(255, 255, 255), 16, FW_NORMAL,
+       DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
-	// 최대 체력만큼 빨간 막대, 현재 체력만큼 노란 막대
-	float barY = STATUS_Y + (LINE_HEIGHT - HP_BAR_H) / 2;
-	float maxW = maxHp * HP_BAR_UNIT;
-	FillBox(hdc, HP_BAR_X, barY, maxW, HP_BAR_H, COLOR_DARK_RED);
-	FillBox(hdc, HP_BAR_X, barY, hp * HP_BAR_UNIT, HP_BAR_H, COLOR_YELLOW);
+    Utils::DrawTextFont(hdc, { 170, 322 }, { 80, 20 },
+        L"LV 1", RGB(255, 255, 255), 16, FW_NORMAL,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
-	wstring hpText = std::format(L"{} / {}", hp, maxHp);
-	DrawString(hdc, HP_BAR_X + maxW + 12, STATUS_Y, 120, LINE_HEIGHT, hpText, FONT_LARGE, COLOR_WHITE);
+    Utils::DrawTextFont(hdc, { 246, 322 }, { 20, 20 },
+        L"HP", RGB(255, 255, 255), 8, FW_NORMAL,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+
+    maxHp = std::max(maxHp, 0);
+    hp = std::clamp(hp, 0, maxHp);
+
+    float maxW = std::min(maxHp * 2.f, 200.f);
+    float hpW = maxHp > 0 ? maxW * hp / maxHp : 0.f;
+
+    if (maxW > 0)
+        Utils::DrawAlpha(hdc, { 260.f + maxW / 2, 322 }, { maxW, 12 }, RGB(192, 0, 0), 255);
+
+    if (hpW > 0)
+        Utils::DrawAlpha(hdc, { 260.f + hpW / 2, 322 }, { hpW, 12 }, RGB(255, 216, 0), 255);
+
+    wstring hpText = std::format(L"{} / {}", hp, maxHp);
+
+    Utils::DrawTextFont(hdc, { 332.f + maxW, 322 }, { 120, 20 },
+        hpText, RGB(255, 255, 255), 16, FW_NORMAL,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
 void StageUI::DrawGuide(HDC hdc, const wstring& text)
 {
-	DrawString(hdc, 24, WINDOW_HEIGHT - 20, WINDOW_WIDTH - 48, 16, text, FONT_SMALL, COLOR_GRAY);
+    Utils::DrawTextFont(hdc, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - 12.f },
+        { WINDOW_WIDTH - 48.f, 16 }, text, RGB(128, 128, 128), 8, FW_NORMAL,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
-// ---------------- 그림 ----------------
-
-void StageUI::DrawImage(HDC hdc, const wstring& key, float x, float y)
+std::unique_ptr<Object> StageUI::CreateChest(Vec2 pos)
 {
-	// 이름표로 찾아서 원본 크기로 그림 (x, y: 왼쪽 위)
-	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(key);
-	if (tex == nullptr)
-		return;
+    auto chest = std::make_unique<Object>();
 
-	// 왼쪽 위 기준 → 가운데 기준으로 바꿔서 넘김
-	Vec2 size = { (float)tex->GetWidth(), (float)tex->GetHeight() };
-	Vec2 center = { x + size.x / 2, y + size.y / 2 };
-	Utils::DrawTexture(hdc, tex, center, size);
+    chest->SetPos({ pos.x, pos.y - 18.f });
+    chest->SetSize({ 96, 96 });
+
+    Animator* animator = chest->AddComponent<Animator>();
+
+    // 0~5: 상자 반짝임
+    Animation* idle = animator->AddAnimation(
+        L"Idle", L"ChestSheet",
+        { 0, 0 }, { 16, 16 }, { 16, 0 },
+        6, 1.f / 12.f, false);
+
+    // 반짝임 이후 마지막 프레임 유지
+    Animation* wait = animator->AddAnimation(
+        L"Wait", L"ChestSheet",
+        { 80, 0 }, { 16, 16 }, { 0, 0 },
+        1, 1.9f, false);
+
+    // 6~11: 상자 열림
+    Animation* open = animator->AddAnimation(
+        L"Open", L"ChestSheet",
+        { 96, 0 }, { 16, 16 }, { 16, 0 },
+        6, 1.f / 12.f, false);
+
+    // 12~19: 보상 빛 반복
+    animator->AddAnimation(
+        L"Glow", L"ChestSheet",
+        { 192, 0 }, { 16, 16 }, { 16, 0 },
+        8, 1.f / 12.f);
+
+    if (idle)
+    {
+        idle->SetEndEvent([animator]()
+        {
+            animator->Play(L"Wait");
+        });
+    }
+
+    if (wait)
+    {
+        wait->SetEndEvent([animator]()
+        {
+            animator->Play(L"Idle");
+        });
+    }
+
+    if (open)
+    {
+        open->SetEndEvent([animator]()
+        {
+            animator->Play(L"Glow");
+        });
+    }
+
+    animator->Play(L"Idle");
+
+    return chest;
 }
 
-void StageUI::DrawHeart(HDC hdc, float x, float y)
+std::unique_ptr<Object> StageUI::CreateCampfire(Vec2 pos)
 {
-	DrawImage(hdc, L"Heart", x, y);
-}
+    auto campfire = std::make_unique<Object>();
 
-void StageUI::DrawSheetFrame(HDC hdc, const wstring& key, Vec2 origin, int frame, int count, int scale)
-{
-	Texture* sheet = GET_SINGLE(ResourceManager)->GetTexture(key);
-	if (sheet == nullptr)
-		return;
+    campfire->SetPos({ pos.x, pos.y - 45.f });
+    campfire->SetSize({ 144, 144 });
 
-	const int width = sheet->GetWidth() / count;
-	const int height = sheet->GetHeight();
-	::TransparentBlt(hdc, (int)origin.x, (int)origin.y,
-		width * scale, height * scale,
-		sheet->GetTextureDC(), frame * width, 0, width, height, RGB(255, 0, 255));
-}
+    Animator* animator = campfire->AddComponent<Animator>();
 
-void StageUI::DrawChest(HDC hdc, Vec2 pos, bool isOpen, float elapsed)
-{
-	// 0~5: 잠금 상태의 반짝임, 6~11: 열림, 12~19: 보상 빛 반복
-	int frame = std::min(5, (int)(std::fmod(elapsed, 2.4f) * 12.f));
-	if (isOpen)
-	{
-		const int tick = (int)(elapsed * 12.f);
-		frame = tick < 6 ? 6 + tick : 12 + (tick - 6) % 8;
-	}
+    animator->AddAnimation(
+        L"Idle", L"CampfireSheet",
+        { 0, 0 }, { 16, 16 }, { 16, 0 },
+        16, 1.f / 16.f);
 
-	DrawSheetFrame(hdc, L"ChestSheet", { pos.x - CHEST_ANCHOR_X, pos.y - CHEST_ANCHOR_Y }, frame, 20, CHEST_SCALE);
-}
+    animator->Play(L"Idle");
 
-void StageUI::DrawCampfire(HDC hdc, Vec2 pos, float elapsed)
-{
-	const int frame = (int)(elapsed * 16.f) % 16;
-	DrawSheetFrame(hdc, L"CampfireSheet", { pos.x - CAMPFIRE_ANCHOR_X, pos.y - CAMPFIRE_ANCHOR_Y }, frame, 16, CAMPFIRE_SCALE);
-}
-
-// ---------------- 입력 ----------------
-
-bool StageUI::IsConfirmDown()
-{
-	return GET_KEYDOWN(Key::ENTER);
+    return campfire;
 }
 
 void StageUI::MoveChoice(int& selectedIndex, int count)
 {
-	if (GET_KEYDOWN(Key::A))
-		selectedIndex = std::max(selectedIndex - 1, 0);
-	else if (GET_KEYDOWN(Key::D))
-		selectedIndex = std::min(selectedIndex + 1, count - 1);
+    if (count <= 0)
+        return;
+
+    selectedIndex = std::clamp(selectedIndex, 0, count - 1);
+
+    if (GET_KEYDOWN(Key::A))
+        selectedIndex = std::max(selectedIndex - 1, 0);
+    else if (GET_KEYDOWN(Key::D))
+        selectedIndex = std::min(selectedIndex + 1, count - 1);
 }
+
+
