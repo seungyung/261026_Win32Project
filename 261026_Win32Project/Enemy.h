@@ -10,9 +10,8 @@ public:
 		SetPos(Layout::DEFAULT_ENEMY_POS);
 		SetSize(Layout::DEFAULT_ENEMY_SIZE);
 	}
+	virtual ~Enemy() = default;
 public:
-	wstring GetName() const { return m_enemy; }
-private:
-	wstring m_enemy;
+	virtual wstring GetName() const = 0;
 };
 

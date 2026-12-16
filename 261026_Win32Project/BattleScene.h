@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <memory>
 
 #include "Scene.h"
 #include "BattlePahse.h"
@@ -21,23 +22,25 @@ class BattleScene : public Scene
 public:
 	// Scene을(를) 통해 상속됨
 	void Init() override;
-public:
-	void SetEnemy(Enemy* enemy);
-	//MainBox* GetBox() const { return m_mainBox; }
-	//Player* GetPlayer() const { return m_player; }
 protected:
 	void OnUpdate() override;
-	void OnRender(HDC hdc) override;
 	void OnRelease() override;
 private:
 	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}
 	void ApplyPlayerAttack();
+	void ExitPhase(BattlePhase prev);
 	void ChangePhase(BattlePhase next);
 
 	void AllButtonSetActive(bool active);
 	void DeselectButton();
 	void SelectButton(int idx);
 
+	void GeneratePlayer();
+	Enemy* GenerateEnemy();
+	void GenerateUI();
+	void GenerateButtonUI();
+
+	array<Choice, Layout::CHOICE_COUNT> BuildNoneChoice();
 	array<Choice, Layout::CHOICE_COUNT> BuildBattleChoice();
 	array<Choice, Layout::CHOICE_COUNT> BuildBagChoice();
 private:

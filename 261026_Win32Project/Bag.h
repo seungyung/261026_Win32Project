@@ -13,11 +13,11 @@ using std::unique_ptr;
 class Bag
 {
 public:
-	Bag() : m_elements(vector<unique_ptr<IEatable>>(Layout::CHOICE_COUNT)) {}
+	Bag() {};
 public:
-	const vector<unique_ptr<IEatable>>& GetElements() const { return m_elements; }
-	void AddElement(unique_ptr<IEatable> eatable) { m_elements.push_back(std::move(eatable)); }
+	const array<unique_ptr<IEatable>,Layout::CHOICE_COUNT>& GetElements() const { return m_elements; }
+	void AddElement(unique_ptr<IEatable> eatable, int idx) { m_elements[idx] = std::move(eatable); }
 private:
-	vector<unique_ptr<IEatable>> m_elements;
+	array<unique_ptr<IEatable>, Layout::CHOICE_COUNT> m_elements;
 };
 

@@ -1,6 +1,6 @@
 #pragma once
 #include "MapData.h"
-#include "Character.h"
+#include "CharacterStats.h"
 #include "Artifact.h"
 
 class MapManager

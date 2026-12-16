@@ -2,7 +2,7 @@
 #include "Object.h"
 #include "functional"
 
-using function = std::function<void()>;
+using std::function;
 
 class Button : public Object
 {
@@ -11,13 +11,13 @@ public:
 public:
 	void SetName(wstring name) { m_name = name; }
 
-	void RegisterOnSelected(function onSelected) { OnSelected = onSelected; }
+	void RegisterOnSelected(function<void()> onSelected) { OnSelected = onSelected; }
 	//void RegisterOnSelected(void(*onSelected) (void)) { OnSelected = onSelected; }
 public:
 	void Select();
 	void Deselect();
 private:
-	function OnSelected;
+	function<void()> OnSelected;
 	bool m_isSelected;
 	wstring m_name = L"";
 };

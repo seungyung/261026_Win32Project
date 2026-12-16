@@ -37,9 +37,6 @@ void HealthBar::Render(HDC hdc)
 	}
 
 	wstring hpInfo = std::format(L"{} / {}", hp, maxHp);
-	Utils::DrawTextColorBox(hdc
-		, Layout::HPBAR_POS
-		, Layout::HPBAR_SIZE
-		, hpInfo
-		, Colors::White);
+	// HP bar right side: "20 / 20"
+	Utils::DrawTextColor(hdc, Layout::HPBAR_TEXT_POS, hpInfo, Colors::White);
 }

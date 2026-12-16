@@ -1,8 +1,12 @@
 #pragma once
+#include <array>
+
 #include "pch.h"
 #include "Object.h"
 #include "BattleSettings.h"
 #include "Choice.h"
+
+using std::array;
 
 class MainBox : public Object
 {
@@ -24,11 +28,25 @@ public:
 	void Update() override;
 	void Render(HDC hdc) override;
 public:
-	void SetChoice(Choice choices[Layout::CHOICE_COUNT])
+	void SetChoices(array<Choice, Layout::CHOICE_COUNT> choices)
 	{
 		for (int i = 0; i < Layout::CHOICE_COUNT; ++i)
 			m_choices[i] = choices[i];
 	}
+	bool GetIsChoosing() const { return m_isChoosing; }
+	void SetIsChoosing(bool isChoosing)
+	{
+		if (isChoosing)
+			m_selectChoice = 0;
+		else
+		{
+			m_selectChoicePointer = { 0,0 };
+			m_selectChoice = -1;
+		}
+
+		m_isChoosing = isChoosing;
+	}
+	void ConfirmChoice();
 public:
 	bool IsSnapped();
 	RECT GetInnerRect();
@@ -37,14 +55,13 @@ public:
 	void SnapToTarget();
 private	:
 	void ShowChoice(HDC hdc);
-public:
-	bool m_isChoosing = false;
 private:
 	static constexpr int BORDER = 1;
+	bool m_isChoosing = false;
 
-	Vec2 m_selectChoicePointer;
+	Vec2 m_selectChoicePointer = { 0,0 };
 	int m_selectChoice = -1;
-	Choice m_choices[Layout::CHOICE_COUNT];
+	array<Choice, Layout::CHOICE_COUNT> m_choices;
 	Vec2 m_targetPos;
 	Vec2 m_targetSize;
 };

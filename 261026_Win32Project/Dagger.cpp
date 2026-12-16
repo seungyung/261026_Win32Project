@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Dagger.h"
-#include "Character.h"
+#include "CharacterStats.h"
 
 Dagger::Dagger()
 	: StatArtifact(2, L"단검", L"공격력 +3")

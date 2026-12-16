@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Reduction.h"
-#include "Character.h"
+#include "CharacterStats.h"
 
 Reduction::Reduction()
 	: StatArtifact(1, L"축소", L"최대 HP -10%, 방어력 +20%")

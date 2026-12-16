@@ -1,6 +1,8 @@
 #pragma once
 #include "Object.h"
 
+class CharacterStats;
+
 using std::clamp;
 
 class Character : public Object
@@ -19,10 +21,13 @@ public:
 	int GetAtk() const { return DEFAULT_ATK; }
 	int GetDef() const { return DEFAULT_DEF; }
 	bool IsDead() const { return m_hp <= 0; }
+
+	void SetStats(CharacterStats& stats) { m_stats = &stats; }
 protected:
 	static constexpr int DEFAULT_ATK = 10;
 	static constexpr int DEFAULT_MAXHP = 20;
 	static constexpr int DEFAULT_DEF = 1;
 private:
+	CharacterStats* m_stats;
 	int m_hp = 20;
 };

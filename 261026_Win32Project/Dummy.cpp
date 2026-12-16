@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "TestEnemy.h"
+#include "Dummy.h"
 #include "BattleSettings.h"
 
-void TestEnemy::Render(HDC hdc)
+void Dummy::Render(HDC hdc)
 {
 	GDISelector pen(hdc, PenType::White1);
 	GDISelector brush(hdc, BrushType::Hollow);

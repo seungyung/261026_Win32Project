@@ -152,8 +152,12 @@
     <ClInclude Include="Artifact.h" />
     <ClInclude Include="BattleSettings.h" />
     <ClInclude Include="Berserker.h" />
+    <ClInclude Include="CharacterStats.h" />
+    <ClInclude Include="Choice.h" />
+    <ClInclude Include="CinnamonPie.h" />
     <ClInclude Include="ConditionalStatArtifact.h" />
     <ClInclude Include="Dagger.h" />
+    <ClInclude Include="EnemyType.h" />
     <ClInclude Include="GlassCannon.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="Button.h" />
@@ -198,7 +202,7 @@
     <ClInclude Include="Splash.h" />
     <ClInclude Include="StatArtifact.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="TestEnemy.h" />
+    <ClInclude Include="Dummy.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TimingBar.h" />
@@ -220,6 +224,8 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Animator.cpp" />
     <ClCompile Include="Berserker.cpp" />
+    <ClCompile Include="Choice.cpp" />
+    <ClCompile Include="CinnamonPie.cpp" />
     <ClCompile Include="ConditionalStatArtifact.cpp" />
     <ClCompile Include="Dagger.cpp" />
     <ClCompile Include="GlassCannon.cpp" />
@@ -227,6 +233,7 @@
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="EnemyPattern.cpp" />
     <ClCompile Include="HealthBar.cpp" />
+    <ClCompile Include="IEatable.cpp" />
     <ClCompile Include="MainBox.cpp" />
     <ClCompile Include="BattleScene.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
@@ -263,7 +270,7 @@
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="Splash.cpp" />
     <ClCompile Include="StatArtifact.cpp" />
-    <ClCompile Include="TestEnemy.cpp" />
+    <ClCompile Include="Dummy.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TimingBar.cpp" />

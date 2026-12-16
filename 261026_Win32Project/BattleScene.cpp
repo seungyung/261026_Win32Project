@@ -7,57 +7,36 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "SceneManager.h"
-#include "TestEnemy.h"
+#include "Dummy.h"
 #include "Button.h"
 #include "Choice.h"
 #include "Bag.h"
 #include "IEatable.h"
+#include "MapManager.h"
+#include "EnemyType.h"
+#include "CinnamonPie.h"
+
+using std::make_unique;
 
 void BattleScene::Init()
 {
 	m_phaseTime = 0.f;
 
-	SetEnemy(new TestEnemy());
+	//나중에 연결하면 GenerateEnemy() 메서드로 교체ㄱㄱ .
+	//m_enemy = GenerateEnemy();
+	m_enemy = AddObject<Dummy>(Layer::Enemy);
 
-	m_mainBox = AddObject<MainBox>(Layer::UI);
+	GenerateUI();
+	GeneratePlayer();
 
-	m_player = AddObject<Player>(Layer::Player);
-	m_player->SetPos(Layout::DEFAULT_PLAYER_POS);
-	m_player->SetSize(Layout::DEFAULT_PLAYER_SIZE);
-	m_player->SetBox(m_mainBox);
-	m_player->SetActive(false);
+	m_bag->AddElement(make_unique<CinnamonPie>(), 0);
+	m_bag->AddElement(make_unique<CinnamonPie>(), 1);
+	m_bag->AddElement(make_unique<CinnamonPie>(), 2);
+	m_bag->AddElement(make_unique<CinnamonPie>(), 3);
+	m_bag->AddElement(make_unique<CinnamonPie>(), 4);
+	m_bag->AddElement(make_unique<CinnamonPie>(), 5);
 
-	m_bag = new Bag();
-
-	m_healthBar = AddObject<HealthBar>(Layer::UI);
-	m_healthBar->SetPlayer(m_player);
-	m_healthBar->SetActive(true);
-
-	m_actionCommand = AddObject<TimingBar>(Layer::UI);
-	m_actionCommand->SetPos(Layout::MENU_BOX_POS);
-	m_actionCommand->SetActive(false);
-
-	Vec2 btnSize = { Layout::BUTTON_SIZE.x, 0.f };
-	for (int i = 0; i < Layout::BUTTON_COUNT; ++i)
-	{
-		m_buttons[i] = AddObject<Button>(Layer::UI);
-		m_buttons[i]->SetPos(Layout::BUTTON1_POS + (Layout::BUTTON_OFFSET + btnSize) * i);
-		m_buttons[i]->SetSize(Layout::BUTTON_SIZE);
-		m_buttons[i]->SetActive(false);
-		m_buttons[i]->SetName(Layout::BUTTON_TEXTS[i]);
-	}
-
-	Button* actionButton = m_buttons[(int)Layout::ButtonType::ACTION];
-	Button* bagButton = m_buttons[(int)Layout::ButtonType::BAG];
-	//actionButton->RegisterOnSelected([actionButton]() {;});
-	//bagButton->RegisterOnSelected([bagButton]() {;});
-	
-	SelectButton(0);
 	ChangePhase(BattlePhase::Menu);
-}
-void BattleScene::SetEnemy(Enemy* enemy)
-{
-	m_enemy = enemy;
 }
 void BattleScene::OnUpdate()
 {
@@ -66,16 +45,20 @@ void BattleScene::OnUpdate()
 	switch (m_phase)
 	{
 	case BattlePhase::Menu:
-		if (m_mainBox->m_isChoosing)
+		if (m_mainBox->GetIsChoosing())
 		{
 			if (GET_KEYDOWN(Key::A)) m_mainBox->MoveChoice({-1, 0});
 			if (GET_KEYDOWN(Key::D)) m_mainBox->MoveChoice({ 1, 0 });
-			if (GET_KEYDOWN(Key::S)) m_mainBox->MoveChoice({ 0, -1 });
-			if (GET_KEYDOWN(Key::W)) m_mainBox->MoveChoice({ 0, 1 });
+			if (GET_KEYDOWN(Key::S)) m_mainBox->MoveChoice({ 0, 1 });
+			if (GET_KEYDOWN(Key::W)) m_mainBox->MoveChoice({ 0, -1 });
+			if (ConfirmDown())
+			{
+				m_mainBox->ConfirmChoice();
+			}
 			if (GET_KEYDOWN(Key::ESC))
 			{
 				SelectButton(m_btnSelectedIdx);
-				m_mainBox->m_isChoosing = false;
+				m_mainBox->SetIsChoosing(false);
 			}
 		}
 		else
@@ -85,15 +68,9 @@ void BattleScene::OnUpdate()
 			if (ConfirmDown())
 			{
 				DeselectButton();
-				m_mainBox->m_isChoosing = true;
+				m_mainBox->SetIsChoosing(true);
 			}
 		}
-
-		//if (ConfirmDown())
-		//{
-		//	if (m_btnSelectedIdx == 0)
-		//		ChangePhase(BattlePhase::Attack);
-		//}
 		break;
 	case BattlePhase::Attack:
 		if (m_actionCommand->IsDone())
@@ -123,11 +100,9 @@ void BattleScene::OnUpdate()
 		break;
 	}
 }
-
 void BattleScene::OnRelease()
 {
 }
-
 void BattleScene::ApplyPlayerAttack()
 {
 	float accuracy = m_actionCommand->GetMultiplier();
@@ -141,31 +116,49 @@ void BattleScene::ApplyPlayerAttack()
 	//대미지 판정ㄴ
 	//m_enemy->TakeDamage(m_lastDamage);
 }
-
+void BattleScene::ExitPhase(BattlePhase prev)
+{
+	switch (prev)
+	{
+	case BattlePhase::Menu:
+		m_player->SetActive(false);
+		m_actionCommand->SetActive(false);
+		break;
+	case BattlePhase::AttackResult:
+		m_actionCommand->SetActive(false);
+		break;
+	case BattlePhase::Defend:
+		m_mainBox->SetTarget(Layout::DEFEND_BOX_POS, Layout::DEFEND_BOX_SIZE);
+		m_player->SetActive(false);
+		break;
+	case BattlePhase::Win:
+	case BattlePhase::GameOver:
+		break;
+	}
+}
 void BattleScene::ChangePhase(BattlePhase next)
 {
+	m_mainBox->SetIsChoosing(false);
 	m_phaseTime = 0.f;
+	ExitPhase(m_phase);
 	m_phase = next;
 
 	switch (next)
 	{
 	case BattlePhase::Menu:
-		m_player->SetActive(false);
-		m_actionCommand->SetActive(false);
 		m_mainBox->SetTarget(Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE);
 		m_mainBox->SetActive(true);
-
 		AllButtonSetActive(true);
+		SelectButton(m_btnSelectedIdx);
 		break;
 	case BattlePhase::Attack:
-		m_player->SetActive(false);
 		AllButtonSetActive(false);
+		m_mainBox->SetChoices(BuildNoneChoice());
 
 		m_actionCommand->SetActive(true);
 		m_actionCommand->Start();
 		break;
 	case BattlePhase::Defend:
-		m_actionCommand->SetActive(false);
 		AllButtonSetActive(false);
 
 		m_mainBox->SetTarget(Layout::DEFEND_BOX_POS, Layout::DEFEND_BOX_SIZE);
@@ -174,8 +167,6 @@ void BattleScene::ChangePhase(BattlePhase next)
 		break;
 	case BattlePhase::Win:
 	case BattlePhase::GameOver:
-		m_actionCommand->SetActive(false);
-		m_mainBox->SetTarget(Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE);
 		break;
 	}
 }
@@ -187,7 +178,6 @@ void BattleScene::AllButtonSetActive(bool active)
 void BattleScene::DeselectButton()
 {
 	m_buttons[m_btnSelectedIdx]->Deselect();
-	m_btnSelectedIdx = -1;
 }
 void BattleScene::SelectButton(int idx)
 {
@@ -198,10 +188,65 @@ void BattleScene::SelectButton(int idx)
 	m_btnSelectedIdx = idx;
 	m_buttons[m_btnSelectedIdx]->Select();
 }
+void BattleScene::GeneratePlayer()
+{
+	m_player = AddObject<Player>(Layer::Player);
+	m_player->SetPos(Layout::DEFAULT_PLAYER_POS);
+	m_player->SetSize(Layout::DEFAULT_PLAYER_SIZE);
+	m_player->SetBox(m_mainBox);
+	m_player->SetActive(false);
+	m_actionCommand = AddObject<TimingBar>(Layer::UI);
+	m_actionCommand->SetPos(Layout::MENU_BOX_POS);
+	m_actionCommand->SetActive(false);
+	m_bag = new Bag();
+}
+Enemy* BattleScene::GenerateEnemy()
+{
+	const StageNode& stageNode = GET_SINGLE(MapManager)->GetCurrentStage();
+	int id = stageNode.contentId;
 
+	switch ((EnemyType)id)
+	{
+	case EnemyType::Dummy: return AddObject<Dummy>(Layer::Enemy);
+	default: return nullptr;
+	}
+}
+void BattleScene::GenerateUI()
+{
+	m_mainBox = AddObject<MainBox>(Layer::UI);
+	m_healthBar = AddObject<HealthBar>(Layer::UI);
+	m_healthBar->SetPlayer(m_player);
+	GenerateButtonUI();
+	m_healthBar->SetActive(true);
+	SelectButton(0);
+}
+void BattleScene::GenerateButtonUI()
+{
+	Button* button = nullptr;
+	for (int i = 0; i < Layout::BUTTON_COUNT; ++i)
+	{
+		m_buttons[i] = AddObject<Button>(Layer::UI);
+		button = m_buttons[i];
+		float x = Layout::BUTTON_AREA_LEFT + Layout::BUTTON_AREA_WIDTH * (i + 0.5f) / Layout::BUTTON_COUNT;
+		button->SetPos({ x, Layout::BUTTON_ROW_Y });
+		button->SetSize(Layout::BUTTON_SIZE);
+		button->SetActive(false);
+		button->SetName(Layout::BUTTON_TEXTS[i]);
+	}
+
+	Button* attackButton = m_buttons[(int)Layout::ButtonType::ACTION];
+	Button* bagButton = m_buttons[(int)Layout::ButtonType::BAG];
+	attackButton->RegisterOnSelected([this]() { m_mainBox->SetChoices(BuildBattleChoice()); });
+	bagButton->RegisterOnSelected([this]() { m_mainBox->SetChoices(BuildBagChoice()); });
+}
+
+array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildNoneChoice()
+{
+	return { };   
+}
 array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBattleChoice()
 {
-	return { { Choice(m_enemy->GetName(), nullptr) } };   // 나머지 3칸은 빈 Choice
+	return { { Choice(m_enemy->GetName(), [this]() {ChangePhase(BattlePhase::Attack);})} };   // 나머지 3칸은 빈 Choice
 }
 array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
 {

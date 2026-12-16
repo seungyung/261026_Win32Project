@@ -17,8 +17,15 @@ void MainBox::Render(HDC hdc)
 		Utils::DrawRect(hdc, GetPos(), GetSize());
 	}
 
-	if (!IsSnapped())
+	if (IsSnapped())
 		ShowChoice(hdc);
+}
+void MainBox::ConfirmChoice()
+{
+	Choice choice = m_choices[m_selectChoice];
+	if (choice.GetName().empty()) return;
+
+	choice.Confirm();
 }
 bool MainBox::IsSnapped()
 {
@@ -38,39 +45,54 @@ RECT MainBox::GetInnerRect()
 }
 void MainBox::ShowChoice(HDC hdc)
 {
-	Vec2 topLeft = GetPos() - GetSize() / 2.f;
-	Vec2 offset = { -20.f, 40.f };
-	Vec2 size = Layout::CHOICE_TEXT_SIZE;
-	Vec2 half = { size.x / 2, 0 };
-	Vec2 pos = topLeft + offset + half;
-	COLORREF color = Layout::CHOICE_COLOR_DEFAULT;
+	const Vec2 topLeft = GetPos() - GetSize() / 2.f;
+	const Vec2 origin = topLeft + Layout::CHOICE_ORIGIN;
+	const Vec2 size = Layout::CHOICE_TEXT_SIZE;
+	const Vec2 step = Layout::CHOICE_STEP;
+	const UINT leftAlign = DT_LEFT | DT_VCENTER | DT_SINGLELINE;
+
+	Texture* heart = GET_SINGLE(ResourceManager)->GetTexture(L"Heart");
+
 	for (int i = 0; i < Layout::CHOICE_COUNT; ++i)
 	{
-		Choice choice = m_choices[i];
-		if (i == m_selectChoice)
-		{
-			color = Layout::CHOICE_COLOR_SELECT;
-			Vec2 iconPos = Vec2(pos.x - 10.f, pos.y);
-			pos.x += 10.f;
+		const Choice& choice = m_choices[i];
+		if (choice.GetName().empty()) continue;
 
-			GDISelector pen(hdc, PenType::Red);
-			GDISelector brush(hdc, BrushType::Red);
-			Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"Heart");
-			Utils::DrawTexture(hdc, tex, iconPos, Layout::DEFAULT_PLAYER_SIZE);
+		int col = i % Layout::CHOICE_COL;
+		int row = i / Layout::CHOICE_COL;
+		Vec2 textLeft = origin + Vec2{ step.x * col, step.y * row };
+
+		bool selected = (i == m_selectChoice);
+		COLORREF color = selected ? Layout::CHOICE_COLOR_SELECT
+			: Layout::CHOICE_COLOR_DEFAULT;
+
+		if (selected)
+		{
+			Vec2 iconPos = { textLeft.x - Layout::CHOICE_HEART_GAP, textLeft.y };
+			Utils::DrawTexture(hdc, heart, iconPos, Layout::DEFAULT_PLAYER_SIZE);
 		}
 
-		Utils::DrawTextColorBox(hdc, pos, size, choice.GetName(), color);
+		Vec2 bulletSize = { 12.f, size.y };
+		Vec2 bulletPos = { textLeft.x - Layout::CHOICE_BULLET_GAP + bulletSize.x / 2.f, textLeft.y };
+		Utils::DrawTextColorBox(hdc, bulletPos, bulletSize, Layout::CHOICE_BULLET, Layout::CHOICE_COLOR_DEFAULT);
+
+		Vec2 textPos = { textLeft.x + size.x / 2.f, textLeft.y };
+		Utils::DrawTextColorBox(hdc, textPos, size, choice.GetName(), color, leftAlign);
 	}
 }
 void MainBox::MoveChoice(Vec2 dir)
 {
 	Vec2 next = m_selectChoicePointer + dir;
-	if (next.x < 0) next.x = Layout::CHOICE_ROW;
-	else if (next.x > Layout::CHOICE_ROW) next.x = 0;
-	if (next.y < 0) next.y = Layout::CHOICE_COL;
-	else if (next.y > Layout::CHOICE_COL) next.y = 0;
+	if (next.x < 0) next.x = Layout::CHOICE_COL-1;
+	else if (next.x > Layout::CHOICE_COL-1) next.x = 0;
+	if (next.y < 0) next.y = Layout::CHOICE_ROW-1;
+	else if (next.y > Layout::CHOICE_ROW-1) next.y = 0;
 
 	int idx = next.x + next.y * Layout::CHOICE_COL;
+	if (m_choices[idx].GetName().empty())
+		return;
+	
+	m_selectChoicePointer = next;
 	m_selectChoice = idx;
 }
 void MainBox::SetTarget(Vec2 pos, Vec2 size)
