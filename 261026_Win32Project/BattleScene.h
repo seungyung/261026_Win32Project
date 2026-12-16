@@ -27,6 +27,7 @@ public:
 	//Player* GetPlayer() const { return m_player; }
 protected:
 	void OnUpdate() override;
+	void OnRender(HDC hdc) override;
 	void OnRelease() override;
 private:
 	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}

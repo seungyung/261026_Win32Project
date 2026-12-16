@@ -2,11 +2,16 @@
 #include "SceneManager.h"
 #include "BattleScene.h"
 #include "TitleScene.h"
+#include "RewardScene.h"
+#include "RestScene.h"
 #include "CollisionManager.h"
+#include "MapManager.h"
 void SceneManager::Init()
 {
 	RegisterScene<BattleScene>(L"Battle");
 	RegisterScene<TitleScene>(L"Title");
+	RegisterScene<RewardScene>(L"Reward");
+	RegisterScene<RestScene>(L"Rest");
 
 	LoadScene(L"Title");
 }
@@ -37,6 +42,16 @@ void SceneManager::Release()
 
 void SceneManager::Update()
 {
+	if (m_curScene != nullptr && m_nextScene == nullptr && GET_KEYDOWN(Key::E))
+	{
+		if (m_curScene == m_scenes.at(L"Title").get())
+			GET_SINGLE(MapManager)->StartRun();
+		else
+			GET_SINGLE(MapManager)->CompleteStage();
+
+		return;
+	}
+
 	if (m_curScene != nullptr)
 		m_curScene->Update();
 	//// 예약된 씬이 있으면

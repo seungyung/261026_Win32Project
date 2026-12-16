@@ -18,11 +18,13 @@ private:
 	void RegisterBrushes();
 	void RegisterPens();
 	void RegisterFonts();
+	void ReleaseFonts();
 private:
 	HPEN m_pens[(int)PenType::END] = {};
 	HBRUSH m_brushes[(int)BrushType::END] = {};
 	HFONT m_fonts[(int)FontType::END] = {};
 	fs::path m_resPath;
+	fs::path m_fontPath;
 	std::unordered_map<wstring, std::unique_ptr<Texture>> m_textures;
 };
 

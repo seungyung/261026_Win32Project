@@ -43,3 +43,18 @@ enum class FontType
 	SUBTITLE,
 	END
 };
+
+enum class StageType
+{
+	Battle,
+	Reward,
+	Rest,
+	MiniBoss,
+	Boss
+};
+
+enum class CycleType
+{
+	Normal,
+	Final
+};

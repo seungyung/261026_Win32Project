@@ -11,6 +11,7 @@ public:
 private:
 	void MainUpdate();
 	void MainRender();
+	void MainRenderHighResolution();
 	void CreateBackBuffer();
 	void ReleaseBackBuffer();
 public:
@@ -34,6 +35,9 @@ private:
 	// 비트맵
 	HBITMAP m_hBackBit;
 	HDC		m_hBackDC;
+	// 고해상도 씬용 비트맵 (창 크기)
+	HBITMAP m_hHighBackBit = nullptr;
+	HDC		m_hHighBackDC = nullptr;
 	HWND	m_hWnd;
 	HDC		m_hDC;
 	HWND m_hSubWnd;

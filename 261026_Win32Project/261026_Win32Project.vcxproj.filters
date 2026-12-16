@@ -41,6 +41,9 @@
     <Filter Include="Engine\99. Headers">
       <UniqueIdentifier>{6ad1169d-731b-4110-9ef3-ccd5623be919}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\03. Object\Effect">
+      <UniqueIdentifier>{4c8feac5-1b36-43f5-a642-3e3b082d532b}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Engine\06. Component\Animation">
       <UniqueIdentifier>{1e58e0fb-9f04-432a-bd04-180d90d88208}</UniqueIdentifier>
     </Filter>
@@ -62,11 +65,28 @@
     <Filter Include="Game\KDS\Scene">
       <UniqueIdentifier>{fbd64193-8e1a-4e62-9598-1179d7461870}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\KDS\UI">
+      <UniqueIdentifier>{6a99eac3-a2ba-45d4-bc23-3f2f2707abfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KDS\MapSystem">
+      <UniqueIdentifier>{479e37b4-0a39-41d5-86d5-0599826de392}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KDS\ArtifactSystem">
+      <UniqueIdentifier>{0d08c58b-535e-4281-9b56-4c7617cafe49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KDS\Artifact">
+      <UniqueIdentifier>{c111fc5c-030d-4bf4-82c7-f1a9644792f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KDS\ConditionArtifact">
+      <UniqueIdentifier>{712556D0-DF82-4C4C-817B-C09A7F4C0BDE}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
     <Filter Include="Engine\03. Object\Teacher">
       <UniqueIdentifier>{8d6d1949-67ce-400e-91d4-fd4a24684876}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\03. Object\Teacher\Effect">
-      <UniqueIdentifier>{4c8feac5-1b36-43f5-a642-3e3b082d532b}</UniqueIdentifier>
+      <UniqueIdentifier>{AB546EE0-8743-4E2E-85B1-24D817953645}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\KSY\BattleScene">
       <UniqueIdentifier>{0564be4e-35e3-4e75-8bc4-9627b2ce60b1}</UniqueIdentifier>
@@ -89,6 +109,30 @@
     <Filter Include="Game\KSY\Bag\Item">
       <UniqueIdentifier>{7c04f482-528c-4fad-beab-574f6efc343e}</UniqueIdentifier>
     </Filter>
+    <ClInclude Include="Artifact.h">
+      <Filter>Game\KDS\ArtifactSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="StatArtifact.h">
+      <Filter>Game\KDS\ArtifactSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ConditionalStatArtifact.h">
+      <Filter>Game\KDS\ArtifactSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Dagger.h">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
+    <ClInclude Include="GlassCannon.h">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
+    <ClInclude Include="SecondHeart.h">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
+    <ClInclude Include="Reduction.h">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
+    <ClInclude Include="Berserker.h">
+      <Filter>Game\KDS\ConditionArtifact</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="261026_Win32Project.h">
@@ -140,10 +184,13 @@
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="Splash.h">
-      <Filter>Engine\03. Object\Teacher\Effect</Filter>
+      <Filter>Engine\03. Object\Effect</Filter>
     </ClInclude>
     <ClInclude Include="Object.h">
       <Filter>Engine\03. Object</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene.h">
+      <Filter>Engine\04. Scene</Filter>
     </ClInclude>
     <ClInclude Include="Scene.h">
       <Filter>Engine\04. Scene</Filter>
@@ -180,6 +227,33 @@
     </ClInclude>
     <ClInclude Include="Utils.h">
       <Filter>Engine\08. Module</Filter>
+    </ClInclude>
+    <ClInclude Include="RewardScene.h">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="RestScene.h">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="StageUI.h">
+      <Filter>Game\KDS\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Ease.h">
+      <Filter>Engine\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="ContentLibrary.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MapData.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MapGenerator.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="MainBox.h">
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
     <ClInclude Include="BattlePahse.h">
       <Filter>Game\KSY\BattleScene</Filter>
@@ -284,10 +358,13 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="Splash.cpp">
-      <Filter>Engine\03. Object\Teacher\Effect</Filter>
+      <Filter>Engine\03. Object\Effect</Filter>
     </ClCompile>
     <ClCompile Include="Object.cpp">
       <Filter>Engine\03. Object</Filter>
+    </ClCompile>
+    <ClCompile Include="GameScene.cpp">
+      <Filter>Engine\04. Scene</Filter>
     </ClCompile>
     <ClCompile Include="Scene.cpp">
       <Filter>Engine\04. Scene</Filter>
@@ -325,6 +402,27 @@
     <ClCompile Include="Utils.cpp">
       <Filter>Engine\08. Module</Filter>
     </ClCompile>
+    <ClCompile Include="RewardScene.cpp">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="RestScene.cpp">
+      <Filter>Game\KDS\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="StageUI.cpp">
+      <Filter>Game\KDS\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="ContentLibrary.cpp">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="MapGenerator.cpp">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>Game\KDS\MapSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="MainBox.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClCompile>
     <ClCompile Include="Formation.cpp">
       <Filter>Engine\03. Object\Teacher</Filter>
     </ClCompile>
@@ -348,6 +446,27 @@
     </ClCompile>
     <ClCompile Include="TestEnemy.cpp">
       <Filter>Game\KSY\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthBar.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="StatArtifact.cpp">
+      <Filter>Game\KDS\ArtifactSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="ConditionalStatArtifact.cpp">
+      <Filter>Game\KDS\ArtifactSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Dagger.cpp">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
+    <ClCompile Include="GlassCannon.cpp">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
+    <ClCompile Include="SecondHeart.cpp">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClCompile>
     <ClCompile Include="Bullet.cpp">
       <Filter>Game\KSY\Enemy</Filter>
@@ -375,6 +494,11 @@
     </ClCompile>
     <ClCompile Include="Pie.cpp">
       <Filter>Game\KSY\Bag\Item</Filter>
+    <ClCompile Include="Reduction.cpp">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
+    <ClCompile Include="Berserker.cpp">
+      <Filter>Game\KDS\ConditionArtifact</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

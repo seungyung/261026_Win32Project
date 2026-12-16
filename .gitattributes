@@ -1,1 +1,26 @@
-*.vcxproj.filters merge=union
+# Visual Studio Project
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.vcxproj.filters text eol=crlf
+
+# Source Code
+*.cpp text eol=crlf
+*.h text eol=crlf
+*.hpp text eol=crlf
+
+# Image
+*.bmp binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Audio
+*.wav binary
+*.mp3 binary
+*.ogg binary
+
+# Build
+*.exe binary
+*.dll binary
+*.lib binary
+*.pdb binary
