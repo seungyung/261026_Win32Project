@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="리소스 파일">
+    <Filter Include="??? ??">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
@@ -219,9 +219,6 @@
     <ClInclude Include="Utils.h">
       <Filter>Engine\08. Module</Filter>
     </ClInclude>
-    <ClInclude Include="RewardScene.h">
-      <Filter>Game\KDS\Scene</Filter>
-    </ClInclude>
     <ClInclude Include="RestScene.h">
       <Filter>Game\KDS\Scene</Filter>
     </ClInclude>
@@ -291,15 +288,15 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="261026_Win32Project.rc">
-      <Filter>리소스 파일</Filter>
+      <Filter>??? ??</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <Image Include="small.ico">
-      <Filter>리소스 파일</Filter>
+      <Filter>??? ??</Filter>
     </Image>
     <Image Include="261026_Win32Project.ico">
-      <Filter>리소스 파일</Filter>
+      <Filter>??? ??</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>
@@ -378,9 +375,6 @@
     <ClCompile Include="Utils.cpp">
       <Filter>Engine\08. Module</Filter>
     </ClCompile>
-    <ClCompile Include="RewardScene.cpp">
-      <Filter>Game\KDS\Scene</Filter>
-    </ClCompile>
     <ClCompile Include="RestScene.cpp">
       <Filter>Game\KDS\Scene</Filter>
     </ClCompile>
@@ -456,5 +450,8 @@
     <ClCompile Include="Berserker.cpp">
       <Filter>Game\KDS\ConditionArtifact</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
   </ItemGroup>
 </Project>

@@ -41,13 +41,14 @@ enum class FontType
 {
 	TITLE,
 	SUBTITLE,
+	DIALOG,
+	NAME,
 	END
 };
 
 enum class StageType
 {
 	Battle,
-	Reward,
 	Rest,
 	MiniBoss,
 	Boss

@@ -104,6 +104,8 @@ void BattleScene::OnUpdate()
 	}
 }
 
+void BattleScene::OnRender(HDC hdc){}
+
 void BattleScene::OnRelease()
 {
 }
