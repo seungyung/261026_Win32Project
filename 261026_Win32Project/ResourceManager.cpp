@@ -31,9 +31,9 @@ void ResourceManager::RegisterPens()
 {
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 40, 40));
 	m_pens[(int)PenType::DarkRed] = ::CreatePen(PS_SOLID, 1, RGB(120, 0, 0));
-	m_pens[(int)PenType::Orange2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 0));
-	m_pens[(int)PenType::Yellow1] = ::CreatePen(PS_SOLID, 1, RGB(255, 220, 0));
-	m_pens[(int)PenType::Yellow2] = ::CreatePen(PS_SOLID, 2, RGB(255, 220, 0));
+	m_pens[(int)PenType::Orange2] = ::CreatePen(PS_SOLID, 2, RGB(255, 100, 0));
+	m_pens[(int)PenType::Yellow1] = ::CreatePen(PS_SOLID, 1, RGB(255, 255, 0));
+	m_pens[(int)PenType::Yellow2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 0));
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(40, 200, 80));
 	m_pens[(int)PenType::White1] = ::CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
 	m_pens[(int)PenType::White2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 255));

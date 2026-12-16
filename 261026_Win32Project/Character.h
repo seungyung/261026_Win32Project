@@ -1,6 +1,8 @@
 #pragma once
 #include "Object.h"
 
+using std::clamp;
+
 class Character : public Object
 {
 public:
@@ -11,6 +13,7 @@ public:
 	virtual ~Character() = default;
 public:
 	//나중에 stat 시스템을 만들면 게터들 활용할 듯
+	void SetHp(int hp) { m_hp = clamp(hp, 0, DEFAULT_MAXHP); }
 	int GetHp() const { return m_hp; }
 	int GetMaxHp() const { return DEFAULT_MAXHP; }
 	int GetAtk() const { return DEFAULT_ATK; }

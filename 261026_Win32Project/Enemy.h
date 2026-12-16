@@ -10,7 +10,9 @@ public:
 		SetPos(Layout::DEFAULT_ENEMY_POS);
 		SetSize(Layout::DEFAULT_ENEMY_SIZE);
 	}
-//public:
-	//virtual void Render(HDC hdc) = 0;
+public:
+	wstring GetName() const { return m_enemy; }
+private:
+	wstring m_enemy;
 };
 

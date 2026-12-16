@@ -9,14 +9,17 @@
 #include "SceneManager.h"
 #include "TestEnemy.h"
 #include "Button.h"
+#include "Choice.h"
+#include "Bag.h"
+#include "IEatable.h"
 
 void BattleScene::Init()
 {
 	m_phaseTime = 0.f;
 
+	SetEnemy(new TestEnemy());
+
 	m_mainBox = AddObject<MainBox>(Layer::UI);
-	m_mainBox->SetTarget(Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE);
-	m_mainBox->SnapToTarget();
 
 	m_player = AddObject<Player>(Layer::Player);
 	m_player->SetPos(Layout::DEFAULT_PLAYER_POS);
@@ -24,41 +27,38 @@ void BattleScene::Init()
 	m_player->SetBox(m_mainBox);
 	m_player->SetActive(false);
 
+	m_bag = new Bag();
+
 	m_healthBar = AddObject<HealthBar>(Layer::UI);
 	m_healthBar->SetPlayer(m_player);
 	m_healthBar->SetActive(true);
-
-	m_enemy = AddObject<TestEnemy>(Layer::Enemy);
-	m_enemy->SetActive(true);
 
 	m_actionCommand = AddObject<TimingBar>(Layer::UI);
 	m_actionCommand->SetPos(Layout::MENU_BOX_POS);
 	m_actionCommand->SetActive(false);
 
-	m_button1 = AddObject<Button>(Layer::UI);
-	m_button1->SetPos(Layout::BUTTON1_POS);
-	m_button1->SetSize(Layout::BUTTON_SIZE);
-	m_button1->SetActive(false);
+	Vec2 btnSize = { Layout::BUTTON_SIZE.x, 0.f };
+	for (int i = 0; i < Layout::BUTTON_COUNT; ++i)
+	{
+		m_buttons[i] = AddObject<Button>(Layer::UI);
+		m_buttons[i]->SetPos(Layout::BUTTON1_POS + (Layout::BUTTON_OFFSET + btnSize) * i);
+		m_buttons[i]->SetSize(Layout::BUTTON_SIZE);
+		m_buttons[i]->SetActive(false);
+		m_buttons[i]->SetName(Layout::BUTTON_TEXTS[i]);
+	}
 
-	m_button2 = AddObject<Button>(Layer::UI);
-	m_button2->SetPos(Layout::BUTTON2_POS);
-	m_button2->SetSize(Layout::BUTTON_SIZE);
-	m_button2->SetActive(false);
-
-	m_button3 = AddObject<Button>(Layer::UI);
-	m_button3->SetPos(Layout::BUTTON3_POS);
-	m_button3->SetSize(Layout::BUTTON_SIZE);
-	m_button3->SetActive(false);
-
-	m_button4 = AddObject<Button>(Layer::UI);
-	m_button4->SetPos(Layout::BUTTON4_POS);
-	m_button4->SetSize(Layout::BUTTON_SIZE);
-	m_button4->SetActive(false);
+	Button* actionButton = m_buttons[(int)Layout::ButtonType::ACTION];
+	Button* bagButton = m_buttons[(int)Layout::ButtonType::BAG];
+	//actionButton->RegisterOnSelected([actionButton]() {;});
+	//bagButton->RegisterOnSelected([bagButton]() {;});
 	
-	SelectedButton(0);
+	SelectButton(0);
 	ChangePhase(BattlePhase::Menu);
 }
-
+void BattleScene::SetEnemy(Enemy* enemy)
+{
+	m_enemy = enemy;
+}
 void BattleScene::OnUpdate()
 {
 	m_phaseTime += fDT;
@@ -66,14 +66,34 @@ void BattleScene::OnUpdate()
 	switch (m_phase)
 	{
 	case BattlePhase::Menu:
-		if (GET_KEYDOWN(Key::A)) SelectedButton(m_btnSelectedIdx - 1);
-		if (GET_KEYDOWN(Key::D)) SelectedButton(m_btnSelectedIdx + 1);
-
-		if (ConfirmDown())
+		if (m_mainBox->m_isChoosing)
 		{
-			if (m_btnSelectedIdx == 0)
-				ChangePhase(BattlePhase::Attack);
+			if (GET_KEYDOWN(Key::A)) m_mainBox->MoveChoice({-1, 0});
+			if (GET_KEYDOWN(Key::D)) m_mainBox->MoveChoice({ 1, 0 });
+			if (GET_KEYDOWN(Key::S)) m_mainBox->MoveChoice({ 0, -1 });
+			if (GET_KEYDOWN(Key::W)) m_mainBox->MoveChoice({ 0, 1 });
+			if (GET_KEYDOWN(Key::ESC))
+			{
+				SelectButton(m_btnSelectedIdx);
+				m_mainBox->m_isChoosing = false;
+			}
 		}
+		else
+		{
+			if (GET_KEYDOWN(Key::A)) SelectButton(m_btnSelectedIdx - 1);
+			if (GET_KEYDOWN(Key::D)) SelectButton(m_btnSelectedIdx + 1);
+			if (ConfirmDown())
+			{
+				DeselectButton();
+				m_mainBox->m_isChoosing = true;
+			}
+		}
+
+		//if (ConfirmDown())
+		//{
+		//	if (m_btnSelectedIdx == 0)
+		//		ChangePhase(BattlePhase::Attack);
+		//}
 		break;
 	case BattlePhase::Attack:
 		if (m_actionCommand->IsDone())
@@ -87,7 +107,7 @@ void BattleScene::OnUpdate()
 			ChangePhase(m_enemy->IsDead() ? BattlePhase::Win : BattlePhase::BoxResize);
 		break;
 	case BattlePhase::BoxResize:
-		if (m_mainBox->IsArrived())
+		if (m_mainBox->IsSnapped())
 			ChangePhase(BattlePhase::Defend);
 		break;
 	case BattlePhase::Defend:
@@ -132,26 +152,21 @@ void BattleScene::ChangePhase(BattlePhase next)
 	case BattlePhase::Menu:
 		m_player->SetActive(false);
 		m_actionCommand->SetActive(false);
-		
 		m_mainBox->SetTarget(Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE);
 		m_mainBox->SetActive(true);
-		m_button1->SetActive(true);
-		m_button2->SetActive(true);
-		m_button3->SetActive(true);
-		m_button4->SetActive(true);
+
+		AllButtonSetActive(true);
 		break;
 	case BattlePhase::Attack:
 		m_player->SetActive(false);
-		m_button1->SetActive(false);
-		m_button2->SetActive(false);
-		m_button3->SetActive(false);
-		m_button4->SetActive(false);
+		AllButtonSetActive(false);
 
 		m_actionCommand->SetActive(true);
 		m_actionCommand->Start();
 		break;
 	case BattlePhase::Defend:
 		m_actionCommand->SetActive(false);
+		AllButtonSetActive(false);
 
 		m_mainBox->SetTarget(Layout::DEFEND_BOX_POS, Layout::DEFEND_BOX_SIZE);
 		m_player->SetPos(m_mainBox->GetPos());
@@ -164,39 +179,43 @@ void BattleScene::ChangePhase(BattlePhase next)
 		break;
 	}
 }
-
-void BattleScene::SelectedButton(int idx)
+void BattleScene::AllButtonSetActive(bool active)
 {
-	if (idx > 3) idx = 0;
-	else if (idx < 0) idx = 3;
-	m_btnSelectedIdx = idx;
+	for (int i = 0; i < Layout::BUTTON_COUNT; ++i)
+		m_buttons[i]->SetActive(active);
+}
+void BattleScene::DeselectButton()
+{
+	m_buttons[m_btnSelectedIdx]->Deselect();
+	m_btnSelectedIdx = -1;
+}
+void BattleScene::SelectButton(int idx)
+{
+	if (idx > Layout::BUTTON_COUNT - 1) idx = 0;
+	else if (idx < 0) idx = Layout::BUTTON_COUNT - 1;
 
-	if (idx == 0)
+	m_buttons[m_btnSelectedIdx]->Deselect();
+	m_btnSelectedIdx = idx;
+	m_buttons[m_btnSelectedIdx]->Select();
+}
+
+array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBattleChoice()
+{
+	return { { Choice(m_enemy->GetName(), nullptr) } };   // ³ª¸ÓÁö 3Ä­Àº ºó Choice
+}
+array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
+{
+	const auto& elements = m_bag->GetElements();
+
+	if (elements.empty()) return {};
+
+	array<Choice, Layout::CHOICE_COUNT> result;
+	for (int i = 0; i < Layout::CHOICE_COUNT; ++i)
 	{
-		m_button1->SetSelected(true);
-		m_button2->SetSelected(false);
-		m_button3->SetSelected(false);
-		m_button4->SetSelected(false);
+		if (elements[i] == nullptr) continue;
+		IEatable& eatable = *elements[i];
+		auto onConfirm = [this, &eatable]() {eatable.Eat(*m_player);};
+		result[i] = Choice(eatable.GetName(), onConfirm);
 	}
-	else if (idx == 1)
-	{
-		m_button1->SetSelected(false);
-		m_button2->SetSelected(true);
-		m_button3->SetSelected(false);
-		m_button4->SetSelected(false);
-	}
-	else if (idx == 2)
-	{
-		m_button1->SetSelected(false);
-		m_button2->SetSelected(false);
-		m_button3->SetSelected(true);
-		m_button4->SetSelected(false);
-	}
-	else if (idx == 3)
-	{
-		m_button1->SetSelected(false);
-		m_button2->SetSelected(false);
-		m_button3->SetSelected(false);
-		m_button4->SetSelected(true);
-	}
+	return result;
 }

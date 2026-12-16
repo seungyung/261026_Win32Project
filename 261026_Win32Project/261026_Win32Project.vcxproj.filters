@@ -80,6 +80,15 @@
     <Filter Include="Game\KSY\Player\ActionCommand">
       <UniqueIdentifier>{8eae9c11-6dd7-43cd-91ef-78228f18856a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\KSY\Bag">
+      <UniqueIdentifier>{089b63d5-c8d0-48c2-8099-7aa9a18e2460}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KSY\BattleScene\UI">
+      <UniqueIdentifier>{35173b6d-0978-45bd-ad56-0b10afce60d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KSY\Bag\Item">
+      <UniqueIdentifier>{7c04f482-528c-4fad-beab-574f6efc343e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="261026_Win32Project.h">
@@ -172,9 +181,6 @@
     <ClInclude Include="Utils.h">
       <Filter>Engine\08. Module</Filter>
     </ClInclude>
-    <ClInclude Include="MainBox.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
     <ClInclude Include="BattlePahse.h">
       <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
@@ -205,17 +211,32 @@
     <ClInclude Include="BattleSettings.h">
       <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
-    <ClInclude Include="HealthBar.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="Button.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
     <ClInclude Include="Bullet.h">
       <Filter>Game\KSY\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="EnemyPattern.h">
       <Filter>Game\KSY\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="MainBox.h">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Choice.h">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Bag.h">
+      <Filter>Game\KSY\Bag</Filter>
+    </ClInclude>
+    <ClInclude Include="IEatable.h">
+      <Filter>Game\KSY\Bag</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="HealthBar.h">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Pie.h">
+      <Filter>Game\KSY\Bag\Item</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -304,9 +325,6 @@
     <ClCompile Include="Utils.cpp">
       <Filter>Engine\08. Module</Filter>
     </ClCompile>
-    <ClCompile Include="MainBox.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClCompile>
     <ClCompile Include="Formation.cpp">
       <Filter>Engine\03. Object\Teacher</Filter>
     </ClCompile>
@@ -331,17 +349,32 @@
     <ClCompile Include="TestEnemy.cpp">
       <Filter>Game\KSY\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="HealthBar.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClCompile>
     <ClCompile Include="Bullet.cpp">
       <Filter>Game\KSY\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="EnemyPattern.cpp">
       <Filter>Game\KSY\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="MainBox.cpp">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Choice.cpp">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Bag.cpp">
+      <Filter>Game\KSY\Bag</Filter>
+    </ClCompile>
+    <ClCompile Include="IEatable.cpp">
+      <Filter>Game\KSY\Bag</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthBar.cpp">
+      <Filter>Game\KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Pie.cpp">
+      <Filter>Game\KSY\Bag\Item</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

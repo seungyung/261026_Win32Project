@@ -10,6 +10,15 @@ namespace Layout
 	static constexpr Vec2 DEFEND_BOX_POS = MENU_BOX_POS;
 	static constexpr Vec2 DEFEND_BOX_SIZE = { 155.f, 110.f };
 
+	static constexpr int CHOICE_ROW = 2;
+	static constexpr int CHOICE_COL = 2;
+	static constexpr int CHOICE_COUNT = CHOICE_ROW * CHOICE_COL;
+	static constexpr Vec2 CHOICE_ORIGIN = { 40.f, 20.f };
+	static constexpr Vec2 CHOICE_STEP = { 260.f, 36.f };
+	static constexpr Vec2 CHOICE_TEXT_SIZE = { 220.f, 30.f };
+	static constexpr COLORREF CHOICE_COLOR_DEFAULT = Colors::White;
+	static constexpr COLORREF CHOICE_COLOR_SELECT = Colors::Yellow;
+
 	//HUD
 	static constexpr float HP_ROW_Y = 290.f;
 	static constexpr Vec2 HPBAR_POS = { WINDOW_WIDTH / 2.f, HP_ROW_Y };
@@ -20,23 +29,21 @@ namespace Layout
 	static constexpr Vec2 HPBAR_TEXT_SIZE = { 80.f, 15.f };
 	static constexpr Vec2 HPBAR_TEXT_POS = { HPBAR_POS.x + HPBAR_SIZE.x / 2.f + 5.f, HP_ROW_Y - HPBAR_TEXT_SIZE.y / 2.f };
 
-	//언더테일은 640x480 화면 기준으로 FIGHT / ACT / ITEM / MERCY 버튼이 각각 약 
-// 110x42 픽셀이고, 화면 하단(y 약 432)에 4개가 가로로 고르게 배치돼 있어요.
-// 버튼 사이 간격은 약 45~50px입니다.공식 수치가 아니라 스크린샷 기준 근사치예요.
-
-//	640x480 기준 근사치(왼쪽 위 좌표, 각 110x42)예요.
-
-//	FIGHT: (32, 432)
-//	ACT : (185, 432)
-//	ITEM : (345, 432)
-//	MERCY : (500, 432)
-
 	//Button
-	static constexpr Vec2 BUTTON1_POS = { 32, 432 };
-	static constexpr Vec2 BUTTON2_POS = { 185, 432 };
-	static constexpr Vec2 BUTTON3_POS = { 345, 432 };
-	static constexpr Vec2 BUTTON4_POS = { 500, 432 };
+	enum class ButtonType
+	{
+		ACTION = 0,
+		BAG = 1
+	};
+	static constexpr int BUTTON_COUNT = 2;
+	static constexpr float BUTTON_ROW_Y = 330.f;
 	static constexpr Vec2 BUTTON_SIZE = { 110.f, 42.f };
+	static constexpr Vec2 BUTTON1_POS = { 95.f, BUTTON_ROW_Y };
+	static constexpr Vec2 BUTTON_OFFSET = { 40.f, 0.f };
+
+	static constexpr const wchar_t* BUTTON_TEXTS[BUTTON_COUNT] = { L"공격", L"가방" };
+	static constexpr Vec2 BUTTON_ICONWITHTEXT_OFFSET{ 10.f, 0.f };
+	static constexpr Vec2 BUTTON_ICON_OFFSET = { -30.f, 0.f };
 
 	//Enemy
 	static constexpr Vec2 DEFAULT_ENEMY_POS = { WINDOW_WIDTH / 2.f, 70.f };

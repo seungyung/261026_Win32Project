@@ -1,6 +1,12 @@
 #pragma once
+#include <array>
+
 #include "Scene.h"
 #include "BattlePahse.h"
+#include "BattleSettings.h"
+#include "Choice.h"
+
+using std::array;
 
 class MainBox;
 class HealthBar;
@@ -8,6 +14,7 @@ class Player;
 class Enemy;
 class ActionCommand;
 class Button;
+class Bag;
 
 class BattleScene : public Scene
 {
@@ -15,33 +22,40 @@ public:
 	// Scene을(를) 통해 상속됨
 	void Init() override;
 public:
-	MainBox* GetBox() const { return m_mainBox; }
-	Player* GetPlayer() const { return m_player; }
-	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}
+	void SetEnemy(Enemy* enemy);
+	//MainBox* GetBox() const { return m_mainBox; }
+	//Player* GetPlayer() const { return m_player; }
 protected:
 	void OnUpdate() override;
 	void OnRelease() override;
 private:
+	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}
 	void ApplyPlayerAttack();
 	void ChangePhase(BattlePhase next);
-	void SelectedButton(int idx);
+
+	void AllButtonSetActive(bool active);
+	void DeselectButton();
+	void SelectButton(int idx);
+
+	array<Choice, Layout::CHOICE_COUNT> BuildBattleChoice();
+	array<Choice, Layout::CHOICE_COUNT> BuildBagChoice();
 private:
+	//Player
+	Player* m_player;
+	Bag* m_bag;
+	int m_lastDamage;
+
+	//UI
 	MainBox* m_mainBox;
 	HealthBar* m_healthBar;
-	Player* m_player;
-	Enemy* m_enemy;
 	ActionCommand* m_actionCommand;
-
-	Button* m_button1;
-	Button* m_button2;
-	Button* m_button3;
-	Button* m_button4;
+	Button* m_buttons[Layout::BUTTON_COUNT];
 	int m_btnSelectedIdx;
 	
+	//Enemy
+	Enemy* m_enemy;
+	
+	//Scene
 	BattlePhase m_phase = BattlePhase::Menu;
-	int m_lastDamage;
 	float m_phaseTime;
 };
-
-
-
