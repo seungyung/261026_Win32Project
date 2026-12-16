@@ -77,25 +77,16 @@
     <Filter Include="Game\KDS\Artifact">
       <UniqueIdentifier>{c111fc5c-030d-4bf4-82c7-f1a9644792f6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\KDS\ConditionArtifact">
+      <UniqueIdentifier>{712556D0-DF82-4C4C-817B-C09A7F4C0BDE}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="SoundManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="261026_Win32Project.h">
-      <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="framework.h">
-      <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>Default</Filter>
-    </ClInclude>
     <Filter Include="Engine\03. Object\Teacher">
       <UniqueIdentifier>{8d6d1949-67ce-400e-91d4-fd4a24684876}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\03. Object\Teacher\Effect">
-      <UniqueIdentifier>{4c8feac5-1b36-43f5-a642-3e3b082d532b}</UniqueIdentifier>
+      <UniqueIdentifier>{AB546EE0-8743-4E2E-85B1-24D817953645}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\KSY\BattleScene">
       <UniqueIdentifier>{0564be4e-35e3-4e75-8bc4-9627b2ce60b1}</UniqueIdentifier>
@@ -118,9 +109,6 @@
     <ClInclude Include="ConditionalStatArtifact.h">
       <Filter>Game\KDS\ArtifactSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Redution.h">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClInclude>
     <ClInclude Include="Dagger.h">
       <Filter>Game\KDS\Artifact</Filter>
     </ClInclude>
@@ -129,6 +117,12 @@
     </ClInclude>
     <ClInclude Include="SecondHeart.h">
       <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
+    <ClInclude Include="Reduction.h">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClInclude>
+    <ClInclude Include="Berserker.h">
+      <Filter>Game\KDS\ConditionArtifact</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -183,17 +177,7 @@
     <ClInclude Include="Splash.h">
       <Filter>Engine\03. Object\Effect</Filter>
     </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>Engine\03. Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Formation.h">
-      <Filter>Engine\03. Object</Filter>
-      <Filter>Engine\03. Object\Teacher\Effect</Filter>
-    </ClInclude>
     <ClInclude Include="Object.h">
-      <Filter>Engine\03. Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.h">
       <Filter>Engine\03. Object</Filter>
     </ClInclude>
     <ClInclude Include="GameScene.h">
@@ -319,9 +303,6 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="SoundManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>Engine\99. Headers</Filter>
     </ClCompile>
@@ -355,17 +336,7 @@
     <ClCompile Include="Splash.cpp">
       <Filter>Engine\03. Object\Effect</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="Formation.cpp">
-      <Filter>Engine\03. Object</Filter>
-      <Filter>Engine\03. Object\Teacher\Effect</Filter>
-    </ClCompile>
     <ClCompile Include="Object.cpp">
-      <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
       <Filter>Engine\03. Object</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
@@ -461,9 +432,6 @@
     <ClCompile Include="ConditionalStatArtifact.cpp">
       <Filter>Game\KDS\ArtifactSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Redution.cpp">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClCompile>
     <ClCompile Include="Dagger.cpp">
       <Filter>Game\KDS\Artifact</Filter>
     </ClCompile>
@@ -472,6 +440,7 @@
     </ClCompile>
     <ClCompile Include="SecondHeart.cpp">
       <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
     <ClCompile Include="Button.cpp">
       <Filter>Game\KSY\BattleScene</Filter>
     </ClCompile>
@@ -480,6 +449,12 @@
     </ClCompile>
     <ClCompile Include="EnemyPattern.cpp">
       <Filter>Game\KSY\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Reduction.cpp">
+      <Filter>Game\KDS\Artifact</Filter>
+    </ClCompile>
+    <ClCompile Include="Berserker.cpp">
+      <Filter>Game\KDS\ConditionArtifact</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

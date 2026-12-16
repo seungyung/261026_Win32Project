@@ -1,12 +1,12 @@
 ﻿#pragma once
 #include "StatArtifact.h"
 
-class Redution : public StatArtifact
+class Reduction : public StatArtifact
 {
 	
 public:
 
-	Redution();
+	Reduction();
 
 	// StatArtifact을(를) 통해 상속됨
 	void Apply(CharacterStats& stats) override;

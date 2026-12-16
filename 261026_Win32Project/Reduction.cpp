@@ -1,19 +1,19 @@
 ﻿#include "pch.h"
-#include "Redution.h"
+#include "Reduction.h"
 #include "Character.h"
 
-Redution::Redution()
+Reduction::Reduction()
 	: StatArtifact(1, L"축소", L"최대 HP -10%, 방어력 +20%")
 {
 }
 
-void Redution::Apply(CharacterStats& stats)
+void Reduction::Apply(CharacterStats& stats)
 {
 	stats.ChangeMaxHp(0, -10);
 	stats.def *= 1.2f;
 }
 
-void Redution::Remove(CharacterStats& stats)
+void Reduction::Remove(CharacterStats& stats)
 {
 	stats.ChangeMaxHp(0, 10);
 	stats.def /= 1.2f;

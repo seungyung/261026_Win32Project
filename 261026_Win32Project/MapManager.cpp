@@ -4,7 +4,7 @@
 #include "SceneManager.h"
 #include "Dagger.h"
 #include "GlassCannon.h"
-#include "Redution.h"
+#include "Reduction.h"
 #include "SecondHeart.h"
 
 void MapManager::StartRun()
@@ -12,7 +12,7 @@ void MapManager::StartRun()
 	m_playerStats = {};
 	m_artifacts.clear();
 	m_rewardPool.clear();
-	m_rewardPool.push_back(std::make_unique<Redution>());
+	m_rewardPool.push_back(std::make_unique<Reduction>());
 	m_rewardPool.push_back(std::make_unique<Dagger>());
 	m_rewardPool.push_back(std::make_unique<GlassCannon>());
 	m_rewardPool.push_back(std::make_unique<SecondHeart>());
