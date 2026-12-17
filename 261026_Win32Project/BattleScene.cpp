@@ -1,14 +1,14 @@
 #include "pch.h"
 #include "BattleSettings.h"
 #include "BattleScene.h"
-#include "MainBox.h"
-#include "HealthBar.h"
+#include "MainBoxUI.h"
+#include "HealthBarUI.h"
 #include "TimingBar.h"
 #include "Player.h"
 #include "Enemy.h"
 #include "SceneManager.h"
 #include "Dummy.h"
-#include "Button.h"
+#include "ButtonUI.h"
 #include "Choice.h"
 #include "Inventory.h"
 #include "IEatable.h"
@@ -29,9 +29,17 @@ void BattleScene::Init()
 	//m_enemy = GenerateEnemy();
 	m_enemy = AddObject<Dummy>(Layer::Enemy);
 
-	GenerateUI();
+	//Init
 	GeneratePlayer();
+	GenerateUI();
+	m_healthBar->SetPlayer(m_player);
+	m_player->SetBox(m_mainBox);
+	m_healthBar->SetActive(true);
+	m_actionCommand->SetActive(false);
+	m_player->SetActive(false);
+	SelectButton(0);
 
+	//보여주기용 코드
 	Inventory& inventory = GET_SINGLE(InventoryManager)->GetInventory();
 	inventory.AddElement(make_unique<CinnamonPie>(), 0);
 	inventory.AddElement(make_unique<CinnamonPie>(), 1);
@@ -199,11 +207,8 @@ void BattleScene::GeneratePlayer()
 	m_player = AddObject<Player>(Layer::Player);
 	m_player->SetPos(Layout::DEFAULT_PLAYER_POS);
 	m_player->SetSize(Layout::DEFAULT_PLAYER_SIZE);
-	m_player->SetBox(m_mainBox);
-	m_player->SetActive(false);
 	m_actionCommand = AddObject<TimingBar>(Layer::UI);
 	m_actionCommand->SetPos(Layout::MENU_BOX_POS);
-	m_actionCommand->SetActive(false);
 }
 Enemy* BattleScene::GenerateEnemy()
 {
@@ -218,29 +223,26 @@ Enemy* BattleScene::GenerateEnemy()
 }
 void BattleScene::GenerateUI()
 {
-	m_mainBox = AddObject<MainBox>(Layer::UI);
-	m_healthBar = AddObject<HealthBar>(Layer::UI);
-	m_healthBar->SetPlayer(m_player);
-	m_healthBar->SetActive(true);
+	m_mainBox = AddObject<MainBoxUI>(Layer::UI);
+	m_healthBar = AddObject<HealthBarUI>(Layer::UI);
 	GenerateButtonUI();
-	SelectButton(0);
 }
 void BattleScene::GenerateButtonUI()
 {
-	Button* button = nullptr;
+	ButtonUI* button = nullptr;
 	for (int i = 0; i < Layout::BUTTON_COUNT; ++i)
 	{
-		m_buttons[i] = AddObject<Button>(Layer::UI);
+		m_buttons[i] = AddObject<ButtonUI>(Layer::UI);
 		button = m_buttons[i];
 		float x = Layout::BUTTON_AREA_LEFT + Layout::BUTTON_AREA_WIDTH * (i + 0.5f) / Layout::BUTTON_COUNT;
 		button->SetPos({ x, Layout::BUTTON_ROW_Y });
 		button->SetSize(Layout::BUTTON_SIZE);
-		button->SetActive(false);
 		button->SetName(Layout::BUTTON_TEXTS[i]);
+		button->SetActive(false);
 	}
 
-	Button* attackButton = m_buttons[(int)Layout::ButtonType::ACTION];
-	Button* bagButton = m_buttons[(int)Layout::ButtonType::BAG];
+	ButtonUI* attackButton = m_buttons[(int)Layout::ButtonType::ACTION];
+	ButtonUI* bagButton = m_buttons[(int)Layout::ButtonType::BAG];
 	attackButton->RegisterOnSelected([this]() { m_mainBox->SetChoices(BuildBattleChoice()); });
 	bagButton->RegisterOnSelected([this]() { m_mainBox->SetChoices(BuildBagChoice()); });
 }

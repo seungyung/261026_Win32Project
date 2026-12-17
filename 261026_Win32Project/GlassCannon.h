@@ -8,7 +8,7 @@ public:
 	GlassCannon();
 
 	// StatArtifact을(를) 통해 상속됨
-	void Apply(CharacterStats& stats) override;
-	void Remove(CharacterStats& stats) override;
+	void Apply(Status& stats) override;
+	void Remove(Status& stats) override;
 };
 

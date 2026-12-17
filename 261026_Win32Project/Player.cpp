@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Player.h"
 #include "CircleCollider.h"
-#include "MainBox.h"
+#include "MainBoxUI.h"
 #include "BattleSettings.h"
 #include "ResourceManager.h"
 
@@ -47,8 +47,8 @@ void Player::KeepInMainBox()
 	Vec2 half = GetSize() / 2.f;
 	Vec2 pos = GetPos();
 
-	pos.x = std::clamp(pos.x, in.left + half.x, in.right - half.x);
-	pos.y = std::clamp(pos.y, in.top + half.y, in.bottom - half.x);
+	pos.x = clamp(pos.x, in.left + half.x, in.right - half.x);
+	pos.y = clamp(pos.y, in.top + half.y, in.bottom - half.x);
 	
 	SetPos(pos);
 }

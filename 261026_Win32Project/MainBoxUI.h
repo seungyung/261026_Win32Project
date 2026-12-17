@@ -8,10 +8,10 @@
 
 using std::array;
 
-class MainBox : public Object
+class MainBoxUI : public Object
 {
 public:
-	MainBox()
+	MainBoxUI()
 	{
 		SetTarget(Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE);
 		SnapToTarget();

@@ -1,7 +1,7 @@
 #pragma once
 #include "Character.h"
 
-class MainBox;
+class MainBoxUI;
 
 class Player : public Character
 {
@@ -10,7 +10,7 @@ public:
 	void Update() override;
 	void Render(HDC hdc) override;
 public:
-	void SetBox(MainBox* box) { m_mainBox = box; }
+	void SetBox(MainBoxUI* box) { m_mainBox = box; }
 	bool IsMoving() const { return m_isMoving; }
 public:
 	void Move();
@@ -18,7 +18,7 @@ public:
 private:
 	static constexpr float DEFAULT_SPEED = 120.f;
 private:
-	MainBox* m_mainBox = nullptr;
+	MainBoxUI* m_mainBox = nullptr;
 	bool m_isMoving = false;
 	//Drawing¿ë »ó¼ö
 private:

@@ -10,7 +10,7 @@
     <ClCompile Include="Bullet.cpp">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Button.cpp">
+    <ClCompile Include="ButtonUI.cpp">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Character.cpp">
@@ -52,7 +52,7 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="HealthBar.cpp">
+    <ClCompile Include="HealthBarUI.cpp">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
@@ -103,7 +103,7 @@
     <ClCompile Include="SceneManager.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
-    <ClCompile Include="MainBox.cpp">
+    <ClCompile Include="MainBoxUI.cpp">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Window.cpp">
@@ -182,7 +182,7 @@
     <ClInclude Include="Bullet.h">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Button.h">
+    <ClInclude Include="ButtonUI.h">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClInclude>
     <ClInclude Include="Character.h">
@@ -233,10 +233,10 @@
     <ClInclude Include="EnemyType.h">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="HealthBar.h">
+    <ClInclude Include="HealthBarUI.h">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClInclude>
-    <ClInclude Include="MainBox.h">
+    <ClInclude Include="MainBoxUI.h">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
@@ -248,7 +248,7 @@
     <ClInclude Include="Artifact.h">
       <Filter>KDS</Filter>
     </ClInclude>
-    <ClInclude Include="CharacterStats.h">
+    <ClInclude Include="Status.h">
       <Filter>KDS</Filter>
     </ClInclude>
     <ClInclude Include="ConditionalStatArtifact.h">

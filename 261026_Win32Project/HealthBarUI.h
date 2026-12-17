@@ -3,10 +3,10 @@
 
 class Player;
 
-class HealthBar : public Object
+class HealthBarUI : public Object
 {
 public:
-	HealthBar();
+	HealthBarUI();
 	void Update() override;
 	void Render(HDC hdc) override;
 public:

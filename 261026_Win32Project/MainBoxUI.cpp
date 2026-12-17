@@ -1,7 +1,7 @@
-#include "MainBox.h"
+#include "MainBoxUI.h"
 #include "ResourceManager.h"
 
-void MainBox::Update()
+void MainBoxUI::Update()
 {
 	float t = std::min(1.f, 10.f * fDT);
 	SetPos(GetPos() + (m_targetPos - GetPos()) * t);
@@ -9,7 +9,7 @@ void MainBox::Update()
 	if (IsSnapped())
 		SnapToTarget();
 }
-void MainBox::Render(HDC hdc)
+void MainBoxUI::Render(HDC hdc)
 {
 	GDISelector pen(hdc, PenType::White2);
 	GDISelector brush(hdc, BrushType::Hollow);
@@ -22,39 +22,39 @@ void MainBox::Render(HDC hdc)
 		ShowTooltip(hdc);
 	}
 }
-void MainBox::RemoveTextAll()
+void MainBoxUI::RemoveTextAll()
 {
 	SetChoices({});
 	SetChoiceResult(L"");
 }
-void MainBox::SetChoiceResult(const wstring& result)
+void MainBoxUI::SetChoiceResult(const wstring& result)
 {
 	m_choiceResult = result;
 }
-void MainBox::ConfirmChoice()
+void MainBoxUI::ConfirmChoice()
 {
 	Choice choice = m_choices[m_selectChoice];
 	if (choice.GetName().empty()) return;
 
 	choice.Confirm();
 }
-bool MainBox::IsSnapped()
+bool MainBoxUI::IsSnapped()
 {
 	return (m_targetSize - GetSize()).Length() < 1.f
 		&& (m_targetPos - GetPos()).Length() < 1.f;
 }
-void MainBox::SnapToTarget()
+void MainBoxUI::SnapToTarget()
 {
 	SetPos(m_targetPos);
 	SetSize(m_targetSize);
 }
-RECT MainBox::GetInnerRect()
+RECT MainBoxUI::GetInnerRect()
 {
 	RECT rt = Utils::MakeRect(GetPos(), GetSize());
 	::InflateRect(&rt, -BORDER, -BORDER);
 	return rt;
 }
-void MainBox::ShowChoice(HDC hdc)
+void MainBoxUI::ShowChoice(HDC hdc)
 {
 	const Vec2 topLeft = GetPos() - GetSize() / 2.f;
 	const Vec2 origin = topLeft + Layout::CHOICE_ORIGIN;
@@ -91,7 +91,7 @@ void MainBox::ShowChoice(HDC hdc)
 		Utils::DrawTextColorBox(hdc, textPos, size, choice.GetName(), color, leftAlign);
 	}
 }
-void MainBox::ShowChoiceResult(HDC hdc)
+void MainBoxUI::ShowChoiceResult(HDC hdc)
 {
 	if (m_choiceResult.empty()) return;
 
@@ -108,7 +108,7 @@ void MainBox::ShowChoiceResult(HDC hdc)
 	Vec2 textPos = { origin.x + size.x / 2.f, origin.y };
 	Utils::DrawTextColorBox(hdc, textPos, size, m_choiceResult, color, leftAlign);
 }
-void MainBox::ShowTooltip(HDC hdc)
+void MainBoxUI::ShowTooltip(HDC hdc)
 {
 	if (!m_isChoosing || m_selectChoice < 0) return;
 
@@ -118,7 +118,7 @@ void MainBox::ShowTooltip(HDC hdc)
 	Utils::DrawRect(hdc, Layout::TOOLTIP_BOX_POS, Layout::TOOLTIP_BOX_SIZE);
 	Utils::DrawTextColorBox(hdc, Layout::TOOLTIP_BOX_POS, Layout::TOOLTIP_TEXT_SIZE, tooltip, Layout::TOOLTIP_COLOR, DT_LEFT | DT_TOP | DT_WORDBREAK);
 }
-void MainBox::MoveChoice(Vec2 dir)
+void MainBoxUI::MoveChoice(Vec2 dir)
 {
 	Vec2 next = m_selectChoicePointer + dir;
 	if (next.x < 0) next.x = Layout::CHOICE_COL-1;
@@ -133,7 +133,7 @@ void MainBox::MoveChoice(Vec2 dir)
 	m_selectChoicePointer = next;
 	m_selectChoice = idx;
 }
-void MainBox::SetTarget(Vec2 pos, Vec2 size)
+void MainBoxUI::SetTarget(Vec2 pos, Vec2 size)
 {
 	m_targetPos = pos;
 	m_targetSize = size;

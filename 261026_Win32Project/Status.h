@@ -1,6 +1,6 @@
 #pragma once
 
-struct CharacterStats
+struct Status
 {
     int hp = 20;
     int maxHp = 20;

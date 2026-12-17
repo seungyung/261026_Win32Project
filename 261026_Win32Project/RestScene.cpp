@@ -47,7 +47,7 @@ void RestScene::OnRender(HDC hdc)
         StageUI::DrawContinueMark(hdc, m_typer);
     }
 
-    const CharacterStats& stats = GET_SINGLE(MapManager)->GetPlayerStats();
+    const Status& stats = GET_SINGLE(MapManager)->GetPlayerStats();
 
     StageUI::DrawStatusBar(hdc, stats.hp, stats.maxHp);
 

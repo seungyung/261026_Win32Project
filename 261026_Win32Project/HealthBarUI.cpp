@@ -1,17 +1,17 @@
 #include "pch.h"
-#include "HealthBar.h"
+#include "HealthBarUI.h"
 #include "Player.h"
 #include "BattleSettings.h"
 
-HealthBar::HealthBar()
+HealthBarUI::HealthBarUI()
 {
 }
 
-void HealthBar::Update()
+void HealthBarUI::Update()
 {
 }
 
-void HealthBar::Render(HDC hdc)
+void HealthBarUI::Render(HDC hdc)
 {
 	if (m_player == nullptr) return;
 

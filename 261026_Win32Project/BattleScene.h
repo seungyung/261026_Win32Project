@@ -9,12 +9,12 @@
 
 using std::array;
 
-class MainBox;
-class HealthBar;
+class MainBoxUI;
+class HealthBarUI;
 class Player;
 class Enemy;
 class ActionCommand;
-class Button;
+class ButtonUI;
 class Inventory;
 
 class BattleScene : public Scene
@@ -48,10 +48,10 @@ private:
 	int m_lastDamage;
 
 	//UI
-	MainBox* m_mainBox;
-	HealthBar* m_healthBar;
+	MainBoxUI* m_mainBox;
+	HealthBarUI* m_healthBar;
 	ActionCommand* m_actionCommand;
-	Button* m_buttons[Layout::BUTTON_COUNT];
+	ButtonUI* m_buttons[Layout::BUTTON_COUNT];
 	int m_btnSelectedIdx;
 	
 	//Enemy

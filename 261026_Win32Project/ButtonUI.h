@@ -4,7 +4,7 @@
 
 using std::function;
 
-class Button : public Object
+class ButtonUI : public Object
 {
 public:
 	void Render(HDC hdc) override;

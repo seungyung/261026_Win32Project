@@ -1,8 +1,8 @@
-#include "Button.h"
+#include "ButtonUI.h"
 #include "ResourceManager.h"
 #include "BattleSettings.h"
 
-void Button::Render(HDC hdc)
+void ButtonUI::Render(HDC hdc)
 {
 	//Button Draw
 	{
@@ -34,7 +34,7 @@ void Button::Render(HDC hdc)
 	}
 }
 
-void Button::Select()
+void ButtonUI::Select()
 {
 	m_isSelected = true;
 
@@ -42,7 +42,7 @@ void Button::Select()
 		OnSelected();
 }
 
-void Button::Deselect()
+void ButtonUI::Deselect()
 {
 	m_isSelected = false;
 }
