@@ -1,4 +1,7 @@
 ﻿#pragma once
+#include "Enums.h"
+#include "GDISelector.h"
+
 // 인라인 함수로 Utils 집합
 class Texture;
 namespace Utils
@@ -51,8 +54,8 @@ namespace Utils
 	}
 	// 글자 - 크기 / 굵기 지정
 	inline void DrawTextFont(HDC hdc, Vec2 pos, Vec2 size,
-		const wstring& text, COLORREF color, int fontHeight,
-		int weight = FW_NORMAL,
+		const wstring& text, COLORREF color,
+		int fontHeight, int weight = FW_NORMAL,
 		UINT format = DT_CENTER | DT_VCENTER | DT_SINGLELINE)
 	{
 		HFONT hFont = ::CreateFontW(-fontHeight, 0, 0, 0, weight, FALSE, FALSE, FALSE,
@@ -66,6 +69,21 @@ namespace Utils
 		::SelectObject(hdc, hOldFont);
 		::DeleteObject(hFont);
 	}
+	
+	// 등록된 폰트 사용
+	inline void DrawTextFont(HDC hdc, Vec2 pos, Vec2 size,
+		const wstring& text, COLORREF color, FontType fontType,
+		UINT format = DT_CENTER | DT_VCENTER | DT_SINGLELINE)
+	{
+		GDISelector font(hdc, fontType);
+
+		RECT rt = MakeRect(pos, size);
+
+		::SetBkMode(hdc, TRANSPARENT);
+		::SetTextColor(hdc, color);
+		::DrawText(hdc, text.c_str(), (int)text.length(), &rt, format);
+	}
+	
 	// 글자 - 외곽선 포함
 	inline void DrawTextOutline(HDC hdc, Vec2 pos, Vec2 size,
 		const wstring& text, COLORREF color, COLORREF outlineColor,

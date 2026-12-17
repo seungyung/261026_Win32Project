@@ -23,7 +23,6 @@ Cycle MapGenerator::CreateCycle(const CycleConfig& config)
         case StageType::Boss:
             stage.contentId = config.boss;
             break;
-        case StageType::Reward:
         case StageType::Rest:
             break;
         }
@@ -47,11 +46,9 @@ vector<StageType> MapGenerator::CreateNormalRules()
     vector<StageType> rules =
     {
         StageType::Battle,
-        StageType::Reward,
         StageType::Battle,
         StageType::MiniBoss,
         StageType::Battle,
-        StageType::Reward,
         StageType::Rest,
         StageType::Boss,
     };
@@ -64,7 +61,6 @@ vector<StageType> MapGenerator::CreateFinalRules()
     vector<StageType> rules =
     {
         StageType::Battle,
-        StageType::Reward,
         StageType::Rest,
         StageType::Boss,
     };

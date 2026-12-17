@@ -186,7 +186,6 @@
     <ClInclude Include="MapManager.h" />
     <ClInclude Include="SecondHeart.h" />
     <ClInclude Include="StageUI.h" />
-    <ClInclude Include="RewardScene.h" />
     <ClInclude Include="RestScene.h" />
     <ClInclude Include="GDISelector.h" />
     <ClInclude Include="Input.h" />
@@ -252,7 +251,6 @@
     <ClCompile Include="MapManager.cpp" />
     <ClCompile Include="SecondHeart.cpp" />
     <ClCompile Include="StageUI.cpp" />
-    <ClCompile Include="RewardScene.cpp" />
     <ClCompile Include="RestScene.cpp" />
     <ClCompile Include="GDISelector.cpp" />
     <ClCompile Include="Input.cpp" />
@@ -277,6 +275,9 @@
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

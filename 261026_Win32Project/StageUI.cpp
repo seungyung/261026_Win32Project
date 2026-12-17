@@ -107,7 +107,7 @@ void StageUI::DrawChoices(HDC hdc, const wstring* names, int count, int selected
     
     for (int i = 0; i < count; i++)
     {
-        float x = 84.f + 1 * 24.f;
+        float x = 84.f + i * 240.f;
         bool selected = i == selectedIndex;
         
         if (selected && heart)
@@ -174,67 +174,67 @@ void StageUI::DrawGuide(HDC hdc, const wstring& text)
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
-std::unique_ptr<Object> StageUI::CreateChest(Vec2 pos)
-{
-    auto chest = std::make_unique<Object>();
-
-    chest->SetPos({ pos.x, pos.y - 18.f });
-    chest->SetSize({ 96, 96 });
-
-    Animator* animator = chest->AddComponent<Animator>();
-
-    // 0~5: 상자 반짝임
-    Animation* idle = animator->AddAnimation(
-        L"Idle", L"ChestSheet",
-        { 0, 0 }, { 16, 16 }, { 16, 0 },
-        6, 1.f / 12.f, false);
-
-    // 반짝임 이후 마지막 프레임 유지
-    Animation* wait = animator->AddAnimation(
-        L"Wait", L"ChestSheet",
-        { 80, 0 }, { 16, 16 }, { 0, 0 },
-        1, 1.9f, false);
-
-    // 6~11: 상자 열림
-    Animation* open = animator->AddAnimation(
-        L"Open", L"ChestSheet",
-        { 96, 0 }, { 16, 16 }, { 16, 0 },
-        6, 1.f / 12.f, false);
-
-    // 12~19: 보상 빛 반복
-    animator->AddAnimation(
-        L"Glow", L"ChestSheet",
-        { 192, 0 }, { 16, 16 }, { 16, 0 },
-        8, 1.f / 12.f);
-
-    if (idle)
-    {
-        idle->SetEndEvent([animator]()
-        {
-            animator->Play(L"Wait");
-        });
-    }
-
-    if (wait)
-    {
-        wait->SetEndEvent([animator]()
-        {
-            animator->Play(L"Idle");
-        });
-    }
-
-    if (open)
-    {
-        open->SetEndEvent([animator]()
-        {
-            animator->Play(L"Glow");
-        });
-    }
-
-    animator->Play(L"Idle");
-
-    return chest;
-}
+// std::unique_ptr<Object> StageUI::CreateChest(Vec2 pos)
+// {
+//     auto chest = std::make_unique<Object>();
+//
+//     chest->SetPos({ pos.x, pos.y - 18.f });
+//     chest->SetSize({ 96, 96 });
+//
+//     Animator* animator = chest->AddComponent<Animator>();
+//
+//     // 0~5: 상자 반짝임
+//     Animation* idle = animator->AddAnimation(
+//         L"Idle", L"ChestSheet",
+//         { 0, 0 }, { 16, 16 }, { 16, 0 },
+//         6, 1.f / 12.f, false);
+//
+//     // 반짝임 이후 마지막 프레임 유지
+//     Animation* wait = animator->AddAnimation(
+//         L"Wait", L"ChestSheet",
+//         { 80, 0 }, { 16, 16 }, { 0, 0 },
+//         1, 1.9f, false);
+//
+//     // 6~11: 상자 열림
+//     Animation* open = animator->AddAnimation(
+//         L"Open", L"ChestSheet",
+//         { 96, 0 }, { 16, 16 }, { 16, 0 },
+//         6, 1.f / 12.f, false);
+//
+//     // 12~19: 보상 빛 반복
+//     animator->AddAnimation(
+//         L"Glow", L"ChestSheet",
+//         { 192, 0 }, { 16, 16 }, { 16, 0 },
+//         8, 1.f / 12.f);
+//
+//     if (idle)
+//     {
+//         idle->SetEndEvent([animator]()
+//         {
+//             animator->Play(L"Wait");
+//         });
+//     }
+//
+//     if (wait)
+//     {
+//         wait->SetEndEvent([animator]()
+//         {
+//             animator->Play(L"Idle");
+//         });
+//     }
+//
+//     if (open)
+//     {
+//         open->SetEndEvent([animator]()
+//         {
+//             animator->Play(L"Glow");
+//         });
+//     }
+//
+//     animator->Play(L"Idle");
+//
+//     return chest;
+// }
 
 std::unique_ptr<Object> StageUI::CreateCampfire(Vec2 pos)
 {
