@@ -12,7 +12,7 @@ void DialogTyper::Start(const vector<wstring>& lines)
     
     for (const wstring& line : lines)
     {
-        m_totalCount += line.length();
+        m_totalCount += static_cast<int>(line.length());
     }
     
     m_visibleCount = 0;
@@ -61,7 +61,7 @@ wstring DialogTyper::GetVisibleLine(int index) const
     int remain = m_visibleCount;
     
     for (int i = 0; i < index; i++)
-        remain -= m_lines[i].length();
+        remain -= static_cast<int>(m_lines[i].length());
     
     if (remain <= 0)
         return L"";
@@ -77,8 +77,8 @@ void StageUI::DrawRoomBackground(HDC hdc, const wstring& name)
     Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f },
        { WINDOW_WIDTH, WINDOW_HEIGHT }, RGB(0, 0, 0), 255);
 
-    Utils::DrawTextFont(hdc, { 116, 13 }, { 200, 14 },
-        name, RGB(128, 128, 128), 8, FW_NORMAL,
+    Utils::DrawTextFont(hdc, { 116, 13 }, { 200, 20 },
+        name, RGB(128, 128, 128), FontType::SUBTITLE,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
@@ -93,7 +93,7 @@ void StageUI::DrawDialog(HDC hdc, const DialogTyper& typer)
         float y = 210.f + i * 24.f;
         
         Utils::DrawTextFont(hdc, { center.x, y}, { 552, 20 },
-            typer.GetVisibleLine(i), RGB(255, 255, 255), 16, FW_NORMAL,
+            typer.GetVisibleLine(i), RGB(255, 255, 255), FontType::DIALOG,
             DT_LEFT | DT_VCENTER | DT_SINGLELINE);
     }
 }
@@ -121,7 +121,7 @@ void StageUI::DrawChoices(HDC hdc, const wstring* names, int count, int selected
         COLORREF color = selected ? RGB(255, 216, 0) : RGB(255, 255, 255);
         
         Utils::DrawTextFont(hdc, { x + 100.f, 280.f }, { 200, 20 }, 
-            names[i], color, 16, FW_NORMAL,
+            names[i], color, FontType::DIALOG,
             DT_LEFT | DT_VCENTER | DT_SINGLELINE);
     }
 }
@@ -137,15 +137,15 @@ void StageUI::DrawContinueMark(HDC hdc, const DialogTyper& typer)
 void StageUI::DrawStatusBar(HDC hdc, int hp, int maxHp)
 {
     Utils::DrawTextFont(hdc, { 74, 322 }, { 100, 20 },
-       L"PLAYER", RGB(255, 255, 255), 16, FW_NORMAL,
+       L"PLAYER", RGB(255, 255, 255), FontType::NAME,
        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     Utils::DrawTextFont(hdc, { 170, 322 }, { 80, 20 },
-        L"LV 1", RGB(255, 255, 255), 16, FW_NORMAL,
+        L"LV 1", RGB(255, 255, 255), FontType::NAME,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
-    Utils::DrawTextFont(hdc, { 246, 322 }, { 20, 20 },
-        L"HP", RGB(255, 255, 255), 8, FW_NORMAL,
+    Utils::DrawTextFont(hdc, { 246, 322 }, { 28, 20 },
+        L"HP", RGB(255, 255, 255), FontType::NAME,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     maxHp = std::max(maxHp, 0);
@@ -163,14 +163,14 @@ void StageUI::DrawStatusBar(HDC hdc, int hp, int maxHp)
     wstring hpText = std::format(L"{} / {}", hp, maxHp);
 
     Utils::DrawTextFont(hdc, { 332.f + maxW, 322 }, { 120, 20 },
-        hpText, RGB(255, 255, 255), 16, FW_NORMAL,
+        hpText, RGB(255, 255, 255), FontType::NAME,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
 void StageUI::DrawGuide(HDC hdc, const wstring& text)
 {
     Utils::DrawTextFont(hdc, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - 12.f },
-        { WINDOW_WIDTH - 48.f, 16 }, text, RGB(128, 128, 128), 8, FW_NORMAL,
+        { WINDOW_WIDTH - 48.f, 20 }, text, RGB(128, 128, 128), FontType::SUBTITLE,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 }
 
@@ -247,7 +247,7 @@ std::unique_ptr<Object> StageUI::CreateCampfire(Vec2 pos)
 
     animator->AddAnimation(
         L"Idle", L"CampfireSheet",
-        { 0, 0 }, { 16, 16 }, { 16, 0 },
+        { 0, 0 }, { 24, 24 }, { 24, 0 },
         16, 1.f / 16.f);
 
     animator->Play(L"Idle");

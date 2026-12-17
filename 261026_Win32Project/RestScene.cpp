@@ -25,7 +25,7 @@ void RestScene::OnUpdate()
 
 void RestScene::OnRender(HDC hdc)
 {
-    StageUI::DrawRoomBackground(hdc, L"REST");
+    StageUI::DrawRoomBackground(hdc, L"휴식방");
 
     m_campfire->ComponentRender(hdc);
 

@@ -11,7 +11,7 @@ public:
     
     bool IsDone() const { return m_visibleCount >= m_totalCount; }
     bool IsBlinking() const { return m_blinkTimer > 0.4f; }
-    int GetLineCount() const { return m_lines.size(); }
+    int GetLineCount() const { return static_cast<int>(m_lines.size()); }
     wstring GetVisibleLine(int index) const;
     
 private:

@@ -59,6 +59,22 @@ void ResourceManager::RegisterFonts()
 	//	DWORD   iPitchAndFamily,  // 13 고정폭 여부, 계열
 	//	LPCWSTR pszFaceName       // 14 폰트 이름
 	//);
+	
+	fs::path fontPath = m_resPath / L"Font";
+
+	::AddFontResourceExW(
+		(fontPath / L"Gyeolui16.ttf").c_str(),
+		FR_PRIVATE, nullptr);
+
+	::AddFontResourceExW(
+		(fontPath / L"GyeoluiChe16.ttf").c_str(),
+		FR_PRIVATE, nullptr);
+
+	::AddFontResourceExW(
+		(fontPath / L"Undertalenamekr.ttf").c_str(),
+		FR_PRIVATE, nullptr);
+
+	
 	m_fonts[(int)FontType::DIALOG] = ::CreateFontW(
 	-16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
 	DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
@@ -106,6 +122,10 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Bullet_Star", L"Texture\\Bullet\\bullet_star.bmp");
 	LoadTexture(L"Bullet_Spear", L"Texture\\Bullet\\bullet_spear.bmp");
 	LoadTexture(L"Bullet_Ring", L"Texture\\Bullet\\bullet_ring.bmp");
+	
+	//UI
+	LoadTexture(L"CampfireSheet", L"Texture\\campfire_24_sheet.bmp");
+
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
