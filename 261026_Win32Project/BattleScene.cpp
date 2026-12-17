@@ -32,12 +32,8 @@ void BattleScene::Init()
 	//Init
 	GeneratePlayer();
 	GenerateUI();
-	m_healthBar->SetPlayer(m_player);
-	m_player->SetBox(m_mainBox);
-	m_healthBar->SetActive(true);
-	m_actionCommand->SetActive(false);
-	m_player->SetActive(false);
-	SelectButton(0);
+	BindUI();
+	ResetUIState();
 
 	//보여주기용 코드
 	Inventory& inventory = GET_SINGLE(InventoryManager)->GetInventory();
@@ -48,7 +44,28 @@ void BattleScene::Init()
 	inventory.AddElement(make_unique<CherryPie>(), 4);
 	inventory.AddElement(make_unique<CherryPie>(), 5);
 
+	m_player->SetActive(false);
 	ChangePhase(BattlePhase::Menu);
+}
+void BattleScene::BindUI()
+{
+	m_player->SetBox(m_mainBox);
+	SetupHpBar(m_healthBar, Layout::HPBAR_POS, Layout::HPBAR_SIZE);
+	SetupHpBar(m_enemyHpBar, Layout::ENEMY_HPBAR_POS, Layout::ENEMY_HPBAR_SIZE);
+	m_healthBar->SetShowText(true);
+	m_enemyHpBar->SetFillType(PenType::Green, BrushType::Green);
+}
+void BattleScene::SetupHpBar(HealthBarUI* bar, Vec2 pos, Vec2 size)
+{
+	bar->SetPos(pos);
+	bar->SetSize(size);
+}
+void BattleScene::ResetUIState()
+{
+	m_healthBar->SetActive(true);
+	m_enemyHpBar->SetActive(false);
+	m_actionCommand->SetActive(false);
+	SelectButton((int)Layout::ButtonType::ACTION);
 }
 void BattleScene::OnUpdate()
 {
@@ -122,7 +139,7 @@ void BattleScene::ApplyPlayerAttack()
 	int raw = (m_player->GetAtk() - m_enemy->GetDef() * accuracy);
 	m_lastDamage = std::max(1, (int)std::round(raw));
 	//대미지 판정ㄴ
-	//m_enemy->TakeDamage(m_lastDamage);
+	m_enemy->TakeDamage(m_lastDamage);
 }
 void BattleScene::ExitPhase(BattlePhase prev)
 {
@@ -134,6 +151,7 @@ void BattleScene::ExitPhase(BattlePhase prev)
 		break;
 	case BattlePhase::AttackResult:
 		m_actionCommand->SetActive(false);
+		m_enemyHpBar->SetActive(false);
 		break;
 	case BattlePhase::Defend:
 		m_mainBox->SetTarget(Layout::DEFEND_BOX_POS, Layout::DEFEND_BOX_SIZE);
@@ -167,6 +185,9 @@ void BattleScene::ChangePhase(BattlePhase next)
 		m_actionCommand->Start();
 		break;
 	case BattlePhase::AttackResult:
+		AllButtonSetActive(false);
+		m_enemyHpBar->SetActive(m_lastDamage > 0);
+		break;
 	case BattlePhase::ItemResult:
 		AllButtonSetActive(false);
 		break;
@@ -224,7 +245,8 @@ Enemy* BattleScene::GenerateEnemy()
 void BattleScene::GenerateUI()
 {
 	m_mainBox = AddObject<MainBoxUI>(Layer::UI);
-	m_healthBar = AddObject<HealthBarUI>(Layer::UI);
+	m_healthBar = AddObject<HealthBarUI>(Layer::UI, m_player);
+	m_enemyHpBar = AddObject<HealthBarUI>(Layer::UI, m_enemy);
 	GenerateButtonUI();
 }
 void BattleScene::GenerateButtonUI()

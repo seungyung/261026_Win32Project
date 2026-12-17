@@ -5,7 +5,7 @@
 class Enemy : public Character
 {
 public:
-	Enemy()
+	Enemy(float maxHp) : Character(maxHp)
 	{
 		SetPos(Layout::DEFAULT_ENEMY_POS);
 		SetSize(Layout::DEFAULT_ENEMY_SIZE);
@@ -14,4 +14,3 @@ public:
 public:
 	virtual wstring GetName() const = 0;
 };
-

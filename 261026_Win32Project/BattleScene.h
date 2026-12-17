@@ -39,6 +39,9 @@ private:
 	Enemy* GenerateEnemy();
 	void GenerateUI();
 	void GenerateButtonUI();
+	void BindUI();
+	void SetupHpBar(HealthBarUI* bar, Vec2 pos, Vec2 size);
+	void ResetUIState();
 
 	array<Choice, Layout::CHOICE_COUNT> BuildBattleChoice();
 	array<Choice, Layout::CHOICE_COUNT> BuildBagChoice();
@@ -50,6 +53,7 @@ private:
 	//UI
 	MainBoxUI* m_mainBox;
 	HealthBarUI* m_healthBar;
+	HealthBarUI* m_enemyHpBar;
 	ActionCommand* m_actionCommand;
 	ButtonUI* m_buttons[Layout::BUTTON_COUNT];
 	int m_btnSelectedIdx;

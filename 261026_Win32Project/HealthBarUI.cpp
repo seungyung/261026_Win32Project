@@ -1,9 +1,11 @@
 #include "pch.h"
 #include "HealthBarUI.h"
-#include "Player.h"
+#include "Character.h"
 #include "BattleSettings.h"
 
-HealthBarUI::HealthBarUI()
+using std::format;
+
+HealthBarUI::HealthBarUI(Character* target) : m_target(target)
 {
 }
 
@@ -13,30 +15,42 @@ void HealthBarUI::Update()
 
 void HealthBarUI::Render(HDC hdc)
 {
-	if (m_player == nullptr) return;
+	if (m_target == nullptr) return;
 
-	int hp = m_player->GetHp();
-	int maxHp = m_player->GetMaxHp();
+	float hp = m_target->GetHp();
+	float maxHp = m_target->GetMaxHp();
+	Vec2 pos = GetPos();
+	Vec2 size = GetSize();
+	float left = pos.x - size.x / 2.f;
+	float right = pos.x + size.x / 2.f;
 
-	wstring hpLabel = L"HP";
-	Utils::DrawTextColor(hdc, Layout::HP_TEXT_POS, hpLabel, Colors::White);
+	if (m_showText)
+	{
+		wstring hpLabel = L"HP";
+		Vec2 labelPos = { left - Layout::HPBAR_TEXT_GAP - Layout::HP_TEXT_SIZE.x, pos.y - Layout::HP_TEXT_SIZE.y / 2.f };
+		Utils::DrawTextColor(hdc, labelPos, hpLabel, Colors::White);
+	}
 	{
 		GDISelector pen(hdc, PenType::DarkRed);
 		GDISelector brush(hdc, BrushType::DarkRed);
-		Utils::DrawRect(hdc, Layout::HPBAR_POS, Layout::HPBAR_SIZE);
+		Utils::DrawRect(hdc, pos, size);
 	}
 
-	float hpRatio = (float)hp / (float)maxHp;
-	Vec2 fillSize = { Layout::HPBAR_SIZE.x * hpRatio, Layout::HPBAR_SIZE.y };
-	Vec2 fillPos = { Layout::HPFILL_START_X + fillSize.x / 2.f, Layout::HPBAR_POS.y };
+	float hpRatio = hp / maxHp;
+	Vec2 fillSize = { size.x * hpRatio, size.y };
+	Vec2 fillPos = { left + fillSize.x / 2.f, pos.y };
 	if (hpRatio > 0.f)
 	{
-		GDISelector pen(hdc, PenType::Yellow1);
-		GDISelector brush(hdc, BrushType::Yellow);
+		GDISelector pen(hdc, m_fillPen);
+		GDISelector brush(hdc, m_fillBrush);
 		Utils::DrawRect(hdc, fillPos, fillSize);
 	}
 
-	wstring hpInfo = std::format(L"{} / {}", hp, maxHp);
-	// HP bar right side: "20 / 20"
-	Utils::DrawTextColor(hdc, Layout::HPBAR_TEXT_POS, hpInfo, Colors::White);
+	if (m_showText)
+	{
+		wstring hpInfo = format(L"{} / {}", hp, maxHp);
+		// HP bar right side: "20 / 20"
+		Vec2 infoPos = { right + Layout::HPBAR_TEXT_GAP, pos.y - Layout::HPBAR_TEXT_SIZE.y / 2.f };
+		Utils::DrawTextColor(hdc, infoPos, hpInfo, Colors::White);
+	}
 }

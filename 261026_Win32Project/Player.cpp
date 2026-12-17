@@ -5,7 +5,7 @@
 #include "BattleSettings.h"
 #include "ResourceManager.h"
 
-Player::Player()
+Player::Player() : Character(MAX_HP)
 {
 	AddComponent<CircleCollider>(RADIUS);
 }
