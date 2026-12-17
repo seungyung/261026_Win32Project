@@ -1,8 +1,12 @@
 #pragma once
 
+using std::wstring_view;
+
 namespace Layout
 {
 	static constexpr Vec2 CENTER = { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
+
+	static constexpr float ATTACKRESULT_VIEWTIME = 1.f;
 
 	//Main Box
 	static constexpr Vec2 MENU_BOX_POS = { WINDOW_WIDTH / 2.f, 210.f };
@@ -60,7 +64,7 @@ namespace Layout
 	static constexpr Vec2 DEFAULT_ENEMY_POS = { WINDOW_WIDTH / 2.f, 70.f };
 	static constexpr Vec2 DEFAULT_ENEMY_SIZE = { 60.f, 60.f };
 	static constexpr Vec2 DEFAULT_ENEMY_DEADTEXT_SIZE = { 200.f, 30.f };
-	static constexpr std::wstring_view DEFAULT_ENEMY_DEADTEXT = L"Dead!";
+	static constexpr wstring_view DEFAULT_ENEMY_DEADTEXT = L"Dead!";
 
 	//Player
 	static constexpr Vec2 DEFAULT_PLAYER_POS = MENU_BOX_POS;

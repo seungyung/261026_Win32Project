@@ -11,10 +11,10 @@ using std::vector;
 using std::unique_ptr;
 using std::move;
 
-class Bag
+class Inventory
 {
 public:
-	Bag() {};
+	Inventory() {};
 public:
 	const array<unique_ptr<IEatable>,Layout::CHOICE_COUNT>& GetElements() const { return m_elements; }
 	void AddElement(unique_ptr<IEatable> eatable, int idx) { m_elements[idx] = move(eatable); }

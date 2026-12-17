@@ -19,9 +19,6 @@
     <ClCompile Include="Choice.cpp">
       <Filter>KSY\BattleScene\UI</Filter>
     </ClCompile>
-    <ClCompile Include="CinnamonPie.cpp">
-      <Filter>KSY\Bag</Filter>
-    </ClCompile>
     <ClCompile Include="Dummy.cpp">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClCompile>
@@ -57,9 +54,6 @@
     </ClCompile>
     <ClCompile Include="HealthBar.cpp">
       <Filter>KSY\BattleScene\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="IEatable.cpp">
-      <Filter>KSY\Bag</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>KSY\Agents\Player</Filter>
@@ -148,9 +142,6 @@
     <ClCompile Include="RestScene.cpp">
       <Filter>KDS</Filter>
     </ClCompile>
-    <ClCompile Include="RewardScene.cpp">
-      <Filter>KDS</Filter>
-    </ClCompile>
     <ClCompile Include="Rigidbody.cpp">
       <Filter>Engine</Filter>
     </ClCompile>
@@ -162,6 +153,15 @@
     </ClCompile>
     <ClCompile Include="SecondHeart.cpp">
       <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="Food.cpp">
+      <Filter>KSY\Inventory\Food</Filter>
+    </ClCompile>
+    <ClCompile Include="IEatable.cpp">
+      <Filter>KSY\Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="InventoryManager.cpp">
+      <Filter>KSY\Inventory</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -190,9 +190,6 @@
     </ClInclude>
     <ClInclude Include="Choice.h">
       <Filter>KSY\BattleScene\UI</Filter>
-    </ClInclude>
-    <ClInclude Include="CinnamonPie.h">
-      <Filter>KSY\Bag</Filter>
     </ClInclude>
     <ClInclude Include="Dummy.h">
       <Filter>KSY\Agents\Enemy</Filter>
@@ -344,9 +341,6 @@
     <ClInclude Include="RestScene.h">
       <Filter>KDS</Filter>
     </ClInclude>
-    <ClInclude Include="RewardScene.h">
-      <Filter>KDS</Filter>
-    </ClInclude>
     <ClInclude Include="Rigidbody.h">
       <Filter>Engine</Filter>
     </ClInclude>
@@ -358,6 +352,15 @@
     </ClInclude>
     <ClInclude Include="SecondHeart.h">
       <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Food.h">
+      <Filter>KSY\Inventory\Food</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory.h">
+      <Filter>KSY\Inventory</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryManager.h">
+      <Filter>KSY\Inventory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -389,14 +392,17 @@
     <Filter Include="KSY\Agents\Player\Class">
       <UniqueIdentifier>{5e5747da-c296-4b7c-ba83-2cc01a1fc79e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Bag">
-      <UniqueIdentifier>{62fe332e-8fc2-496b-bbd9-b29a1940a866}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine">
       <UniqueIdentifier>{3b6be369-0561-459b-bd35-49b0e7833548}</UniqueIdentifier>
     </Filter>
     <Filter Include="KDS">
       <UniqueIdentifier>{9d285ec7-6dce-43e2-9d22-b6b7af96f90f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Inventory">
+      <UniqueIdentifier>{62fe332e-8fc2-496b-bbd9-b29a1940a866}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Inventory\Food">
+      <UniqueIdentifier>{b3ff3250-2dea-45f1-aeee-3b5335262ab2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

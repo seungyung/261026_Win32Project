@@ -15,7 +15,7 @@ class Player;
 class Enemy;
 class ActionCommand;
 class Button;
-class Bag;
+class Inventory;
 
 class BattleScene : public Scene
 {
@@ -45,7 +45,6 @@ private:
 private:
 	//Player
 	Player* m_player;
-	Bag* m_bag;
 	int m_lastDamage;
 
 	//UI

@@ -150,19 +150,21 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Animator.h" />
     <ClInclude Include="Artifact.h" />
+    <ClInclude Include="Inventory.h" />
     <ClInclude Include="BattleSettings.h" />
     <ClInclude Include="Berserker.h" />
     <ClInclude Include="CharacterStats.h" />
     <ClInclude Include="Choice.h" />
-    <ClInclude Include="CinnamonPie.h" />
     <ClInclude Include="ConditionalStatArtifact.h" />
     <ClInclude Include="Dagger.h" />
     <ClInclude Include="EnemyType.h" />
+    <ClInclude Include="Food.h" />
     <ClInclude Include="GlassCannon.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="EnemyPattern.h" />
     <ClInclude Include="HealthBar.h" />
+    <ClInclude Include="InventoryManager.h" />
     <ClInclude Include="MainBox.h" />
     <ClInclude Include="BattlePahse.h" />
     <ClInclude Include="BattleScene.h" />
@@ -224,15 +226,16 @@
     <ClCompile Include="Animator.cpp" />
     <ClCompile Include="Berserker.cpp" />
     <ClCompile Include="Choice.cpp" />
-    <ClCompile Include="CinnamonPie.cpp" />
     <ClCompile Include="ConditionalStatArtifact.cpp" />
     <ClCompile Include="Dagger.cpp" />
+    <ClCompile Include="Food.cpp" />
     <ClCompile Include="GlassCannon.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="EnemyPattern.cpp" />
     <ClCompile Include="HealthBar.cpp" />
     <ClCompile Include="IEatable.cpp" />
+    <ClCompile Include="InventoryManager.cpp" />
     <ClCompile Include="MainBox.cpp" />
     <ClCompile Include="BattleScene.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
@@ -275,9 +278,6 @@
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="ClassDiagram.cd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

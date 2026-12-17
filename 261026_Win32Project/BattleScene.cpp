@@ -10,11 +10,12 @@
 #include "Dummy.h"
 #include "Button.h"
 #include "Choice.h"
-#include "Bag.h"
+#include "Inventory.h"
 #include "IEatable.h"
 #include "MapManager.h"
 #include "EnemyType.h"
-#include "CinnamonPie.h"
+#include "Food.h"
+#include "InventoryManager.h"
 
 using std::clamp;
 using std::make_unique;
@@ -31,12 +32,13 @@ void BattleScene::Init()
 	GenerateUI();
 	GeneratePlayer();
 
-	m_bag->AddElement(make_unique<CinnamonPie>(), 0);
-	m_bag->AddElement(make_unique<CinnamonPie>(), 1);
-	m_bag->AddElement(make_unique<CinnamonPie>(), 2);
-	m_bag->AddElement(make_unique<CinnamonPie>(), 3);
-	m_bag->AddElement(make_unique<CinnamonPie>(), 4);
-	m_bag->AddElement(make_unique<CinnamonPie>(), 5);
+	Inventory& inventory = GET_SINGLE(InventoryManager)->GetInventory();
+	inventory.AddElement(make_unique<CinnamonPie>(), 0);
+	inventory.AddElement(make_unique<CinnamonPie>(), 1);
+	inventory.AddElement(make_unique<CreamPie>(), 2);
+	inventory.AddElement(make_unique<CreamPie>(), 3);
+	inventory.AddElement(make_unique<CherryPie>(), 4);
+	inventory.AddElement(make_unique<CherryPie>(), 5);
 
 	ChangePhase(BattlePhase::Menu);
 }
@@ -81,7 +83,7 @@ void BattleScene::OnUpdate()
 		break;
 	case BattlePhase::ItemResult:
 	case BattlePhase::AttackResult:
-		if (m_phaseTime >= 1.f)
+		if (m_phaseTime >= Layout::ATTACKRESULT_VIEWTIME)
 			ChangePhase(m_enemy->IsDead() ? BattlePhase::Win : BattlePhase::BoxResize);
 		break;
 	case BattlePhase::BoxResize:
@@ -202,7 +204,6 @@ void BattleScene::GeneratePlayer()
 	m_actionCommand = AddObject<TimingBar>(Layer::UI);
 	m_actionCommand->SetPos(Layout::MENU_BOX_POS);
 	m_actionCommand->SetActive(false);
-	m_bag = new Bag();
 }
 Enemy* BattleScene::GenerateEnemy()
 {
@@ -249,7 +250,8 @@ array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBattleChoice()
 }
 array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
 {
-	const auto& elements = m_bag->GetElements();
+	Inventory& inventory = GET_SINGLE(InventoryManager)->GetInventory();
+	const auto& elements = inventory.GetElements();
 
 	if (elements.empty()) return {};
 
@@ -258,12 +260,12 @@ array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
 	{
 		if (elements[i] == nullptr) continue;
 		IEatable& eatable = *elements[i];
-		auto onConfirm = [this, &eatable, i]() 
+		auto onConfirm = [this, &eatable, &inventory, i]()
 			{
 				eatable.Eat(*m_player);
 				m_mainBox->SetChoices({});
 				m_mainBox->SetChoiceResult(format(L"HP가 {} 회복되었다!", eatable.GetHealAmount()));
-				m_bag->RemoveElement(i);
+				inventory.RemoveElement(i);
 				ChangePhase(BattlePhase::ItemResult);
 			};
 		result[i] = Choice(eatable.GetName(), onConfirm, eatable.GetTooltip());
