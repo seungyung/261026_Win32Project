@@ -21,6 +21,14 @@ namespace Layout
 	static constexpr const wchar_t* CHOICE_BULLET = L"*";
 	static constexpr COLORREF CHOICE_COLOR_DEFAULT = Colors::White;
 	static constexpr COLORREF CHOICE_COLOR_SELECT = Colors::Yellow;
+	static constexpr COLORREF CHOICERESULT_COLOR_DEFAULT = Colors::White;
+
+	//Tooltip
+	static constexpr Vec2 TOOLTIP_BOX_SIZE = { 130.f, 110.f };
+	static constexpr Vec2 TOOLTIP_BOX_POS = { MENU_BOX_POS.x + MENU_BOX_SIZE.x / 2.f - TOOLTIP_BOX_SIZE.x / 2.f, 80.f };
+	static constexpr float TOOLTIP_PADDING = 8.f;
+	static constexpr Vec2 TOOLTIP_TEXT_SIZE = { TOOLTIP_BOX_SIZE.x - TOOLTIP_PADDING * 2.f, TOOLTIP_BOX_SIZE.y - TOOLTIP_PADDING * 2.f };
+	static constexpr COLORREF TOOLTIP_COLOR = Colors::White;
 
 	//HUD
 	static constexpr float HP_ROW_Y = 292.f;

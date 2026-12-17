@@ -4,6 +4,7 @@
 
 void Button::Render(HDC hdc)
 {
+	//Button Draw
 	{
 		GDISelector pen(hdc, m_isSelected ? PenType::Yellow2 : PenType::Orange2);
 		GDISelector brush(hdc, BrushType::Hollow);
@@ -16,7 +17,7 @@ void Button::Render(HDC hdc)
 			GetPos() + Layout::BUTTON_ICONWITHTEXT_OFFSET,
 			GetSize(),
 			m_name,
-			Colors::Orange);
+			Colors::Yellow);
 
 		GDISelector pen(hdc, PenType::Red);
 		GDISelector brush(hdc, BrushType::Red);

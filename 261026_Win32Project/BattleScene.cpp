@@ -16,7 +16,9 @@
 #include "EnemyType.h"
 #include "CinnamonPie.h"
 
+using std::clamp;
 using std::make_unique;
+using std::format;
 
 void BattleScene::Init()
 {
@@ -52,10 +54,8 @@ void BattleScene::OnUpdate()
 			if (GET_KEYDOWN(Key::S)) m_mainBox->MoveChoice({ 0, 1 });
 			if (GET_KEYDOWN(Key::W)) m_mainBox->MoveChoice({ 0, -1 });
 			if (ConfirmDown())
-			{
 				m_mainBox->ConfirmChoice();
-			}
-			if (GET_KEYDOWN(Key::ESC))
+			if (CancelDown())
 			{
 				SelectButton(m_btnSelectedIdx);
 				m_mainBox->SetIsChoosing(false);
@@ -79,6 +79,7 @@ void BattleScene::OnUpdate()
 			ChangePhase(BattlePhase::AttackResult);
 		}
 		break;
+	case BattlePhase::ItemResult:
 	case BattlePhase::AttackResult:
 		if (m_phaseTime >= 1.f)
 			ChangePhase(m_enemy->IsDead() ? BattlePhase::Win : BattlePhase::BoxResize);
@@ -99,9 +100,6 @@ void BattleScene::OnUpdate()
 			GET_SINGLE(SceneManager)->LoadScene(L"Title");
 		break;
 	}
-}
-void BattleScene::OnRelease()
-{
 }
 void BattleScene::ApplyPlayerAttack()
 {
@@ -153,13 +151,18 @@ void BattleScene::ChangePhase(BattlePhase next)
 		break;
 	case BattlePhase::Attack:
 		AllButtonSetActive(false);
-		m_mainBox->SetChoices(BuildNoneChoice());
+		m_mainBox->RemoveTextAll();
 
 		m_actionCommand->SetActive(true);
 		m_actionCommand->Start();
 		break;
+	case BattlePhase::AttackResult:
+	case BattlePhase::ItemResult:
+		AllButtonSetActive(false);
+		break;
 	case BattlePhase::Defend:
 		AllButtonSetActive(false);
+		m_mainBox->RemoveTextAll();
 
 		m_mainBox->SetTarget(Layout::DEFEND_BOX_POS, Layout::DEFEND_BOX_SIZE);
 		m_player->SetPos(m_mainBox->GetPos());
@@ -181,8 +184,9 @@ void BattleScene::DeselectButton()
 }
 void BattleScene::SelectButton(int idx)
 {
-	if (idx > Layout::BUTTON_COUNT - 1) idx = 0;
-	else if (idx < 0) idx = Layout::BUTTON_COUNT - 1;
+	idx = clamp(idx, 0, Layout::BUTTON_COUNT - 1);
+	//if (idx > Layout::BUTTON_COUNT - 1) idx = 0;
+	//else if (idx < 0) idx = Layout::BUTTON_COUNT - 1;
 
 	m_buttons[m_btnSelectedIdx]->Deselect();
 	m_btnSelectedIdx = idx;
@@ -216,8 +220,8 @@ void BattleScene::GenerateUI()
 	m_mainBox = AddObject<MainBox>(Layer::UI);
 	m_healthBar = AddObject<HealthBar>(Layer::UI);
 	m_healthBar->SetPlayer(m_player);
-	GenerateButtonUI();
 	m_healthBar->SetActive(true);
+	GenerateButtonUI();
 	SelectButton(0);
 }
 void BattleScene::GenerateButtonUI()
@@ -239,14 +243,9 @@ void BattleScene::GenerateButtonUI()
 	attackButton->RegisterOnSelected([this]() { m_mainBox->SetChoices(BuildBattleChoice()); });
 	bagButton->RegisterOnSelected([this]() { m_mainBox->SetChoices(BuildBagChoice()); });
 }
-
-array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildNoneChoice()
-{
-	return { };   
-}
 array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBattleChoice()
 {
-	return { { Choice(m_enemy->GetName(), [this]() {ChangePhase(BattlePhase::Attack);})} };   // 나머지 3칸은 빈 Choice
+	return { { Choice(m_enemy->GetName(), [this]() {ChangePhase(BattlePhase::Attack);})} };   
 }
 array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
 {
@@ -259,8 +258,15 @@ array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
 	{
 		if (elements[i] == nullptr) continue;
 		IEatable& eatable = *elements[i];
-		auto onConfirm = [this, &eatable]() {eatable.Eat(*m_player);};
-		result[i] = Choice(eatable.GetName(), onConfirm);
+		auto onConfirm = [this, &eatable, i]() 
+			{
+				eatable.Eat(*m_player);
+				m_mainBox->SetChoices({});
+				m_mainBox->SetChoiceResult(format(L"HP가 {} 회복되었다!", eatable.GetHealAmount()));
+				m_bag->RemoveElement(i);
+				ChangePhase(BattlePhase::ItemResult);
+			};
+		result[i] = Choice(eatable.GetName(), onConfirm, eatable.GetTooltip());
 	}
 	return result;
 }

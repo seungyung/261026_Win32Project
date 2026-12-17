@@ -24,9 +24,9 @@ public:
 	void Init() override;
 protected:
 	void OnUpdate() override;
-	void OnRelease() override;
 private:
-	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}
+	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER) || GET_KEYDOWN(Key::SPACE);}
+	bool CancelDown() const { return GET_KEYDOWN(Key::ESC) || GET_KEYDOWN(Key::X); }
 	void ApplyPlayerAttack();
 	void ExitPhase(BattlePhase prev);
 	void ChangePhase(BattlePhase next);
@@ -40,7 +40,6 @@ private:
 	void GenerateUI();
 	void GenerateButtonUI();
 
-	array<Choice, Layout::CHOICE_COUNT> BuildNoneChoice();
 	array<Choice, Layout::CHOICE_COUNT> BuildBattleChoice();
 	array<Choice, Layout::CHOICE_COUNT> BuildBagChoice();
 private:

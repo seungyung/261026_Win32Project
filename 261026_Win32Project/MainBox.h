@@ -28,6 +28,8 @@ public:
 	void Update() override;
 	void Render(HDC hdc) override;
 public:
+	void RemoveTextAll();
+	void SetChoiceResult(const wstring& result);
 	void SetChoices(array<Choice, Layout::CHOICE_COUNT> choices)
 	{
 		for (int i = 0; i < Layout::CHOICE_COUNT; ++i)
@@ -55,6 +57,8 @@ public:
 	void SnapToTarget();
 private	:
 	void ShowChoice(HDC hdc);
+	void ShowChoiceResult(HDC hdc);
+	void ShowTooltip(HDC hdc);
 private:
 	static constexpr int BORDER = 1;
 	bool m_isChoosing = false;
@@ -62,6 +66,7 @@ private:
 	Vec2 m_selectChoicePointer = { 0,0 };
 	int m_selectChoice = -1;
 	array<Choice, Layout::CHOICE_COUNT> m_choices;
+	wstring m_choiceResult;
 	Vec2 m_targetPos;
 	Vec2 m_targetSize;
 };

@@ -11,14 +11,25 @@ void MainBox::Update()
 }
 void MainBox::Render(HDC hdc)
 {
-	{
-		GDISelector pen(hdc, PenType::White2);
-		GDISelector brush(hdc, BrushType::Hollow);
-		Utils::DrawRect(hdc, GetPos(), GetSize());
-	}
+	GDISelector pen(hdc, PenType::White2);
+	GDISelector brush(hdc, BrushType::Hollow);
+	Utils::DrawRect(hdc, GetPos(), GetSize());
 
 	if (IsSnapped())
+	{
+		ShowChoiceResult(hdc);
 		ShowChoice(hdc);
+		ShowTooltip(hdc);
+	}
+}
+void MainBox::RemoveTextAll()
+{
+	SetChoices({});
+	SetChoiceResult(L"");
+}
+void MainBox::SetChoiceResult(const wstring& result)
+{
+	m_choiceResult = result;
 }
 void MainBox::ConfirmChoice()
 {
@@ -79,6 +90,33 @@ void MainBox::ShowChoice(HDC hdc)
 		Vec2 textPos = { textLeft.x + size.x / 2.f, textLeft.y };
 		Utils::DrawTextColorBox(hdc, textPos, size, choice.GetName(), color, leftAlign);
 	}
+}
+void MainBox::ShowChoiceResult(HDC hdc)
+{
+	if (m_choiceResult.empty()) return;
+
+	const Vec2 topLeft = GetPos() - GetSize() / 2.f;
+	const Vec2 origin = topLeft + Layout::CHOICE_ORIGIN;
+	const Vec2 size = Layout::CHOICE_TEXT_SIZE;
+	const UINT leftAlign = DT_LEFT | DT_VCENTER | DT_SINGLELINE;
+	const COLORREF color = Layout::CHOICERESULT_COLOR_DEFAULT;
+
+	Vec2 bulletSize = { 12.f, size.y };
+	Vec2 bulletPos = { origin.x - Layout::CHOICE_BULLET_GAP + bulletSize.x / 2.f, origin.y };
+	Utils::DrawTextColorBox(hdc, bulletPos, bulletSize, Layout::CHOICE_BULLET, Layout::CHOICE_COLOR_DEFAULT);
+
+	Vec2 textPos = { origin.x + size.x / 2.f, origin.y };
+	Utils::DrawTextColorBox(hdc, textPos, size, m_choiceResult, color, leftAlign);
+}
+void MainBox::ShowTooltip(HDC hdc)
+{
+	if (!m_isChoosing || m_selectChoice < 0) return;
+
+	const wstring tooltip = m_choices[m_selectChoice].GetTooltip();
+	if (tooltip.empty()) return;
+
+	Utils::DrawRect(hdc, Layout::TOOLTIP_BOX_POS, Layout::TOOLTIP_BOX_SIZE);
+	Utils::DrawTextColorBox(hdc, Layout::TOOLTIP_BOX_POS, Layout::TOOLTIP_TEXT_SIZE, tooltip, Layout::TOOLTIP_COLOR, DT_LEFT | DT_TOP | DT_WORDBREAK);
 }
 void MainBox::MoveChoice(Vec2 dir)
 {
