@@ -35,14 +35,22 @@ const Artifact* MapManager::ClaimReward()
 		return nullptr;
 
 	StageNode& stage = m_map[m_cycleIndex][m_stageIndex];
-	if (stage.type != StageType::Reward || stage.rewardClaimed)
+	if (stage.rewardClaimed)
+		return nullptr;
+	
+	if (stage.type != StageType::Battle && 
+		stage.type != StageType::MiniBoss && 
+		stage.type != StageType::Boss)
 		return nullptr;
 
 	m_artifacts.push_back(std::move(m_rewardPool.back()));
 	m_rewardPool.pop_back();
+	
 	Artifact* artifact = m_artifacts.back().get();
 	artifact->Apply(m_playerStats);
+	
 	stage.rewardClaimed = true;
+	
 	return artifact;
 }
 
@@ -133,8 +141,6 @@ wstring MapManager::GetSceneName(StageType type)
 		case StageType::MiniBoss:
 		case StageType::Boss:
 			return L"Battle";
-		case StageType::Reward:
-			return L"Reward";
 		case StageType::Rest:
 			return L"Rest";
 	}

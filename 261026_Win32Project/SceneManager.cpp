@@ -2,7 +2,6 @@
 #include "SceneManager.h"
 #include "BattleScene.h"
 #include "TitleScene.h"
-#include "RewardScene.h"
 #include "RestScene.h"
 #include "CollisionManager.h"
 #include "MapManager.h"
@@ -10,7 +9,6 @@ void SceneManager::Init()
 {
 	RegisterScene<BattleScene>(L"Battle");
 	RegisterScene<TitleScene>(L"Title");
-	RegisterScene<RewardScene>(L"Reward");
 	RegisterScene<RestScene>(L"Rest");
 
 	LoadScene(L"Title");

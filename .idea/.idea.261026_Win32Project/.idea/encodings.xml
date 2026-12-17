@@ -1,4 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="Encoding" addBOMForNewFiles="with BOM under Windows, with no BOM otherwise" />
+  <component name="Encoding" addBOMForNewFiles="with BOM under Windows, with no BOM otherwise">
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Artifact.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/BattlePahse.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/BattleScene.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/BattleScene.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/BattleSettings.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Berserker.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Berserker.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/ConditionalStatArtifact.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/ConditionalStatArtifact.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/ContentLibrary.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/ContentLibrary.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Dagger.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Dagger.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/GlassCannon.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/GlassCannon.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/MapData.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/MapGenerator.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/MapGenerator.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/MapManager.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/MapManager.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Reduction.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/Reduction.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/RestScene.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/RestScene.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/RewardScene.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/RewardScene.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/SecondHeart.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/SecondHeart.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/StageUI.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/StageUI.h" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/StatArtifact.cpp" charset="x-windows-949" />
+    <file url="file://$PROJECT_DIR$/261026_Win32Project/StatArtifact.h" charset="x-windows-949" />
+    <file url="PROJECT" charset="x-windows-949" />
+  </component>
 </project>
