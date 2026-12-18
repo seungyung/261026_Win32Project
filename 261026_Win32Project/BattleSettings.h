@@ -74,4 +74,5 @@ namespace Layout
 namespace Rule
 {
 	static constexpr float DEFAULT_DEFEND_TIME = 5.f;
+	static constexpr float INVINCIBLE_TIME = 1.f;
 }

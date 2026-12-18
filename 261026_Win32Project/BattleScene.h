@@ -16,6 +16,7 @@ class Enemy;
 class ActionCommand;
 class ButtonUI;
 class Inventory;
+class Attack;
 
 class BattleScene : public Scene
 {
@@ -35,13 +36,12 @@ private:
 	void DeselectButton();
 	void SelectButton(int idx);
 
+	void GenerateObject();
 	void GeneratePlayer();
 	Enemy* GenerateEnemy();
 	void GenerateUI();
 	void GenerateButtonUI();
-	void BindUI();
-	void SetupHpBar(HealthBarUI* bar, Vec2 pos, Vec2 size);
-	void ResetUIState();
+	void SetupUI();
 
 	array<Choice, Layout::CHOICE_COUNT> BuildBattleChoice();
 	array<Choice, Layout::CHOICE_COUNT> BuildBagChoice();
@@ -52,7 +52,7 @@ private:
 
 	//UI
 	MainBoxUI* m_mainBox;
-	HealthBarUI* m_healthBar;
+	HealthBarUI* m_playerHpBar;
 	HealthBarUI* m_enemyHpBar;
 	ActionCommand* m_actionCommand;
 	ButtonUI* m_buttons[Layout::BUTTON_COUNT];
@@ -60,8 +60,9 @@ private:
 	
 	//Enemy
 	Enemy* m_enemy;
+	Attack* m_attack = nullptr;
 	
 	//Scene
-	BattlePhase m_phase = BattlePhase::Menu;
+	BattlePhase m_phase = BattlePhase::ActionMenu;
 	float m_phaseTime;
 };

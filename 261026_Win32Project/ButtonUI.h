@@ -9,7 +9,8 @@ class ButtonUI : public Object
 public:
 	void Render(HDC hdc) override;
 public:
-	void SetName(wstring name) { m_name = name; }
+	void SetName(const wstring& name) { m_name = name; }
+	void SetName(wstring&& name) { m_name = name; }
 
 	void RegisterOnSelected(function<void()> onSelected) { OnSelected = onSelected; }
 	//void RegisterOnSelected(void(*onSelected) (void)) { OnSelected = onSelected; }

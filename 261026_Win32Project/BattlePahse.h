@@ -1,7 +1,8 @@
 #pragma once
 enum class BattlePhase
 {
-	Menu,
+	ActionMenu,
+	ChoiceMenu,
 	Attack,
 	AttackResult,
 	ItemResult,

@@ -1,14 +1,17 @@
 #include "MainBoxUI.h"
 #include "ResourceManager.h"
 
+using std::min;
+
 void MainBoxUI::Update()
 {
-	float t = std::min(1.f, 10.f * fDT);
+	float t = min(1.f, 10.f * fDT);
 	SetPos(GetPos() + (m_targetPos - GetPos()) * t);
 	SetSize(GetSize() + (m_targetSize - GetSize()) * t);
 	if (IsSnapped())
 		SnapToTarget();
 }
+
 void MainBoxUI::Render(HDC hdc)
 {
 	GDISelector pen(hdc, PenType::White2);
@@ -22,15 +25,13 @@ void MainBoxUI::Render(HDC hdc)
 		ShowTooltip(hdc);
 	}
 }
+
 void MainBoxUI::RemoveTextAll()
 {
 	SetChoices({});
 	SetChoiceResult(L"");
 }
-void MainBoxUI::SetChoiceResult(const wstring& result)
-{
-	m_choiceResult = result;
-}
+
 void MainBoxUI::ConfirmChoice()
 {
 	Choice choice = m_choices[m_selectChoice];
@@ -38,22 +39,26 @@ void MainBoxUI::ConfirmChoice()
 
 	choice.Confirm();
 }
+
 bool MainBoxUI::IsSnapped()
 {
 	return (m_targetSize - GetSize()).Length() < 1.f
 		&& (m_targetPos - GetPos()).Length() < 1.f;
 }
+
 void MainBoxUI::SnapToTarget()
 {
 	SetPos(m_targetPos);
 	SetSize(m_targetSize);
 }
+
 RECT MainBoxUI::GetInnerRect()
 {
 	RECT rt = Utils::MakeRect(GetPos(), GetSize());
 	::InflateRect(&rt, -BORDER, -BORDER);
 	return rt;
 }
+
 void MainBoxUI::ShowChoice(HDC hdc)
 {
 	const Vec2 topLeft = GetPos() - GetSize() / 2.f;
@@ -91,6 +96,7 @@ void MainBoxUI::ShowChoice(HDC hdc)
 		Utils::DrawTextColorBox(hdc, textPos, size, choice.GetName(), color, leftAlign);
 	}
 }
+
 void MainBoxUI::ShowChoiceResult(HDC hdc)
 {
 	if (m_choiceResult.empty()) return;
@@ -108,9 +114,10 @@ void MainBoxUI::ShowChoiceResult(HDC hdc)
 	Vec2 textPos = { origin.x + size.x / 2.f, origin.y };
 	Utils::DrawTextColorBox(hdc, textPos, size, m_choiceResult, color, leftAlign);
 }
+
 void MainBoxUI::ShowTooltip(HDC hdc)
 {
-	if (!m_isChoosing || m_selectChoice < 0) return;
+	if (m_selectChoice < 0) return;
 
 	const wstring tooltip = m_choices[m_selectChoice].GetTooltip();
 	if (tooltip.empty()) return;
@@ -118,6 +125,7 @@ void MainBoxUI::ShowTooltip(HDC hdc)
 	Utils::DrawRect(hdc, Layout::TOOLTIP_BOX_POS, Layout::TOOLTIP_BOX_SIZE);
 	Utils::DrawTextColorBox(hdc, Layout::TOOLTIP_BOX_POS, Layout::TOOLTIP_TEXT_SIZE, tooltip, Layout::TOOLTIP_COLOR, DT_LEFT | DT_TOP | DT_WORDBREAK);
 }
+
 void MainBoxUI::MoveChoice(Vec2 dir)
 {
 	Vec2 next = m_selectChoicePointer + dir;
@@ -133,6 +141,7 @@ void MainBoxUI::MoveChoice(Vec2 dir)
 	m_selectChoicePointer = next;
 	m_selectChoice = idx;
 }
+
 void MainBoxUI::SetTarget(Vec2 pos, Vec2 size)
 {
 	m_targetPos = pos;

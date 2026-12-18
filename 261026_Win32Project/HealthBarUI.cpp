@@ -5,14 +5,6 @@
 
 using std::format;
 
-HealthBarUI::HealthBarUI(Character* target) : m_target(target)
-{
-}
-
-void HealthBarUI::Update()
-{
-}
-
 void HealthBarUI::Render(HDC hdc)
 {
 	if (m_target == nullptr) return;

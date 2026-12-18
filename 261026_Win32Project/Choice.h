@@ -15,6 +15,12 @@ public:
 		m_onConfirm = onConfirm;
 		m_tooltip = tooltip;
 	}
+	Choice(wstring&& name, function<void()> onConfirm, wstring&& tooltip = L"")
+	{
+		m_name = name;
+		m_onConfirm = onConfirm;
+		m_tooltip = tooltip;
+	}
 public:
 	wstring GetName() const { return m_name; }
 	wstring GetTooltip() const { return m_tooltip; }
