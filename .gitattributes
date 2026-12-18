@@ -1,7 +1,7 @@
 # Visual Studio Project
 *.sln text eol=crlf
-*.vcxproj text eol=crlf
-*.vcxproj.filters text eol=crlf
+*.vcxproj text eol=crlf merge=union
+*.vcxproj.filters text eol=crlf merge=union
 
 # Source Code
 *.cpp text eol=crlf
