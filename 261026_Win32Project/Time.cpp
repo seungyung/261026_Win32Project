@@ -1,15 +1,15 @@
-﻿#include "pch.h"
+#include "pch.h"
 #include "Time.h"
 #include "Core.h"
 void Time::Init()
 {
-	//// 시간
+	//// ??
 	//time();
-	//// 1초에 1000
+	//// 1?? 1000
 	//GetTickCount64();
 	::QueryPerformanceCounter(&m_prevCount);
 	
-	//1초에 10000000
+	//1?? 10000000
 	::QueryPerformanceFrequency(&m_frequency);
 }
 
@@ -34,7 +34,7 @@ void Time::Update()
 		m_fps = (UINT)(m_frameCount / m_fpsTimer);
 		m_fpsTimer = 0.f;
 		m_frameCount = 0;
-		// 띄워서 확인하기
+		// ??? ????
 		UpdateTitle();
 	}
 	if (m_hitStopRemain > 0.f)
@@ -48,8 +48,8 @@ void Time::UpdateTitle()
 	//wstring strFPS = std::to_wstring(m_fps);
 	//wstring strTitle = L"FPS: " + strFPS + L" DT: " + strDT;
 	wstring strTitle = 
-		std::format(L"FPS: {0:5} DT: {1:.6f}, Mouse: {2}, {3}"
-			,m_fps,m_dT, Input::GetMousePos().x, Input::GetMousePos().y);
+		std::format(L"{4} | FPS: {0:5} DT: {1:.6f}, Mouse: {2}, {3}"
+			,m_fps,m_dT, Input::GetMousePos().x, Input::GetMousePos().y, TITLE_NAME);
 	::SetWindowText(GET_SINGLE(Core)->GetHwnd(),
 		strTitle.c_str());
 }
