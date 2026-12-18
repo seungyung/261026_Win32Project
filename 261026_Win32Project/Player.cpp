@@ -4,6 +4,7 @@
 #include "MainBoxUI.h"
 #include "BattleSettings.h"
 #include "ResourceManager.h"
+#include "Bullet.h"
 
 Player::Player() : Character(MAX_HP)
 {
@@ -12,17 +13,33 @@ Player::Player() : Character(MAX_HP)
 
 void Player::Update()
 {
+	if (m_invincibleTime > 0.f)
+		m_invincibleTime -= fDT;
 	Move();
 	KeepInMainBox();
 }
 
 void Player::Render(HDC hdc)
 {
+	if (IsInvincible() && (int)(m_invincibleTime / BLINK_INTERVAL) % 2 == 1)
+		return;
+
 	GDISelector pen(hdc, PenType::Red);
 	GDISelector brush(hdc, BrushType::Red);
 
 	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"Heart");
 	Utils::DrawTexture(hdc, tex, GetPos(), GetSize());
+}
+
+void Player::OnCollisionEnter(Collider* other)
+{
+	if (IsInvincible())
+		return;
+	Bullet* bullet = dynamic_cast<Bullet*>(other->GetOwner());
+	if (bullet == nullptr)
+		return;
+	TakeDamage((float)bullet->GetDamage());
+	m_invincibleTime = Rule::INVINCIBLE_TIME;
 }
 
 void Player::Move()

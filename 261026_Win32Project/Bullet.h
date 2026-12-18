@@ -1,29 +1,40 @@
 #pragma once
 #include "Object.h"
-#include "CircleCollider.h"
+#include "SpawnInfo.h"
 
-class Bullet : public Object
+using std::vector;
+
+class BulletSpec;
+
+class Bullet final : public Object
 {
 public:
-	Bullet(float speed)
-	{
-		m_collider = AddComponent<CircleCollider>(RADIUS);
-		m_collider->SetTrigger(true);
-
-		m_speed = speed;
-	}
-public:
-	void SetDir(Vec2 dir) { m_dir = dir; }
+	Bullet(const BulletSpec& spec, const SpawnInfo& info);
+	~Bullet() override;
+	static void DestroyAll();
 public:
 	void Update() override;
 	void Render(HDC hdc) override;
+	void OnCollisionEnter(Collider* other) override;
 public:
-	void Stop();
-	void Move();
+	const BulletDesc& GetDesc() const;
+	int GetDamage() const { return GetDesc().damage; }
+	Vec2 GetVelocity() const { return m_velocity; }
+	void SetVelocity(Vec2 velocity) { m_velocity = velocity; }
+	float GetAge() const { return m_age; }
+	Object* GetTarget() const { return m_target; }
 private:
-	static constexpr float RADIUS = 5.f;
-	bool m_isMoving;
-	float m_speed;
-	Vec2 m_dir;
-	CircleCollider* m_collider;
+	void BuildColliders();
+	void ApplyRotation();
+	bool IsOutOfScreen() const;
+	Vec2 GetBoundSize() const;
+	void Draw(HDC hdc) const;
+private:
+	const BulletSpec& m_spec;
+	Vec2 m_velocity;
+	float m_age = 0.f;
+	BulletClip m_clip;
+	MainBoxUI* m_box;
+	Object* m_target;
+	static vector<Bullet*> s_bullets;
 };

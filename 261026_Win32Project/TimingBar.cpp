@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "TimingBar.h"
 
+using std::fabs;
+
 void TimingBar::Update()
 {
 	if (!m_done)
@@ -8,7 +10,7 @@ void TimingBar::Update()
 		m_progress += SPEED * fDT;
 		if (GET_KEYDOWN(Key::ENTER))
 		{
-			m_accuracy = 1.f - std::fabs(m_progress) / HALF;
+			m_accuracy = 1.f - fabs(m_progress) / HALF;
 			m_done = true;
 		}
 		else if (m_progress > HALF)

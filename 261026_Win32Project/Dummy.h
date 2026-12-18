@@ -8,9 +8,9 @@ public:
 public:
 	void Render(HDC hdc) override;
 public:
-	wstring GetName() const override { return m_name; } ;
+	wstring_view GetName() const override { return NAME; } ;
 private: 
 	static constexpr float MAX_HP = 20.f;
-	wstring m_name = L"´õ¹Ì º¿";
+	static constexpr wstring_view NAME = L"´õ¹Ì º¿";
 };
 

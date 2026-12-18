@@ -6,15 +6,14 @@ class Character;
 class HealthBarUI : public Object
 {
 public:
-	HealthBarUI(Character* target);
-	void Update() override;
+	HealthBarUI(Character* target, PenType fillPen, BrushType fillBrush)
+		: m_target(target), m_fillPen(fillPen), m_fillBrush(fillBrush) {};
 	void Render(HDC hdc) override;
 public:
-	void SetFillType(PenType pen, BrushType brush) { m_fillPen = pen; m_fillBrush = brush; }
 	void SetShowText(bool showText) { m_showText = showText; }
 private:
 	Character* m_target;
-	PenType m_fillPen = PenType::Yellow1;
-	BrushType m_fillBrush = BrushType::Yellow;
+	PenType m_fillPen;
+	BrushType m_fillBrush;
 	bool m_showText = false;
 };

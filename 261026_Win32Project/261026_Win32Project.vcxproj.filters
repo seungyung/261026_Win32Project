@@ -7,8 +7,26 @@
     <ClCompile Include="BattleScene.cpp">
       <Filter>KSY\BattleScene</Filter>
     </ClCompile>
-    <ClCompile Include="Bullet.cpp">
+    <ClCompile Include="BulletSpec.cpp">
+      <Filter>KSY\Bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="BulletSpecs.cpp">
+      <Filter>KSY\Bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="BulletPattern.cpp">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClCompile>
+    <ClCompile Include="Attack.cpp">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClCompile>
+    <ClCompile Include="AimedFanPattern.cpp">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClCompile>
+    <ClCompile Include="Lancer.cpp">
       <Filter>KSY\Agents\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>KSY\Bullet</Filter>
     </ClCompile>
     <ClCompile Include="ButtonUI.cpp">
       <Filter>KSY\BattleScene\UI</Filter>
@@ -179,8 +197,41 @@
     <ClInclude Include="BattleSettings.h">
       <Filter>KSY\BattleScene</Filter>
     </ClInclude>
-    <ClInclude Include="Bullet.h">
+    <ClInclude Include="BulletDesc.h">
+      <Filter>KSY\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="SpawnInfo.h">
+      <Filter>KSY\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletMotion.h">
+      <Filter>KSY\Bullet\Motion</Filter>
+    </ClInclude>
+    <ClInclude Include="AccelMotion.h">
+      <Filter>KSY\Bullet\Motion</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletSpec.h">
+      <Filter>KSY\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletSpecs.h">
+      <Filter>KSY\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="PatternContext.h">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletPattern.h">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClInclude>
+    <ClInclude Include="Attack.h">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClInclude>
+    <ClInclude Include="AimedFanPattern.h">
+      <Filter>KSY\Bullet\Pattern</Filter>
+    </ClInclude>
+    <ClInclude Include="Lancer.h">
       <Filter>KSY\Agents\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>KSY\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="ButtonUI.h">
       <Filter>KSY\BattleScene\UI</Filter>
@@ -397,6 +448,15 @@
     </Filter>
     <Filter Include="KDS">
       <UniqueIdentifier>{9d285ec7-6dce-43e2-9d22-b6b7af96f90f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Bullet">
+      <UniqueIdentifier>{e8b9fa70-fad1-4860-a4cd-ad772e23c528}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Bullet\Motion">
+      <UniqueIdentifier>{e805727b-7fc0-4cbf-8b1e-3e2f78df91fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Bullet\Pattern">
+      <UniqueIdentifier>{4970ca6e-111d-4f09-837d-4cb5e2a7c888}</UniqueIdentifier>
     </Filter>
     <Filter Include="KSY\Inventory">
       <UniqueIdentifier>{62fe332e-8fc2-496b-bbd9-b29a1940a866}</UniqueIdentifier>

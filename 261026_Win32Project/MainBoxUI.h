@@ -15,38 +15,28 @@ public:
 	{
 		SetTarget(Layout::MENU_BOX_POS, Layout::MENU_BOX_SIZE);
 		SnapToTarget();
-
-		for (int i = 0; i < Layout::BUTTON_COUNT; ++i)
-		{
-			for (int j = 0; j < Layout::CHOICE_COUNT; ++j)
-			{
-				//m_choices[i][j] = AddObject;
-			}
-		}
 	}
 public:
 	void Update() override;
 	void Render(HDC hdc) override;
 public:
 	void RemoveTextAll();
-	void SetChoiceResult(const wstring& result);
+	void SetChoiceResult(const wstring& result) { m_choiceResult = result; }
+	void SetChoiceResult(wstring&& result) { m_choiceResult = result; }
 	void SetChoices(array<Choice, Layout::CHOICE_COUNT> choices)
 	{
 		for (int i = 0; i < Layout::CHOICE_COUNT; ++i)
 			m_choices[i] = choices[i];
 	}
-	bool GetIsChoosing() const { return m_isChoosing; }
-	void SetIsChoosing(bool isChoosing)
+	void SelectFirstChoice()
 	{
-		if (isChoosing)
-			m_selectChoice = 0;
-		else
-		{
-			m_selectChoicePointer = { 0,0 };
-			m_selectChoice = -1;
-		}
-
-		m_isChoosing = isChoosing;
+		m_selectChoicePointer = { 0,0 };
+		m_selectChoice = 0;
+	}
+	void ClearSelection()
+	{
+		m_selectChoicePointer = { 0,0 };
+		m_selectChoice = -1;
 	}
 	void ConfirmChoice();
 public:
@@ -61,7 +51,6 @@ private	:
 	void ShowTooltip(HDC hdc);
 private:
 	static constexpr int BORDER = 1;
-	bool m_isChoosing = false;
 
 	Vec2 m_selectChoicePointer = { 0,0 };
 	int m_selectChoice = -1;

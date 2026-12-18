@@ -1,5 +1,9 @@
 ﻿#pragma once
 #include "Object.h"
+
+using std::make_unique;
+using std::forward;
+
 //class Object;
 // 지연 - 삭제, 추가, 씬 변경
 template<typename T>
@@ -36,7 +40,7 @@ public:
 	T* AddObject(Layer layer, Args&&... args)
 	{
 		//T* obj = new T;
-		auto obj = std::make_unique<T>(std::forward<Args>(args)...);
+		auto obj = make_unique<T>(forward<Args>(args)...);
 		T* rawPtr = obj.get();
 		rawPtr->SetLayer(layer);
 		//m_objects[(UINT)layer].push_back(std::move(obj));
