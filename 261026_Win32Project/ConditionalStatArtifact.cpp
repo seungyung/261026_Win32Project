@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "ConditionalStatArtifact.h"
 
-void ConditionalStatArtifact::UpdateCondition(CharacterStats& stats, const ArtifactContext& context)
+void ConditionalStatArtifact::UpdateCondition(Status& stats, const ArtifactContext& context)
 {
     bool shouldActivate = CheckCondition(context);
 

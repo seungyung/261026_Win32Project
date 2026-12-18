@@ -1,48 +1,67 @@
 #pragma once
+#include <array>
+#include <memory>
+
 #include "Scene.h"
 #include "BattlePahse.h"
+#include "BattleSettings.h"
+#include "Choice.h"
 
-class MainBox;
-class HealthBar;
+using std::array;
+
+class MainBoxUI;
+class HealthBarUI;
 class Player;
 class Enemy;
 class ActionCommand;
-class Button;
+class ButtonUI;
+class Inventory;
 
 class BattleScene : public Scene
 {
 public:
 	// Scene을(를) 통해 상속됨
 	void Init() override;
-public:
-	MainBox* GetBox() const { return m_mainBox; }
-	Player* GetPlayer() const { return m_player; }
-	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER);}
 protected:
 	void OnUpdate() override;
-	void OnRender(HDC hdc) override;
-	void OnRelease() override;
 private:
+	bool ConfirmDown() const { return GET_KEYDOWN(Key::ENTER) || GET_KEYDOWN(Key::SPACE);}
+	bool CancelDown() const { return GET_KEYDOWN(Key::ESC) || GET_KEYDOWN(Key::X); }
 	void ApplyPlayerAttack();
+	void ExitPhase(BattlePhase prev);
 	void ChangePhase(BattlePhase next);
-	void SelectedButton(int idx);
-private:
-	MainBox* m_mainBox;
-	HealthBar* m_healthBar;
-	Player* m_player;
-	Enemy* m_enemy;
-	ActionCommand* m_actionCommand;
 
-	Button* m_button1;
-	Button* m_button2;
-	Button* m_button3;
-	Button* m_button4;
+	void AllButtonSetActive(bool active);
+	void DeselectButton();
+	void SelectButton(int idx);
+
+	void GeneratePlayer();
+	Enemy* GenerateEnemy();
+	void GenerateUI();
+	void GenerateButtonUI();
+	void BindUI();
+	void SetupHpBar(HealthBarUI* bar, Vec2 pos, Vec2 size);
+	void ResetUIState();
+
+	array<Choice, Layout::CHOICE_COUNT> BuildBattleChoice();
+	array<Choice, Layout::CHOICE_COUNT> BuildBagChoice();
+private:
+	//Player
+	Player* m_player;
+	int m_lastDamage;
+
+	//UI
+	MainBoxUI* m_mainBox;
+	HealthBarUI* m_healthBar;
+	HealthBarUI* m_enemyHpBar;
+	ActionCommand* m_actionCommand;
+	ButtonUI* m_buttons[Layout::BUTTON_COUNT];
 	int m_btnSelectedIdx;
 	
+	//Enemy
+	Enemy* m_enemy;
+	
+	//Scene
 	BattlePhase m_phase = BattlePhase::Menu;
-	int m_lastDamage;
 	float m_phaseTime;
 };
-
-
-

@@ -1,6 +1,6 @@
 #pragma once
 
-struct CharacterStats;
+struct Status;
 
 struct ArtifactContext {
     int currentHp = 0;
@@ -20,10 +20,10 @@ public:
 
     virtual ~Artifact() = default;
 
-    virtual void Apply(CharacterStats& stats) = 0;
-    virtual void Remove(CharacterStats& stats) = 0;
+    virtual void Apply(Status& stats) = 0;
+    virtual void Remove(Status& stats) = 0;
 
-    virtual void UpdateCondition(CharacterStats& stats, const ArtifactContext& context)
+    virtual void UpdateCondition(Status& stats, const ArtifactContext& context)
     {
     }
 

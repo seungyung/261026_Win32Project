@@ -150,16 +150,22 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Animator.h" />
     <ClInclude Include="Artifact.h" />
+    <ClInclude Include="Inventory.h" />
     <ClInclude Include="BattleSettings.h" />
     <ClInclude Include="Berserker.h" />
+    <ClInclude Include="Status.h" />
+    <ClInclude Include="Choice.h" />
     <ClInclude Include="ConditionalStatArtifact.h" />
     <ClInclude Include="Dagger.h" />
+    <ClInclude Include="EnemyType.h" />
+    <ClInclude Include="Food.h" />
     <ClInclude Include="GlassCannon.h" />
     <ClInclude Include="Bullet.h" />
-    <ClInclude Include="Button.h" />
+    <ClInclude Include="ButtonUI.h" />
     <ClInclude Include="EnemyPattern.h" />
-    <ClInclude Include="HealthBar.h" />
-    <ClInclude Include="MainBox.h" />
+    <ClInclude Include="HealthBarUI.h" />
+    <ClInclude Include="InventoryManager.h" />
+    <ClInclude Include="MainBoxUI.h" />
     <ClInclude Include="BattlePahse.h" />
     <ClInclude Include="BattleScene.h" />
     <ClInclude Include="BoxCollider.h" />
@@ -197,7 +203,7 @@
     <ClInclude Include="Splash.h" />
     <ClInclude Include="StatArtifact.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="TestEnemy.h" />
+    <ClInclude Include="Dummy.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TimingBar.h" />
@@ -219,14 +225,18 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Animator.cpp" />
     <ClCompile Include="Berserker.cpp" />
+    <ClCompile Include="Choice.cpp" />
     <ClCompile Include="ConditionalStatArtifact.cpp" />
     <ClCompile Include="Dagger.cpp" />
+    <ClCompile Include="Food.cpp" />
     <ClCompile Include="GlassCannon.cpp" />
     <ClCompile Include="Bullet.cpp" />
-    <ClCompile Include="Button.cpp" />
+    <ClCompile Include="ButtonUI.cpp" />
     <ClCompile Include="EnemyPattern.cpp" />
-    <ClCompile Include="HealthBar.cpp" />
-    <ClCompile Include="MainBox.cpp" />
+    <ClCompile Include="HealthBarUI.cpp" />
+    <ClCompile Include="IEatable.cpp" />
+    <ClCompile Include="InventoryManager.cpp" />
+    <ClCompile Include="MainBoxUI.cpp" />
     <ClCompile Include="BattleScene.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
     <ClCompile Include="Character.cpp" />
@@ -261,16 +271,13 @@
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="Splash.cpp" />
     <ClCompile Include="StatArtifact.cpp" />
-    <ClCompile Include="TestEnemy.cpp" />
+    <ClCompile Include="Dummy.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TimingBar.cpp" />
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="ClassDiagram.cd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

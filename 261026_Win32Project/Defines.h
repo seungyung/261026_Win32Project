@@ -40,4 +40,6 @@ namespace Colors
 	constexpr COLORREF Black = RGB(0, 0, 0);
 	constexpr COLORREF Gray = RGB(120, 120, 120);
 	constexpr COLORREF Red = RGB(255, 40, 40);
+	constexpr COLORREF Orange = RGB(255, 100, 0);
+	constexpr COLORREF Yellow = RGB(255, 255, 0);
 }

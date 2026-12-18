@@ -20,6 +20,7 @@ enum class BrushType
 	Pink,
 	White,
 	Gray,
+	Black,
 	Hollow,
 	END
 };
@@ -35,6 +36,7 @@ enum class PenType
 	White2,
 	White3,
 	Gray,
+	Black,
 	END
 };
 enum class FontType

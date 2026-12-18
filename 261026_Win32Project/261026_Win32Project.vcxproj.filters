@@ -1,457 +1,408 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="??? ??">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="Default">
-      <UniqueIdentifier>{5c5f670d-3222-4ca7-9da7-2d356283b949}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine">
-      <UniqueIdentifier>{022861c8-df41-441d-89fd-1839271bb29d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game">
-      <UniqueIdentifier>{5f382eda-85ff-418b-b080-f87510608325}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\01. Core">
-      <UniqueIdentifier>{752307e5-d965-495c-b2ce-862b642a5060}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\02. Manager">
-      <UniqueIdentifier>{7cd41322-b4ac-4b35-a392-a2a1a966f791}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\03. Object">
-      <UniqueIdentifier>{1eb3172f-e732-40d4-b12b-7d6527e07be3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\04. Scene">
-      <UniqueIdentifier>{8835e141-0e54-431c-9513-224d6ed1fd45}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\05. Resurce">
-      <UniqueIdentifier>{dc022064-f25d-4903-96a4-b87de50bc35e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\06. Component">
-      <UniqueIdentifier>{68b4e73c-df8f-4177-b457-db98ca8e0896}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. UI">
-      <UniqueIdentifier>{6bdbbbc9-cb34-4a1d-b30a-a751f3dc3fc6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\08. Module">
-      <UniqueIdentifier>{ce0cd426-8373-4b4d-b236-5c584fbf8747}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\99. Headers">
-      <UniqueIdentifier>{6ad1169d-731b-4110-9ef3-ccd5623be919}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\03. Object\Effect">
-      <UniqueIdentifier>{4c8feac5-1b36-43f5-a642-3e3b082d532b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\06. Component\Animation">
-      <UniqueIdentifier>{1e58e0fb-9f04-432a-bd04-180d90d88208}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\06. Component\Camera">
-      <UniqueIdentifier>{d6364d66-6d6a-469f-9a29-e8022957c883}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\06. Component\Collider">
-      <UniqueIdentifier>{32b75671-d426-4e41-b088-a6675cf728a1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\06. Component\Physics">
-      <UniqueIdentifier>{ddabbc75-170a-4370-9266-ef0531e08381}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS">
-      <UniqueIdentifier>{0ca54846-3dc1-42f6-949b-a00939827b3a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KSY">
-      <UniqueIdentifier>{bf6bb154-6c7f-4a84-8679-7185c2f1cb08}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS\Scene">
-      <UniqueIdentifier>{fbd64193-8e1a-4e62-9598-1179d7461870}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS\UI">
-      <UniqueIdentifier>{6a99eac3-a2ba-45d4-bc23-3f2f2707abfb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS\MapSystem">
-      <UniqueIdentifier>{479e37b4-0a39-41d5-86d5-0599826de392}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS\ArtifactSystem">
-      <UniqueIdentifier>{0d08c58b-535e-4281-9b56-4c7617cafe49}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS\Artifact">
-      <UniqueIdentifier>{c111fc5c-030d-4bf4-82c7-f1a9644792f6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KDS\ConditionArtifact">
-      <UniqueIdentifier>{712556D0-DF82-4C4C-817B-C09A7F4C0BDE}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <Filter Include="Engine\03. Object\Teacher">
-      <UniqueIdentifier>{8d6d1949-67ce-400e-91d4-fd4a24684876}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\03. Object\Teacher\Effect">
-      <UniqueIdentifier>{AB546EE0-8743-4E2E-85B1-24D817953645}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KSY\BattleScene">
-      <UniqueIdentifier>{0564be4e-35e3-4e75-8bc4-9627b2ce60b1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KSY\Player">
-      <UniqueIdentifier>{02cd48f3-80c6-4715-a7eb-eb620ab32cda}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KSY\Enemy">
-      <UniqueIdentifier>{e4337b19-575a-464e-b423-b10485977d8b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Game\KSY\Player\ActionCommand">
-      <UniqueIdentifier>{8eae9c11-6dd7-43cd-91ef-78228f18856a}</UniqueIdentifier>
-    </Filter>
-    <ClInclude Include="Artifact.h">
-      <Filter>Game\KDS\ArtifactSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="StatArtifact.h">
-      <Filter>Game\KDS\ArtifactSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="ConditionalStatArtifact.h">
-      <Filter>Game\KDS\ArtifactSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Dagger.h">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClInclude>
-    <ClInclude Include="GlassCannon.h">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClInclude>
-    <ClInclude Include="SecondHeart.h">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClInclude>
-    <ClInclude Include="Reduction.h">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClInclude>
-    <ClInclude Include="Berserker.h">
-      <Filter>Game\KDS\ConditionArtifact</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="261026_Win32Project.h">
-      <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="framework.h">
-      <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="targetver.h">
-      <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="Defines.h">
-      <Filter>Engine\99. Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="Enums.h">
-      <Filter>Engine\99. Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="pch.h">
-      <Filter>Engine\99. Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="Vec2.h">
-      <Filter>Engine\99. Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="Core.h">
-      <Filter>Engine\01. Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Window.h">
-      <Filter>Engine\01. Core</Filter>
-    </ClInclude>
-    <ClInclude Include="CollisionManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="Input.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="ResourceManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="SceneManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="SoundManager.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="Time.h">
-      <Filter>Engine\02. Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="Splash.h">
-      <Filter>Engine\03. Object\Effect</Filter>
-    </ClInclude>
-    <ClInclude Include="Object.h">
-      <Filter>Engine\03. Object</Filter>
-    </ClInclude>
-    <ClInclude Include="GameScene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="TitleScene.h">
-      <Filter>Engine\04. Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Texture.h">
-      <Filter>Engine\05. Resurce</Filter>
-    </ClInclude>
-    <ClInclude Include="Animation.h">
-      <Filter>Engine\06. Component\Animation</Filter>
-    </ClInclude>
-    <ClInclude Include="Animator.h">
-      <Filter>Engine\06. Component\Animation</Filter>
-    </ClInclude>
-    <ClInclude Include="BoxCollider.h">
-      <Filter>Engine\06. Component\Collider</Filter>
-    </ClInclude>
-    <ClInclude Include="CircleCollider.h">
-      <Filter>Engine\06. Component\Collider</Filter>
-    </ClInclude>
-    <ClInclude Include="Collider.h">
-      <Filter>Engine\06. Component\Collider</Filter>
-    </ClInclude>
-    <ClInclude Include="Rigidbody.h">
-      <Filter>Engine\06. Component\Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="Component.h">
-      <Filter>Engine\06. Component</Filter>
-    </ClInclude>
-    <ClInclude Include="GDISelector.h">
-      <Filter>Engine\08. Module</Filter>
-    </ClInclude>
-    <ClInclude Include="Utils.h">
-      <Filter>Engine\08. Module</Filter>
-    </ClInclude>
-    <ClInclude Include="RestScene.h">
-      <Filter>Game\KDS\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="StageUI.h">
-      <Filter>Game\KDS\UI</Filter>
-    </ClInclude>
-    <ClInclude Include="Ease.h">
-      <Filter>Engine\99. Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="ContentLibrary.h">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="MapData.h">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="MapGenerator.h">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="MapManager.h">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="MainBox.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="BattlePahse.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="Formation.h">
-      <Filter>Engine\03. Object\Teacher</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>Game\KSY\Player</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>Game\KSY\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="ActionCommand.h">
-      <Filter>Game\KSY\Player\ActionCommand</Filter>
-    </ClInclude>
-    <ClInclude Include="TimingBar.h">
-      <Filter>Game\KSY\Player\ActionCommand</Filter>
-    </ClInclude>
-    <ClInclude Include="BattleScene.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="Character.h">
-      <Filter>Game\KSY</Filter>
-    </ClInclude>
-    <ClInclude Include="TestEnemy.h">
-      <Filter>Game\KSY\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="BattleSettings.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="HealthBar.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="Button.h">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClInclude>
-    <ClInclude Include="Bullet.h">
-      <Filter>Game\KSY\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyPattern.h">
-      <Filter>Game\KSY\Enemy</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="261026_Win32Project.rc">
-      <Filter>??? ??</Filter>
-    </ResourceCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="small.ico">
-      <Filter>??? ??</Filter>
-    </Image>
-    <Image Include="261026_Win32Project.ico">
-      <Filter>??? ??</Filter>
-    </Image>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="pch.cpp">
-      <Filter>Engine\99. Headers</Filter>
-    </ClCompile>
-    <ClCompile Include="Core.cpp">
-      <Filter>Engine\01. Core</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>Engine\01. Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Window.cpp">
-      <Filter>Engine\01. Core</Filter>
-    </ClCompile>
-    <ClCompile Include="CollisionManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Input.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="SceneManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="SoundManager.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Time.cpp">
-      <Filter>Engine\02. Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Splash.cpp">
-      <Filter>Engine\03. Object\Effect</Filter>
-    </ClCompile>
-    <ClCompile Include="Object.cpp">
-      <Filter>Engine\03. Object</Filter>
-    </ClCompile>
-    <ClCompile Include="GameScene.cpp">
-      <Filter>Engine\04. Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>Engine\04. Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="TitleScene.cpp">
-      <Filter>Engine\04. Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Texture.cpp">
-      <Filter>Engine\05. Resurce</Filter>
-    </ClCompile>
-    <ClCompile Include="Animation.cpp">
-      <Filter>Engine\06. Component\Animation</Filter>
-    </ClCompile>
-    <ClCompile Include="Animator.cpp">
-      <Filter>Engine\06. Component\Animation</Filter>
-    </ClCompile>
-    <ClCompile Include="BoxCollider.cpp">
-      <Filter>Engine\06. Component\Collider</Filter>
-    </ClCompile>
-    <ClCompile Include="CircleCollider.cpp">
-      <Filter>Engine\06. Component\Collider</Filter>
-    </ClCompile>
-    <ClCompile Include="Collider.cpp">
-      <Filter>Engine\06. Component\Collider</Filter>
-    </ClCompile>
-    <ClCompile Include="Rigidbody.cpp">
-      <Filter>Engine\06. Component\Physics</Filter>
-    </ClCompile>
-    <ClCompile Include="Component.cpp">
-      <Filter>Engine\06. Component</Filter>
-    </ClCompile>
-    <ClCompile Include="GDISelector.cpp">
-      <Filter>Engine\08. Module</Filter>
-    </ClCompile>
-    <ClCompile Include="Utils.cpp">
-      <Filter>Engine\08. Module</Filter>
-    </ClCompile>
-    <ClCompile Include="RestScene.cpp">
-      <Filter>Game\KDS\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="StageUI.cpp">
-      <Filter>Game\KDS\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="ContentLibrary.cpp">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="MapGenerator.cpp">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="MapManager.cpp">
-      <Filter>Game\KDS\MapSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="MainBox.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClCompile>
-    <ClCompile Include="Formation.cpp">
-      <Filter>Engine\03. Object\Teacher</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>Game\KSY\Player</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>Game\KSY\Enemy</Filter>
-    </ClCompile>
     <ClCompile Include="ActionCommand.cpp">
-      <Filter>Game\KSY\Player\ActionCommand</Filter>
-    </ClCompile>
-    <ClCompile Include="TimingBar.cpp">
-      <Filter>Game\KSY\Player\ActionCommand</Filter>
+      <Filter>KSY\Agents\Player\Class</Filter>
     </ClCompile>
     <ClCompile Include="BattleScene.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClCompile>
-    <ClCompile Include="Character.cpp">
-      <Filter>Game\KSY</Filter>
-    </ClCompile>
-    <ClCompile Include="TestEnemy.cpp">
-      <Filter>Game\KSY\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="HealthBar.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
-    </ClCompile>
-    <ClCompile Include="StatArtifact.cpp">
-      <Filter>Game\KDS\ArtifactSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="ConditionalStatArtifact.cpp">
-      <Filter>Game\KDS\ArtifactSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="Dagger.cpp">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClCompile>
-    <ClCompile Include="GlassCannon.cpp">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClCompile>
-    <ClCompile Include="SecondHeart.cpp">
-      <Filter>Game\KDS\Artifact</Filter>
-    </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>Game\KSY\BattleScene</Filter>
+      <Filter>KSY\BattleScene</Filter>
     </ClCompile>
     <ClCompile Include="Bullet.cpp">
-      <Filter>Game\KSY\Enemy</Filter>
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="ButtonUI.cpp">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Character.cpp">
+      <Filter>KSY\Agents</Filter>
+    </ClCompile>
+    <ClCompile Include="Choice.cpp">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Dummy.cpp">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Animator.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="BoxCollider.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="CircleCollider.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Collider.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionManager.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Component.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Core.cpp">
+      <Filter>Engine</Filter>
     </ClCompile>
     <ClCompile Include="EnemyPattern.cpp">
-      <Filter>Game\KSY\Enemy</Filter>
+      <Filter>KSY\Agents\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Reduction.cpp">
-      <Filter>Game\KDS\Artifact</Filter>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthBarUI.cpp">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>KSY\Agents\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="ConditionalStatArtifact.cpp">
+      <Filter>KDS</Filter>
     </ClCompile>
     <ClCompile Include="Berserker.cpp">
-      <Filter>Game\KDS\ConditionArtifact</Filter>
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="ContentLibrary.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="Dagger.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="Formation.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="GameScene.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="GDISelector.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="GlassCannon.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Input.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Object.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceManager.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneManager.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="MainBoxUI.cpp">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Window.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Utils.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Time.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="TimingBar.cpp">
+      <Filter>KSY\Agents\Player\Class</Filter>
+    </ClCompile>
+    <ClCompile Include="StatArtifact.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="StageUI.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="MapGenerator.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="RestScene.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="Rigidbody.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Splash.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Reduction.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="SecondHeart.cpp">
+      <Filter>KDS</Filter>
+    </ClCompile>
+    <ClCompile Include="Food.cpp">
+      <Filter>KSY\Inventory\Food</Filter>
+    </ClCompile>
+    <ClCompile Include="IEatable.cpp">
+      <Filter>KSY\Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="InventoryManager.cpp">
+      <Filter>KSY\Inventory</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ClassDiagram.cd" />
+    <ClInclude Include="261026_Win32Project.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="ActionCommand.h">
+      <Filter>KSY\Agents\Player\Class</Filter>
+    </ClInclude>
+    <ClInclude Include="BattlePahse.h">
+      <Filter>KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleScene.h">
+      <Filter>KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleSettings.h">
+      <Filter>KSY\BattleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="ButtonUI.h">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Character.h">
+      <Filter>KSY\Agents</Filter>
+    </ClInclude>
+    <ClInclude Include="Choice.h">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Dummy.h">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Animator.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="BoxCollider.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="CircleCollider.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Collider.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionManager.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Component.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Core.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Defines.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyPattern.h">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Enums.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyType.h">
+      <Filter>KSY\Agents\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="HealthBarUI.h">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="MainBoxUI.h">
+      <Filter>KSY\BattleScene\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>KSY\Agents\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Berserker.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Artifact.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Status.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="ConditionalStatArtifact.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="ContentLibrary.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Dagger.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Ease.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="framework.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Formation.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="GDISelector.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="GlassCannon.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Input.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Object.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceManager.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneManager.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Window.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Vec2.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Utils.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleScene.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Time.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="TimingBar.h">
+      <Filter>KSY\Agents\Player\Class</Filter>
+    </ClInclude>
+    <ClInclude Include="StatArtifact.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="StageUI.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="MapData.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="MapGenerator.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="RestScene.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Rigidbody.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Splash.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Reduction.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="SecondHeart.h">
+      <Filter>KDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Food.h">
+      <Filter>KSY\Inventory\Food</Filter>
+    </ClInclude>
+    <ClInclude Include="Inventory.h">
+      <Filter>KSY\Inventory</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryManager.h">
+      <Filter>KSY\Inventory</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="261026_Win32Project.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="261026_Win32Project.ico" />
+    <Image Include="small.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="KSY">
+      <UniqueIdentifier>{3835388a-7e25-4b11-a9cd-700c142b507f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\BattleScene">
+      <UniqueIdentifier>{0a38a70c-dd24-4de4-9396-a93647b9c51e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\BattleScene\UI">
+      <UniqueIdentifier>{e3b5a1c3-0708-4da3-b627-abb243ee2ea4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Agents">
+      <UniqueIdentifier>{9efc7900-9c44-44ce-9fd2-3d9b15b7645b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Agents\Enemy">
+      <UniqueIdentifier>{e4eeb589-154a-4c7f-b6bf-d9e0adf624d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Agents\Player">
+      <UniqueIdentifier>{75feb21f-2bf0-46e7-99aa-eff17d1c6ef7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Agents\Player\Class">
+      <UniqueIdentifier>{5e5747da-c296-4b7c-ba83-2cc01a1fc79e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{3b6be369-0561-459b-bd35-49b0e7833548}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KDS">
+      <UniqueIdentifier>{9d285ec7-6dce-43e2-9d22-b6b7af96f90f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Inventory">
+      <UniqueIdentifier>{62fe332e-8fc2-496b-bbd9-b29a1940a866}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Inventory\Food">
+      <UniqueIdentifier>{b3ff3250-2dea-45f1-aeee-3b5335262ab2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>

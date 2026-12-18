@@ -12,7 +12,7 @@ public:
 	}
 
 	void UpdateCondition(
-		CharacterStats& stats,
+		Status& stats,
 		const ArtifactContext& context
 	) override;
 

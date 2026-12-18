@@ -32,11 +32,11 @@ protected:
 	virtual void OnRender(HDC hdc) {}
 	virtual void OnRelease() {}
 public:
-	template<ObjectType T>
-	T* AddObject(Layer layer)
+	template<ObjectType T, typename... Args>
+	T* AddObject(Layer layer, Args&&... args)
 	{
 		//T* obj = new T;
-		auto obj = std::make_unique<T>();
+		auto obj = std::make_unique<T>(std::forward<Args>(args)...);
 		T* rawPtr = obj.get();
 		rawPtr->SetLayer(layer);
 		//m_objects[(UINT)layer].push_back(std::move(obj));

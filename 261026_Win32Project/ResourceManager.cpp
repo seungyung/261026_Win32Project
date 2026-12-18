@@ -17,28 +17,30 @@ bool ResourceManager::Init()
 }
 void ResourceManager::RegisterBrushes()
 {
-	m_brushes[(int)BrushType::Hollow] = (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
+	m_brushes[(int)BrushType::Red] = ::CreateSolidBrush(RGB(255, 40, 40));
+	m_brushes[(int)BrushType::DarkRed] = ::CreateSolidBrush(RGB(120, 0, 0));
+	m_brushes[(int)BrushType::Yellow] = ::CreateSolidBrush(RGB(255, 255, 0));
+	m_brushes[(int)BrushType::Green] = ::CreateSolidBrush(RGB(40, 200, 80));
 	m_brushes[(int)BrushType::Pink] = ::CreateSolidBrush(RGB(255, 0, 255));
 	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(255, 255, 255));
 	m_brushes[(int)BrushType::Gray] = ::CreateSolidBrush(RGB(120, 120, 120));
-	m_brushes[(int)BrushType::Green] = ::CreateSolidBrush(RGB(40, 200, 80));
-	m_brushes[(int)BrushType::DarkRed] = ::CreateSolidBrush(RGB(120, 0, 0));
-	m_brushes[(int)BrushType::Yellow] = ::CreateSolidBrush(RGB(255, 220, 0));
-	m_brushes[(int)BrushType::Red] = ::CreateSolidBrush(RGB(255, 40, 40));
+	m_brushes[(int)BrushType::Black] = ::CreateSolidBrush(RGB(0, 0, 0));
+	m_brushes[(int)BrushType::Hollow] = (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
 }
 
 void ResourceManager::RegisterPens()
 {
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 40, 40));
 	m_pens[(int)PenType::DarkRed] = ::CreatePen(PS_SOLID, 1, RGB(120, 0, 0));
-	m_pens[(int)PenType::Orange2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 0));
-	m_pens[(int)PenType::Yellow1] = ::CreatePen(PS_SOLID, 1, RGB(255, 220, 0));
-	m_pens[(int)PenType::Yellow2] = ::CreatePen(PS_SOLID, 2, RGB(255, 220, 0));
+	m_pens[(int)PenType::Orange2] = ::CreatePen(PS_SOLID, 2, RGB(255, 100, 0));
+	m_pens[(int)PenType::Yellow1] = ::CreatePen(PS_SOLID, 1, RGB(255, 255, 0));
+	m_pens[(int)PenType::Yellow2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 0));
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(40, 200, 80));
 	m_pens[(int)PenType::White1] = ::CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
 	m_pens[(int)PenType::White2] = ::CreatePen(PS_SOLID, 2, RGB(255, 255, 255));
 	m_pens[(int)PenType::White3] = ::CreatePen(PS_SOLID, 3, RGB(255, 255, 255));
 	m_pens[(int)PenType::Gray] = ::CreatePen(PS_SOLID, 1, RGB(120, 120, 120));
+	m_pens[(int)PenType::Black] = ::CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
 }
 
 void ResourceManager::RegisterFonts()
