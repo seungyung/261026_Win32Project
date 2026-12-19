@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "BattleSettings.h"
 #include "BattleScene.h"
 #include "MainBoxUI.h"
@@ -120,7 +119,7 @@ void BattleScene::OnUpdate()
 			ChangePhase(BattlePhase::Defend);
 		break;
 	case BattlePhase::Defend:
-		if (m_attack)
+		if (m_attack != nullptr)
 			m_attack->Update();
 		if (m_player->IsDead())
 			ChangePhase(BattlePhase::GameOver);
@@ -178,7 +177,7 @@ void BattleScene::ExitPhase(BattlePhase prev)
 		break;
 	case BattlePhase::Defend:
 		m_lastPatternNoHit = m_attack && m_player->GetHitCount() == m_hitsAtPatternStart;
-		if (m_attack)
+		if (m_attack != nullptr)
 			m_attack->End();
 		m_attack = nullptr;
 		m_player->SetActive(false);

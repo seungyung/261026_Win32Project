@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Splash.h"
 #include "Animator.h"
 Splash::Splash()

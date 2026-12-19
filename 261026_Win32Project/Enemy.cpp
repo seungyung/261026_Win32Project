@@ -1,11 +1,4 @@
-#include "pch.h"
-#include <numeric>
 #include "Enemy.h"
-
-using std::iota;
-using std::shuffle;
-using std::mt19937;
-using std::random_device;
 
 Attack* Enemy::NextAttack()
 {
@@ -15,17 +8,10 @@ Attack* Enemy::NextAttack()
 	++m_turn;
 	return m_attacks[idx].get();
 }
-
 int Enemy::SelectAttackIndex()
 {
-	if (m_attackBag.empty())
-	{
-		static mt19937 rng(random_device{}());
-		m_attackBag.resize(m_attacks.size());
-		iota(m_attackBag.begin(), m_attackBag.end(), 0);
-		shuffle(m_attackBag.begin(), m_attackBag.end(), rng);
-	}
-	int idx = m_attackBag.back();
-	m_attackBag.pop_back();
-	return idx;
+	m_selectedAttackIdx++;
+	if (m_selectedAttackIdx >= static_cast<int>(m_attacks.size()))
+			m_selectedAttackIdx = 0;
+	return m_selectedAttackIdx;
 }

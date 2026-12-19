@@ -1,6 +1,5 @@
-#include "pch.h"
-#include "SoundManager.h"
 #include "AimedFanPattern.h"
+#include "SoundManager.h"
 
 AimedFanPattern::AimedFanPattern(int count, float spreadDeg, float speed, float interval)
 	: m_count(count)

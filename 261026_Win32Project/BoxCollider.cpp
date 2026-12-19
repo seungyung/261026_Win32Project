@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "BoxCollider.h"
+﻿#include "BoxCollider.h"
 #include "Object.h"
 BoxCollider::BoxCollider(Vec2 size)
 	: Collider(ColliderType::Box)

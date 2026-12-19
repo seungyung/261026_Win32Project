@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "CollisionManager.h"
+﻿#include "CollisionManager.h"
 #include "Collider.h"
 #include "BoxCollider.h"
 #include "CircleCollider.h"

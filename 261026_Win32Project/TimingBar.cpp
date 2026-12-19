@@ -1,6 +1,5 @@
-#include "pch.h"
-#include "SoundManager.h"
 #include "TimingBar.h"
+#include "SoundManager.h"
 
 using std::fabs;
 
@@ -38,7 +37,6 @@ void TimingBar::Update()
 		}
 	}
 }
-
 void TimingBar::Render(HDC hdc)
 {
 	ActionCommand::Render(hdc);
@@ -65,12 +63,10 @@ void TimingBar::Render(HDC hdc)
 		Utils::DrawRect(hdc, { pos.x + m_progress, pos.y }, CURSOR_SIZE);
 	}
 }
-
 float TimingBar::GetMultiplier() const
 {
 	return m_accuracy;
 }
-
 void TimingBar::Start()
 {
 	m_progress = -HALF;

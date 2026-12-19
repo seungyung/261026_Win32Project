@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "BulletSpec.h"
 #include "Bullet.h"
 #include "Scene.h"

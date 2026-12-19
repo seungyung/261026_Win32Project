@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Berserker.h"
+﻿#include "Berserker.h"
 #include "Status.h"
 
 Berserker::Berserker()

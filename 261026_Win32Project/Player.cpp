@@ -1,6 +1,5 @@
-#include "pch.h"
-#include "SoundManager.h"
 #include "Player.h"
+#include "SoundManager.h"
 #include "CircleCollider.h"
 #include "MainBoxUI.h"
 #include "BattleSettings.h"

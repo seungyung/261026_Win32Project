@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "RestScene.h"
+﻿#include "RestScene.h"
 #include "MapManager.h"
 #include "SoundManager.h"
 

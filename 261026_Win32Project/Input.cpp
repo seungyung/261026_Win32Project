@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Input.h"
+﻿#include "Input.h"
 #include "Core.h"
 #include "Window.h"
 void Input::Update()

@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "BulletPattern.h"
 #include "Attack.h"
 #include "MainBoxUI.h"

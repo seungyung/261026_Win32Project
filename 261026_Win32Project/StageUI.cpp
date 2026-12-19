@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "StageUI.h"
+﻿#include "StageUI.h"
 #include "Animator.h"
 #include "Object.h"
 #include "ResourceManager.h"

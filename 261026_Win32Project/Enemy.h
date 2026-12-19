@@ -28,13 +28,12 @@ protected:
 	{
 		auto pattern = make_unique<TPattern>(forward<Args>(patternArgs)...);
 		m_attacks.push_back(make_unique<Attack>(move(pattern), move(bullets)));
-		m_attackBag.clear();
 		return *m_attacks.back();
 	}
 	virtual int SelectAttackIndex();
 protected:
 	vector<unique_ptr<Attack>> m_attacks;
+	int m_selectedAttackIdx = -1;
 	int m_turn = 0;
 private:
-	vector<int> m_attackBag;
 };

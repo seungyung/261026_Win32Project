@@ -1,7 +1,6 @@
 #pragma once
 #include <array>
 
-#include "pch.h"
 #include "Object.h"
 #include "BattleSettings.h"
 #include "Choice.h"

@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Lancer.h"
+﻿#include "Lancer.h"
 #include "AimedFanPattern.h"
 #include "BulletSpecs.h"
 

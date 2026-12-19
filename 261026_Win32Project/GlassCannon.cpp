@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "GlassCannon.h"
+﻿#include "GlassCannon.h"
 #include "Status.h"
 
 GlassCannon::GlassCannon()
