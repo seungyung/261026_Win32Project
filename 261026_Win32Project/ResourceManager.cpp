@@ -118,6 +118,7 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Heart", L"Texture\\heart.bmp");
 	LoadTexture(L"Heart_Purple", L"Texture\\heart_purple.bmp");
 	LoadTexture(L"Heart_Yellow", L"Texture\\heart_yellow.bmp");
+	LoadTexture(L"Heart_Orange", L"Texture\\heart_orange.bmp");
 
 	LoadTexture(L"Mirror_Enemy", L"Texture\\mirror_enemy.bmp");
 	LoadTexture(L"Mirror_Enemy_Broken", L"Texture\\mirror_enemy_broken.bmp");
@@ -125,6 +126,8 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Clock_Keeper_Frozen", L"Texture\\clock_keeper_frozen.bmp");
 	LoadTexture(L"Clock_Keeper_Mad", L"Texture\\clock_keeper_mad.bmp");
 	LoadTexture(L"Clock_Keeper_Mad_Frozen", L"Texture\\clock_keeper_mad_frozen.bmp");
+	LoadTexture(L"Lancer", L"Texture\\lancer.bmp");
+	LoadTexture(L"Lancer_Enraged", L"Texture\\lancer_enraged.bmp");
 
 	//Bullet
 	LoadTexture(L"Bullet_Pellet", L"Texture\\Bullet\\bullet_pellet.bmp");

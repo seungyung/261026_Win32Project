@@ -5,11 +5,11 @@ using std::wstring_view;
 
 class Texture;
 
-class ClockKeeper : public Enemy
+class ClockEnemy : public Enemy
 {
 public:
-	ClockKeeper();
-	~ClockKeeper() override;
+	ClockEnemy();
+	~ClockEnemy() override;
 public:
 	void Update() override;
 	void Render(HDC hdc) override;

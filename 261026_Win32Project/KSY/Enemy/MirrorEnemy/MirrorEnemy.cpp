@@ -1,5 +1,5 @@
 ﻿#include "MirrorEnemy.h"
-#include "BossBullets.h"
+#include "KSY/Enemy/BossBullets.h"
 #include "ResourceManager.h"
 
 using std::move;

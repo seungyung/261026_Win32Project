@@ -1,5 +1,5 @@
 ﻿#include "MirrorPatterns.h"
-#include "BossMotions.h"
+#include "KSY/Enemy/BossMotions.h"
 
 using std::move;
 using std::erase_if;

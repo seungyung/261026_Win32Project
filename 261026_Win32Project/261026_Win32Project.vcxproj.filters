@@ -22,7 +22,7 @@
     <ClCompile Include="AimedFanPattern.cpp">
       <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClCompile>
-    <ClCompile Include="Lancer.cpp">
+    <ClCompile Include="LanceEnemy.cpp">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="Bullet.cpp">
@@ -175,23 +175,26 @@
     <ClCompile Include="InventoryManager.cpp">
       <Filter>KSY\Inventory</Filter>
     </ClCompile>
-    <ClCompile Include="KSY\TestBoss\BossPattern.cpp">
-      <Filter>KSY\TestBoss</Filter>
+    <ClCompile Include="KSY\Enemy\BossPattern.cpp">
+      <Filter>KSY\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="KSY\TestBoss\BossBullets.cpp">
-      <Filter>KSY\TestBoss</Filter>
+    <ClCompile Include="KSY\Enemy\BossBullets.cpp">
+      <Filter>KSY\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="KSY\TestBoss\MirrorEnemy.cpp">
-      <Filter>KSY\TestBoss</Filter>
+    <ClCompile Include="KSY\Enemy\MirrorEnemy\MirrorEnemy.cpp">
+      <Filter>KSY\Enemy\MirrorEnemy</Filter>
     </ClCompile>
-    <ClCompile Include="KSY\TestBoss\MirrorPatterns.cpp">
-      <Filter>KSY\TestBoss</Filter>
+    <ClCompile Include="KSY\Enemy\MirrorEnemy\MirrorPatterns.cpp">
+      <Filter>KSY\Enemy\MirrorEnemy</Filter>
     </ClCompile>
-    <ClCompile Include="KSY\TestBoss\ClockKeeper.cpp">
-      <Filter>KSY\TestBoss</Filter>
+    <ClCompile Include="KSY\Enemy\ClockKeeper\ClockEnemy.cpp">
+      <Filter>KSY\Enemy\ClockKeeper</Filter>
     </ClCompile>
-    <ClCompile Include="KSY\TestBoss\ClockPatterns.cpp">
-      <Filter>KSY\TestBoss</Filter>
+    <ClCompile Include="KSY\Enemy\ClockKeeper\ClockPatterns.cpp">
+      <Filter>KSY\Enemy\ClockKeeper</Filter>
+    </ClCompile>
+    <ClCompile Include="KSY\Enemy\Lancer\LancerPatterns.cpp">
+      <Filter>KSY\Enemy\Lancer</Filter>
     </ClCompile>
     <ClCompile Include="StudyPattern.cpp" />
   </ItemGroup>
@@ -240,7 +243,7 @@
     <ClInclude Include="AimedFanPattern.h">
       <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClInclude>
-    <ClInclude Include="Lancer.h">
+    <ClInclude Include="LanceEnemy.h">
       <Filter>KSY\Agents\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="Bullet.h">
@@ -420,29 +423,32 @@
     <ClInclude Include="InventoryManager.h">
       <Filter>KSY\Inventory</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\BossPattern.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\BossPattern.h">
+      <Filter>KSY\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\BossBullets.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\BossBullets.h">
+      <Filter>KSY\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\BossMotions.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\BossMotions.h">
+      <Filter>KSY\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\TimeStop.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\TimeStop.h">
+      <Filter>KSY\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\MirrorEnemy.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\MirrorEnemy\MirrorEnemy.h">
+      <Filter>KSY\Enemy\MirrorEnemy</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\MirrorPatterns.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\MirrorEnemy\MirrorPatterns.h">
+      <Filter>KSY\Enemy\MirrorEnemy</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\ClockKeeper.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\ClockKeeper\ClockEnemy.h">
+      <Filter>KSY\Enemy\ClockKeeper</Filter>
     </ClInclude>
-    <ClInclude Include="KSY\TestBoss\ClockPatterns.h">
-      <Filter>KSY\TestBoss</Filter>
+    <ClInclude Include="KSY\Enemy\ClockKeeper\ClockPatterns.h">
+      <Filter>KSY\Enemy\ClockKeeper</Filter>
+    </ClInclude>
+    <ClInclude Include="KSY\Enemy\Lancer\LancerPatterns.h">
+      <Filter>KSY\Enemy\Lancer</Filter>
     </ClInclude>
     <ClInclude Include="StudyPattern.h" />
   </ItemGroup>
@@ -565,8 +571,17 @@
     <Filter Include="KSY\Agents\Enemy\Bullet\Pattern">
       <UniqueIdentifier>{4970ca6e-111d-4f09-837d-4cb5e2a7c888}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\TestBoss">
-      <UniqueIdentifier>{7c1f4e2a-5b8d-4a63-9e2f-3d6b1a9c4e71}</UniqueIdentifier>
+    <Filter Include="KSY\Enemy">
+      <UniqueIdentifier>{4c5ded33-5443-409a-91c8-650062cd78ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Enemy\MirrorEnemy">
+      <UniqueIdentifier>{c17c9d5b-cc17-4ce0-994d-a3f2545d8a47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Enemy\ClockKeeper">
+      <UniqueIdentifier>{8b73347f-9ad6-4596-ae15-e9f3e3dc602b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KSY\Enemy\Lancer">
+      <UniqueIdentifier>{819c5a50-f097-4b7d-aad7-9b222a190165}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

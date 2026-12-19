@@ -16,9 +16,9 @@
 #include "InventoryManager.h"
 #include "CollisionManager.h"
 #include "BulletAttack.h"
-#include "Lancer.h"
-#include "KSY/TestBoss/MirrorEnemy.h"
-#include "KSY/TestBoss/ClockKeeper.h"
+#include "LanceEnemy.h"
+#include "KSY/Enemy/MirrorEnemy/MirrorEnemy.h"
+#include "KSY/Enemy/ClockKeeper/ClockEnemy.h"
 
 using std::clamp;
 using std::make_unique;
@@ -34,7 +34,9 @@ void BattleScene::Init()
 
 	//나중에 연결하면 GenerateEnemy() 메서드로 교체ㄱㄱ .
 	//m_enemy = GenerateEnemy();
-	m_enemy = AddObject<ClockKeeper>(Layer::Enemy);
+	//m_enemy = AddObject<MirrorEnemy>(Layer::Enemy);
+	//m_enemy = AddObject<ClockEnemy>(Layer::Enemy);
+	m_enemy = AddObject<LanceEnemy>(Layer::Enemy);
 
 	//Init
 	GenerateObject();
@@ -258,9 +260,9 @@ Enemy* BattleScene::GenerateEnemy()
 
 	switch ((EnemyType)id)
 	{
-	case EnemyType::Lancer: return AddObject<Lancer>(Layer::Enemy);
+	case EnemyType::LanceEnemy: return AddObject<LanceEnemy>(Layer::Enemy);
 	case EnemyType::MirrorEnemy: return AddObject<MirrorEnemy>(Layer::Enemy);
-	case EnemyType::ClockKeeper: return AddObject<ClockKeeper>(Layer::Enemy);
+	case EnemyType::ClockEnemy: return AddObject<ClockEnemy>(Layer::Enemy);
 	default: return nullptr;
 	}
 }

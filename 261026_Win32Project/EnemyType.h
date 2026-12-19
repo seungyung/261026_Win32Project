@@ -1,7 +1,7 @@
 #pragma once
 enum class EnemyType
 {
-	Lancer = 0,
+	LanceEnemy = 0,
 	MirrorEnemy = 1,
-	ClockKeeper = 2,
+	ClockEnemy = 2,
 };

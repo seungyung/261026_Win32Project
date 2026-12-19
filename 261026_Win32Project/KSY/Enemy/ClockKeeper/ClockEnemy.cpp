@@ -1,14 +1,14 @@
-﻿#include "ClockKeeper.h"
+﻿#include "ClockEnemy.h"
 #include "ClockPatterns.h"
-#include "BossBullets.h"
-#include "BossMotions.h"
-#include "TimeStop.h"
+#include "KSY/Enemy/BossBullets.h"
+#include "KSY/Enemy/BossMotions.h"
+#include "KSY/Enemy/TimeStop.h"
 #include "ResourceManager.h"
 
 using std::vector;
 using std::wstring;
 
-ClockKeeper::ClockKeeper() : Enemy(MAX_HP)
+ClockEnemy::ClockEnemy() : Enemy(MAX_HP)
 {
 	ResourceManager* resources = GET_SINGLE(ResourceManager);
 	m_texture = resources->GetTexture(wstring(TEXTURE_KEY));
@@ -19,12 +19,12 @@ ClockKeeper::ClockKeeper() : Enemy(MAX_HP)
 	SetPhaseTwo(PHASE_TWO_RATIO);
 }
 
-ClockKeeper::~ClockKeeper()
+ClockEnemy::~ClockEnemy()
 {
 	TimeStop::Set(false);
 }
 
-void ClockKeeper::BuildPhaseOne()
+void ClockEnemy::BuildPhaseOne()
 {
 	AddAttack<ClockHandsPattern>({ BossBullets::HandPellet(HANDS_SPEED) },
 		vector<ClockHand>{
@@ -44,7 +44,7 @@ void ClockKeeper::BuildPhaseOne()
 		.Duration(PENDULUM_TIME);
 }
 
-void ClockKeeper::BuildPhaseTwo()
+void ClockEnemy::BuildPhaseTwo()
 {
 	AddAttack<TimeStopPattern>({ BossBullets::DialSpear(STOP_DELAY, STOP_SPEED), BossBullets::FrozenPellet() },
 		STOP_RUN, STOP_FREEZE, STOP_VOLLEY, DIAL_RADIUS, STOP_RING, STOP_RING_RADIUS, STOP_RING_SPEED)
@@ -66,19 +66,19 @@ void ClockKeeper::BuildPhaseTwo()
 		.Duration(MIDNIGHT_TIME);
 }
 
-wstring_view ClockKeeper::GetName() const
+wstring_view ClockEnemy::GetName() const
 {
 	return GetPhase() == EnemyPhase::One ? NAME : MAD_NAME;
 }
 
-void ClockKeeper::Update()
+void ClockEnemy::Update()
 {
 	Enemy::Update();
 	if (m_pendulumOn && !TimeStop::IsStopped())
 		m_pendulumTime += fDT;
 }
 
-void ClockKeeper::ShowPendulum(Vec2 pivot, float length, float amplitudeDeg, float period)
+void ClockEnemy::ShowPendulum(Vec2 pivot, float length, float amplitudeDeg, float period)
 {
 	m_pendulumOn = true;
 	m_pendulumPivot = pivot;
@@ -88,7 +88,7 @@ void ClockKeeper::ShowPendulum(Vec2 pivot, float length, float amplitudeDeg, flo
 	m_pendulumTime = 0.f;
 }
 
-Texture* ClockKeeper::CurrentTexture() const
+Texture* ClockEnemy::CurrentTexture() const
 {
 	bool frozen = TimeStop::IsStopped();
 	if (GetPhase() == EnemyPhase::Two)
@@ -96,7 +96,7 @@ Texture* ClockKeeper::CurrentTexture() const
 	return frozen ? m_frozenTexture : m_texture;
 }
 
-void ClockKeeper::Render(HDC hdc)
+void ClockEnemy::Render(HDC hdc)
 {
 	if (IsHiddenByDeath())
 		return;
@@ -106,7 +106,7 @@ void ClockKeeper::Render(HDC hdc)
 	DrawPhaseFlash(hdc, center);
 }
 
-void ClockKeeper::DrawPendulum(HDC hdc, Vec2 center) const
+void ClockEnemy::DrawPendulum(HDC hdc, Vec2 center) const
 {
 	if (!m_pendulumOn)
 		return;

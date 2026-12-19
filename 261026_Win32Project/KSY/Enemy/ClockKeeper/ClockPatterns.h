@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "BossPattern.h"
+#include "KSY/Enemy/BossPattern.h"
 
 using std::vector;
 using std::wstring_view;

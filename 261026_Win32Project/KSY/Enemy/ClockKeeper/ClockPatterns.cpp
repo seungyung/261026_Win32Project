@@ -1,7 +1,7 @@
 ﻿#include "ClockPatterns.h"
-#include "ClockKeeper.h"
-#include "TimeStop.h"
-#include "BossMotions.h"
+#include "ClockEnemy.h"
+#include "KSY/Enemy/TimeStop.h"
+#include "KSY/Enemy/BossMotions.h"
 #include "Player.h"
 
 using std::move;
@@ -117,7 +117,7 @@ void PendulumPattern::OnStart()
 	m_timer = 0.f;
 	m_drop = 0;
 	Fire(PendulumMotion::Evaluate(m_pivot, m_length, m_amplitudeDeg, m_period, 0.f), {}, BOB_SLOT);
-	if (ClockKeeper* keeper = dynamic_cast<ClockKeeper*>(m_ctx.enemy))
+	if (ClockEnemy* keeper = dynamic_cast<ClockEnemy*>(m_ctx.enemy))
 		keeper->ShowPendulum(m_pivot, m_length, m_amplitudeDeg, m_period);
 }
 
@@ -135,7 +135,7 @@ void PendulumPattern::OnUpdate()
 
 void PendulumPattern::OnEnd()
 {
-	if (ClockKeeper* keeper = dynamic_cast<ClockKeeper*>(m_ctx.enemy))
+	if (ClockEnemy* keeper = dynamic_cast<ClockEnemy*>(m_ctx.enemy))
 		keeper->HidePendulum();
 }
 

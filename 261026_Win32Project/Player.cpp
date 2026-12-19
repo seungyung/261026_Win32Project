@@ -46,8 +46,20 @@ void Player::OnCollisionStay(Collider* other)
 	OnCollisionEnter(other);
 }
 
+void Player::SetHeartMode(HeartMode mode)
+{
+	m_heartMode = mode;
+	m_chargeDir = {};
+	m_heartKey = mode == HeartMode::Charge ? CHARGE_HEART_KEY : DEFAULT_HEART_KEY;
+}
+
 void Player::Move()
 {
+	if (m_heartMode == HeartMode::Charge)
+	{
+		MoveCharge();
+		return;
+	}
 	Vec2 dir;
 
 	if (GET_KEY(Key::A)) dir.x -= 1;
@@ -60,6 +72,16 @@ void Player::Move()
 	if (m_isMoving)
 		Translate(dir.Normalized() * DEFAULT_SPEED * fDT);
 
+}
+
+void Player::MoveCharge()
+{
+	if (GET_KEYDOWN(Key::A)) m_chargeDir = { -1.f, 0.f };
+	if (GET_KEYDOWN(Key::D)) m_chargeDir = { 1.f, 0.f };
+	if (GET_KEYDOWN(Key::W)) m_chargeDir = { 0.f, -1.f };
+	if (GET_KEYDOWN(Key::S)) m_chargeDir = { 0.f, 1.f };
+	m_isMoving = m_chargeDir.LengthSquared() > 0.f;
+	Translate(m_chargeDir * CHARGE_SPEED * fDT);
 }
 
 void Player::KeepInMainBox()
