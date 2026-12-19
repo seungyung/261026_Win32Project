@@ -116,12 +116,23 @@ void ResourceManager::RegisterTextures()
 {
 	//Player
 	LoadTexture(L"Heart", L"Texture\\heart.bmp");
+	LoadTexture(L"Heart_Purple", L"Texture\\heart_purple.bmp");
+	LoadTexture(L"Heart_Yellow", L"Texture\\heart_yellow.bmp");
+
+	LoadTexture(L"Mirror_Enemy", L"Texture\\mirror_enemy.bmp");
+	LoadTexture(L"Mirror_Enemy_Broken", L"Texture\\mirror_enemy_broken.bmp");
+	LoadTexture(L"Clock_Keeper", L"Texture\\clock_keeper.bmp");
+	LoadTexture(L"Clock_Keeper_Frozen", L"Texture\\clock_keeper_frozen.bmp");
+	LoadTexture(L"Clock_Keeper_Mad", L"Texture\\clock_keeper_mad.bmp");
+	LoadTexture(L"Clock_Keeper_Mad_Frozen", L"Texture\\clock_keeper_mad_frozen.bmp");
 
 	//Bullet
 	LoadTexture(L"Bullet_Pellet", L"Texture\\Bullet\\bullet_pellet.bmp");
 	LoadTexture(L"Bullet_Triangle", L"Texture\\Bullet\\bullet_triangle.bmp");
 	LoadTexture(L"Bullet_Star", L"Texture\\Bullet\\bullet_star.bmp");
+	LoadTexture(L"Bullet_Star_Yellow", L"Texture\\Bullet\\bullet_star_yellow.bmp");
 	LoadTexture(L"Bullet_Spear", L"Texture\\Bullet\\bullet_spear.bmp");
+	LoadTexture(L"Bullet_Spear_Yellow", L"Texture\\Bullet\\bullet_spear_yellow.bmp");
 	LoadTexture(L"Bullet_Ring", L"Texture\\Bullet\\bullet_ring.bmp");
 	
 	//UI

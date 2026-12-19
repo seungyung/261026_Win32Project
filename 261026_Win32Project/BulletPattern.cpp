@@ -1,17 +1,15 @@
 #include "BulletPattern.h"
-#include "Attack.h"
 #include "MainBoxUI.h"
 #include "Player.h"
 #include "Enemy.h"
 
-using std::uniform_real_distribution;
-using std::mt19937;
-using std::random_device;
+using std::clamp;
 
-void BulletPattern::Start(const PatternContext& ctx, const Attack& attack)
+void BulletPattern::Start(const PatternContext& ctx, const vector<shared_ptr<const BulletSpec>>& bullets, optional<BulletClip> clip)
 {
 	m_ctx = ctx;
-	m_attack = &attack;
+	m_bullets = &bullets;
+	m_clip = clip;
 	m_time = 0.f;
 	OnStart();
 }
@@ -22,14 +20,13 @@ void BulletPattern::Update()
 	OnUpdate();
 }
 
-bool BulletPattern::IsFinished() const
-{
-	return m_time >= m_attack->GetDuration();
-}
-
 Bullet* BulletPattern::Fire(Vec2 pos, Vec2 velocity, int slot)
 {
-	return m_attack->SpawnBullet(m_ctx, slot, pos, velocity);
+	if (SlotCount() == 0)
+		return nullptr;
+	const BulletSpec& spec = *(*m_bullets)[clamp(slot, 0, SlotCount() - 1)];
+	SpawnInfo info{ m_ctx.scene, m_ctx.box, m_ctx.player, pos, velocity, m_clip.value_or(spec.GetDesc().clip) };
+	return spec.Spawn(info);
 }
 
 void BulletPattern::FireRing(Vec2 center, int count, float speed, float startDeg, int slot)
@@ -67,7 +64,7 @@ bool BulletPattern::Every(float interval, float& timer)
 
 int BulletPattern::SlotCount() const
 {
-	return m_attack->GetSlotCount();
+	return m_bullets ? static_cast<int>(m_bullets->size()) : 0;
 }
 
 RECT BulletPattern::BoxRect() const
@@ -88,10 +85,4 @@ Vec2 BulletPattern::PlayerPos() const
 Vec2 BulletPattern::EnemyPos() const
 {
 	return m_ctx.enemy->GetPos();
-}
-
-float BulletPattern::RandomRange(float minValue, float maxValue) const
-{
-	static mt19937 rng(random_device{}());
-	return uniform_real_distribution<float>(minValue, maxValue)(rng);
 }

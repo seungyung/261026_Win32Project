@@ -29,5 +29,3 @@ private:
 	vector<function<void(Bullet&)>> m_motions;
 	mutable Texture* m_texture = nullptr;
 };
-
-using BulletSpecPtr = shared_ptr<const BulletSpec>;

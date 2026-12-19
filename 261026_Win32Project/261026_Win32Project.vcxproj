@@ -70,6 +70,9 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <IncludePath>$(IncludePath);$(ProjectDir)</IncludePath>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)Output\build_debug\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\</IntDir>
@@ -153,6 +156,14 @@
     <ClInclude Include="Inventory.h" />
     <ClInclude Include="BattleSettings.h" />
     <ClInclude Include="Berserker.h" />
+    <ClInclude Include="KSY\TestBoss\BossPattern.h" />
+    <ClInclude Include="KSY\TestBoss\BossBullets.h" />
+    <ClInclude Include="KSY\TestBoss\BossMotions.h" />
+    <ClInclude Include="KSY\TestBoss\TimeStop.h" />
+    <ClInclude Include="KSY\TestBoss\MirrorEnemy.h" />
+    <ClInclude Include="KSY\TestBoss\MirrorPatterns.h" />
+    <ClInclude Include="KSY\TestBoss\ClockKeeper.h" />
+    <ClInclude Include="KSY\TestBoss\ClockPatterns.h" />
     <ClInclude Include="Status.h" />
     <ClInclude Include="Choice.h" />
     <ClInclude Include="ConditionalStatArtifact.h" />
@@ -169,11 +180,10 @@
     <ClInclude Include="BulletSpecs.h" />
     <ClInclude Include="PatternContext.h" />
     <ClInclude Include="BulletPattern.h" />
-    <ClInclude Include="Attack.h" />
+    <ClInclude Include="BulletAttack.h" />
     <ClInclude Include="AimedFanPattern.h" />
     <ClInclude Include="Lancer.h" />
     <ClInclude Include="ButtonUI.h" />
-    <ClInclude Include="EnemyPattern.h" />
     <ClInclude Include="HealthBarUI.h" />
     <ClInclude Include="InventoryManager.h" />
     <ClInclude Include="MainBoxUI.h" />
@@ -213,8 +223,8 @@
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="Splash.h" />
     <ClInclude Include="StatArtifact.h" />
+    <ClInclude Include="StudyPattern.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="Dummy.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Time.h" />
     <ClInclude Include="TimingBar.h" />
@@ -245,11 +255,10 @@
     <ClCompile Include="BulletSpec.cpp" />
     <ClCompile Include="BulletSpecs.cpp" />
     <ClCompile Include="BulletPattern.cpp" />
-    <ClCompile Include="Attack.cpp" />
+    <ClCompile Include="BulletAttack.cpp" />
     <ClCompile Include="AimedFanPattern.cpp" />
     <ClCompile Include="Lancer.cpp" />
     <ClCompile Include="ButtonUI.cpp" />
-    <ClCompile Include="EnemyPattern.cpp" />
     <ClCompile Include="HealthBarUI.cpp" />
     <ClCompile Include="IEatable.cpp" />
     <ClCompile Include="InventoryManager.cpp" />
@@ -267,6 +276,12 @@
     <ClCompile Include="Formation.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="MapGenerator.cpp" />
+    <ClCompile Include="KSY\TestBoss\BossPattern.cpp" />
+    <ClCompile Include="KSY\TestBoss\BossBullets.cpp" />
+    <ClCompile Include="KSY\TestBoss\MirrorEnemy.cpp" />
+    <ClCompile Include="KSY\TestBoss\MirrorPatterns.cpp" />
+    <ClCompile Include="KSY\TestBoss\ClockKeeper.cpp" />
+    <ClCompile Include="KSY\TestBoss\ClockPatterns.cpp" />
     <ClCompile Include="Reduction.cpp" />
     <ClCompile Include="MapManager.cpp" />
     <ClCompile Include="SecondHeart.cpp" />
@@ -288,7 +303,7 @@
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="Splash.cpp" />
     <ClCompile Include="StatArtifact.cpp" />
-    <ClCompile Include="Dummy.cpp" />
+    <ClCompile Include="StudyPattern.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Time.cpp" />
     <ClCompile Include="TimingBar.cpp" />

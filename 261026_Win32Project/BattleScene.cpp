@@ -6,7 +6,6 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "SceneManager.h"
-#include "Dummy.h"
 #include "ButtonUI.h"
 #include "Choice.h"
 #include "Inventory.h"
@@ -16,8 +15,10 @@
 #include "Food.h"
 #include "InventoryManager.h"
 #include "CollisionManager.h"
-#include "Attack.h"
+#include "BulletAttack.h"
 #include "Lancer.h"
+#include "KSY/TestBoss/MirrorEnemy.h"
+#include "KSY/TestBoss/ClockKeeper.h"
 
 using std::clamp;
 using std::make_unique;
@@ -33,7 +34,7 @@ void BattleScene::Init()
 
 	//나중에 연결하면 GenerateEnemy() 메서드로 교체ㄱㄱ .
 	//m_enemy = GenerateEnemy();
-	m_enemy = AddObject<Lancer>(Layer::Enemy);
+	m_enemy = AddObject<ClockKeeper>(Layer::Enemy);
 
 	//Init
 	GenerateObject();
@@ -257,8 +258,9 @@ Enemy* BattleScene::GenerateEnemy()
 
 	switch ((EnemyType)id)
 	{
-	case EnemyType::Dummy: return AddObject<Dummy>(Layer::Enemy);
 	case EnemyType::Lancer: return AddObject<Lancer>(Layer::Enemy);
+	case EnemyType::MirrorEnemy: return AddObject<MirrorEnemy>(Layer::Enemy);
+	case EnemyType::ClockKeeper: return AddObject<ClockKeeper>(Layer::Enemy);
 	default: return nullptr;
 	}
 }

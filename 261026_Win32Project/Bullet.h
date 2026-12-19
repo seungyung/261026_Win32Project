@@ -5,6 +5,7 @@
 using std::vector;
 
 class BulletSpec;
+class Texture;
 
 class Bullet final : public Object
 {
@@ -21,6 +22,7 @@ public:
 	int GetDamage() const { return GetDesc().damage; }
 	Vec2 GetVelocity() const { return m_velocity; }
 	void SetVelocity(Vec2 velocity) { m_velocity = velocity; }
+	void SetTexture(Texture* texture) { m_texture = texture; }
 	float GetAge() const { return m_age; }
 	Object* GetTarget() const { return m_target; }
 private:
@@ -36,5 +38,6 @@ private:
 	BulletClip m_clip;
 	MainBoxUI* m_box;
 	Object* m_target;
+	Texture* m_texture = nullptr;
 	static vector<Bullet*> s_bullets;
 };

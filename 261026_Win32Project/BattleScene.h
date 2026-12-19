@@ -16,7 +16,7 @@ class Enemy;
 class ActionCommand;
 class ButtonUI;
 class Inventory;
-class Attack;
+class BulletAttack;
 
 class BattleScene : public Scene
 {
@@ -60,7 +60,7 @@ private:
 	
 	//Enemy
 	Enemy* m_enemy;
-	Attack* m_attack = nullptr;
+	BulletAttack* m_attack = nullptr;
 	
 	//Scene
 	BattlePhase m_phase = BattlePhase::ActionMenu;

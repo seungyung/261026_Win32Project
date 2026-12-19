@@ -26,7 +26,7 @@ void Player::Render(HDC hdc)
 	GDISelector pen(hdc, PenType::Red);
 	GDISelector brush(hdc, BrushType::Red);
 
-	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"Heart");
+	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(m_heartKey);
 	Utils::DrawTexture(hdc, tex, GetPos(), GetSize());
 }
 
@@ -39,6 +39,11 @@ void Player::OnCollisionEnter(Collider* other)
 		return;
 	TakeDamage((float)bullet->GetDamage());
 	m_invincibleTime = Rule::INVINCIBLE_TIME;
+}
+
+void Player::OnCollisionStay(Collider* other)
+{
+	OnCollisionEnter(other);
 }
 
 void Player::Move()
