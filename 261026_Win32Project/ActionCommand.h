@@ -15,7 +15,6 @@ protected:
 	static constexpr float HEIGHT = 60.f;
 protected:
 	bool m_done = true;
-	//UI
 protected:
 	static constexpr Vec2 m_outLineSize = { WIDTH, HEIGHT };
 };

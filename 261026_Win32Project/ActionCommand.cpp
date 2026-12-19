@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "ActionCommand.h"
 
 void ActionCommand::Render(HDC hdc)

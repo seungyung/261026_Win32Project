@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Choice.h"
 #include "BattleSettings.h"
 #include "ResourceManager.h"

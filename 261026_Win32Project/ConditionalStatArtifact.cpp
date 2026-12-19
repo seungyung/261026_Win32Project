@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "ConditionalStatArtifact.h"
 
 void ConditionalStatArtifact::UpdateCondition(Status& stats, const ArtifactContext& context)

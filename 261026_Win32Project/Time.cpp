@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Time.h"
 #include "Core.h"
 void Time::Init()

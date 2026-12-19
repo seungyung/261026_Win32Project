@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Rigidbody.h"
+﻿#include "Rigidbody.h"
 #include "Object.h"
 void Rigidbody::FixedUpdate(float dt)
 {

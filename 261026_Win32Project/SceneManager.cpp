@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "SceneManager.h"
+﻿#include "SceneManager.h"
 #include "BattleScene.h"
 #include "TitleScene.h"
 #include "RestScene.h"

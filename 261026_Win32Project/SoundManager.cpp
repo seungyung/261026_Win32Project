@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "SoundManager.h"
+﻿#include "SoundManager.h"
 #include "fmod.hpp"
 #include "fmod_errors.h"
 #include "ResourceManager.h"

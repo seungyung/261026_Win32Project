@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "GDISelector.h"
 #include "ResourceManager.h"
 GDISelector::GDISelector(HDC hdc, PenType pen)

@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Texture.h"
+﻿#include "Texture.h"
 #include "Core.h"
 namespace Utils
 {

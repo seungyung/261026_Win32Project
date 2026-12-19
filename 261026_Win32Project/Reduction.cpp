@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Reduction.h"
+﻿#include "Reduction.h"
 #include "Status.h"
 
 Reduction::Reduction()

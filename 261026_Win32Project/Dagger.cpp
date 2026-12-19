@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Dagger.h"
+﻿#include "Dagger.h"
 #include "Status.h"
 
 Dagger::Dagger()

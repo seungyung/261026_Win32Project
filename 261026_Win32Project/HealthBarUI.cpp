@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "HealthBarUI.h"
 #include "Character.h"
 #include "BattleSettings.h"

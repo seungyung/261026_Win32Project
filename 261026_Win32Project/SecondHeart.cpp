@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "SecondHeart.h"
+﻿#include "SecondHeart.h"
 #include "Status.h"
 
 SecondHeart::SecondHeart()

@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "AimedFanPattern.h"
 
 AimedFanPattern::AimedFanPattern(int count, float spreadDeg, float speed, float interval)

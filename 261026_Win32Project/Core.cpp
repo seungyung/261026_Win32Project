@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Core.h"
+﻿#include "Core.h"
 #include "SceneManager.h"
 #include "ResourceManager.h"
 #include "CollisionManager.h"

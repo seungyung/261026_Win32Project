@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Dummy.h"
 #include "BattleSettings.h"
 

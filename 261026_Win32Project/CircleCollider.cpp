@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "CircleCollider.h"
+﻿#include "CircleCollider.h"
 #include "Object.h"
 CircleCollider::CircleCollider(float radius)
     : Collider(ColliderType::Circle)

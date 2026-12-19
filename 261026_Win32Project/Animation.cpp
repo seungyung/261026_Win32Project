@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Animation.h"
+﻿#include "Animation.h"
 #include "Animator.h"
 #include "Object.h"
 #include "Texture.h"

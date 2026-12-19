@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "MapManager.h"
+﻿#include "MapManager.h"
 #include "MapGenerator.h"
 #include "SceneManager.h"
 #include "Dagger.h"

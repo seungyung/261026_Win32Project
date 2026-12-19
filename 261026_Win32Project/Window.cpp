@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Window.h"
+﻿#include "Window.h"
 #include "Resource.h"
 #include "Core.h"
 Window::Window()

@@ -1,5 +1,4 @@
-﻿#include "pch.h"
-#include "Window.h"
+﻿#include "Window.h"
 #include<memory>
 #include<assert.h>
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,

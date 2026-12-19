@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "Animator.h"
 #include "Animation.h"
 #include "ResourceManager.h"
