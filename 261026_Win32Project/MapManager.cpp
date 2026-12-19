@@ -103,25 +103,37 @@ wstring MapManager::GetProgressText() const
 	return std::format(L"{} - {}층", GetCurrentCycleConfig().name, m_stageIndex + 1);
 }
 
+wstring MapManager::GetCurrentBgmPath() const
+{
+	return GetEnemyBgmPath((EnemyType)GetCurrentStage().contentId);
+}
+
 vector<CycleConfig> MapManager::CreateCycleConfigs() const
 {
-	CycleConfig act1;
-	act1.name = L"1막";
-	act1.cycle = CycleType::Normal;
-	act1.normalEnemy = { 0, 1, 2 };
-	act1.miniBoss = { 0, 1 };
-	act1.boss = 0;
-
-	CycleConfig finalAct;
-	finalAct.name = L"최종막";
-	finalAct.cycle = CycleType::Final;
-	finalAct.normalEnemy = { 0, 1, 2 };
-	finalAct.boss = 0;
+	CycleConfig act;
+	act.name = L"보스러쉬";
+	act.cycle = CycleType::Normal;
+	act.normalEnemy = { (int)EnemyType::LanceEnemy };
+	act.miniBoss = { (int)EnemyType::MirrorEnemy };
+	act.boss = (int)EnemyType::ClockEnemy;
 
 	vector<CycleConfig> configs;
-	configs.push_back(act1);
-	configs.push_back(finalAct);
+	configs.push_back(act);
 	return configs;
+}
+
+wstring MapManager::GetEnemyBgmPath(EnemyType enemy)
+{
+	switch (enemy)
+	{
+		case EnemyType::LanceEnemy:
+			return L"Sound\\BGM\\BGM_Silverpoint.ogg";
+		case EnemyType::MirrorEnemy:
+			return L"Sound\\BGM\\BGM_Glasswork.ogg";
+		case EnemyType::ClockEnemy:
+			return L"Sound\\BGM\\BGM_Nightshade.ogg";
+	}
+	return L"Sound\\BGM\\BGM_Battle.ogg";
 }
 
 void MapManager::EnterCurrentStage()

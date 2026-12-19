@@ -272,17 +272,12 @@ void StageUI::DrawArtifactReward(HDC hdc, const Artifact& artifact, Vec2 pos, Ve
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     Utils::DrawTextFont(hdc, { 352.f, 202.f }, { 484, 20 },
-        L"효과: " + effect, RGB(255, 255, 255), FontType::DIALOG,
-        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-
-    Utils::DrawTextFont(hdc, { 352.f, 226.f }, { 484, 20 },
-        L"설명: " + artifact.GetDescription(), RGB(255, 255, 255), FontType::DIALOG,
+        L"효과: " + artifact.GetDescription(), RGB(255, 255, 255), FontType::DIALOG,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     Utils::DrawTextFont(hdc, { 554.f, 252.f }, { 80, 20 },
         L"[Enter]", RGB(128, 128, 128), FontType::SUBTITLE,
         DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
-}
 }
 
 void StageUI::DrawArtifactIcon(HDC hdc, const Artifact& artifact, Vec2 pos, Vec2 size)

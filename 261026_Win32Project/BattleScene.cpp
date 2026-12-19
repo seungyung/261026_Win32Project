@@ -29,12 +29,6 @@ using std::round;
 
 void BattleScene::Init()
 {
-	const StageType stageType = GET_SINGLE(MapManager)->GetCurrentStage().type;
-	const bool isBoss = stageType == StageType::MiniBoss || stageType == StageType::Boss;
-	GET_SINGLE(SoundManager)->PlayBGM(isBoss
-	    ? L"Sound\\BGM\\BGM_Boss.ogg"
-	    : L"Sound\\BGM\\BGM_Battle.ogg");
-
 	m_phaseTime = 0.f;
 	m_phase = BattlePhase::ActionMenu;
 	GET_SINGLE(SoundManager)->Play("Stage_BattleStart", 0.6f);
@@ -42,11 +36,8 @@ void BattleScene::Init()
 	m_attack = nullptr;
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Bullet, true);
 
-	//나중에 연결하면 GenerateEnemy() 메서드로 교체ㄱㄱ .
-	//m_enemy = GenerateEnemy();
-	//m_enemy = AddObject<MirrorEnemy>(Layer::Enemy);
-	//m_enemy = AddObject<ClockEnemy>(Layer::Enemy);
-	m_enemy = AddObject<LanceEnemy>(Layer::Enemy);
+	m_enemy = GenerateEnemy();
+	GET_SINGLE(SoundManager)->PlayBGM(GET_SINGLE(MapManager)->GetCurrentBgmPath());
 
 	//Init
 	GenerateObject();

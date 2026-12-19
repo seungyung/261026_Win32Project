@@ -2,6 +2,7 @@
 #include "MapData.h"
 #include "Status.h"
 #include "Artifact.h"
+#include "EnemyType.h"
 
 class MapManager
 {
@@ -28,9 +29,11 @@ public:
 	int GetCycleIndex() const { return m_cycleIndex; }
 	int GetStageIndex() const { return m_stageIndex; }
 	wstring GetProgressText() const;
+	wstring GetCurrentBgmPath() const;
 
 private:
 	vector<CycleConfig> CreateCycleConfigs() const;
+	static wstring GetEnemyBgmPath(EnemyType enemy);
 	void EnterCurrentStage();
 	bool AdvanceStage();
 	static wstring GetSceneName(StageType type);

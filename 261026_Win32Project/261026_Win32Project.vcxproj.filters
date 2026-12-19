@@ -2,40 +2,40 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="ActionCommand.cpp">
-      <Filter>KSY\Agents\Player\Class</Filter>
+      <Filter>Game\KSY\Agents\Player\Class</Filter>
     </ClCompile>
     <ClCompile Include="BattleScene.cpp">
-      <Filter>KSY\BattleScene</Filter>
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClCompile>
     <ClCompile Include="BulletSpec.cpp">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClCompile>
     <ClCompile Include="BulletSpecs.cpp">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClCompile>
     <ClCompile Include="BulletPattern.cpp">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClCompile>
     <ClCompile Include="BulletAttack.cpp">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClCompile>
     <ClCompile Include="AimedFanPattern.cpp">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClCompile>
     <ClCompile Include="LanceEnemy.cpp">
-      <Filter>KSY\Agents\Enemy</Filter>
+      <Filter>Game\KSY\Agents\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="Bullet.cpp">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClCompile>
     <ClCompile Include="ButtonUI.cpp">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Character.cpp">
-      <Filter>KSY\Agents</Filter>
+      <Filter>Game\KSY\Agents</Filter>
     </ClCompile>
     <ClCompile Include="Choice.cpp">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Animation.cpp">
       <Filter>Engine\06. Component\Animation</Filter>
@@ -62,13 +62,13 @@
       <Filter>Engine\01. Core</Filter>
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
-      <Filter>KSY\Agents\Enemy</Filter>
+      <Filter>Game\KSY\Agents\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="HealthBarUI.cpp">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
-      <Filter>KSY\Agents\Player</Filter>
+      <Filter>Game\KSY\Agents\Player</Filter>
     </ClCompile>
     <ClCompile Include="ConditionalStatArtifact.cpp">
       <Filter>Game\KDS\ArtifactSystem</Filter>
@@ -116,7 +116,7 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="MainBoxUI.cpp">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClCompile>
     <ClCompile Include="Window.cpp">
       <Filter>Engine\01. Core</Filter>
@@ -137,7 +137,7 @@
       <Filter>Engine\02. Manager</Filter>
     </ClCompile>
     <ClCompile Include="TimingBar.cpp">
-      <Filter>KSY\Agents\Player\Class</Filter>
+      <Filter>Game\KSY\Agents\Player\Class</Filter>
     </ClCompile>
     <ClCompile Include="StatArtifact.cpp">
       <Filter>Game\KDS\ArtifactSystem</Filter>
@@ -167,99 +167,101 @@
       <Filter>Game\KDS\Artifact</Filter>
     </ClCompile>
     <ClCompile Include="Food.cpp">
-      <Filter>KSY\Inventory\Food</Filter>
+      <Filter>Game\KSY\Inventory\Food</Filter>
     </ClCompile>
     <ClCompile Include="IEatable.cpp">
-      <Filter>KSY\Inventory</Filter>
+      <Filter>Game\KSY\Inventory</Filter>
     </ClCompile>
     <ClCompile Include="InventoryManager.cpp">
-      <Filter>KSY\Inventory</Filter>
+      <Filter>Game\KSY\Inventory</Filter>
     </ClCompile>
     <ClCompile Include="FadeEffect.cpp">
       <Filter>Game\KDS\FadeEffect</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\BossPattern.cpp">
-      <Filter>KSY\Enemy</Filter>
+      <Filter>Game\KSY\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\BossBullets.cpp">
-      <Filter>KSY\Enemy</Filter>
+      <Filter>Game\KSY\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\MirrorEnemy\MirrorEnemy.cpp">
-      <Filter>KSY\Enemy\MirrorEnemy</Filter>
+      <Filter>Game\KSY\Enemy\MirrorEnemy</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\MirrorEnemy\MirrorPatterns.cpp">
-      <Filter>KSY\Enemy\MirrorEnemy</Filter>
+      <Filter>Game\KSY\Enemy\MirrorEnemy</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\ClockKeeper\ClockEnemy.cpp">
-      <Filter>KSY\Enemy\ClockKeeper</Filter>
+      <Filter>Game\KSY\Enemy\ClockKeeper</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\ClockKeeper\ClockPatterns.cpp">
-      <Filter>KSY\Enemy\ClockKeeper</Filter>
+      <Filter>Game\KSY\Enemy\ClockKeeper</Filter>
     </ClCompile>
     <ClCompile Include="KSY\Enemy\Lancer\LancerPatterns.cpp">
-      <Filter>KSY\Enemy\Lancer</Filter>
+      <Filter>Game\KSY\Enemy\Lancer</Filter>
     </ClCompile>
-    <ClCompile Include="StudyPattern.cpp" />
+    <ClCompile Include="StudyPattern.cpp">
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="261026_Win32Project.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="ActionCommand.h">
-      <Filter>KSY\Agents\Player\Class</Filter>
+      <Filter>Game\KSY\Agents\Player\Class</Filter>
     </ClInclude>
     <ClInclude Include="BattlePahse.h">
-      <Filter>KSY\BattleScene</Filter>
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
     <ClInclude Include="BattleScene.h">
-      <Filter>KSY\BattleScene</Filter>
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
     <ClInclude Include="BattleSettings.h">
-      <Filter>KSY\BattleScene</Filter>
+      <Filter>Game\KSY\BattleScene</Filter>
     </ClInclude>
     <ClInclude Include="BulletDesc.h">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="SpawnInfo.h">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="BulletMotion.h">
-      <Filter>KSY\Agents\Enemy\Bullet\Motion</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Motion</Filter>
     </ClInclude>
     <ClInclude Include="AccelMotion.h">
-      <Filter>KSY\Agents\Enemy\Bullet\Motion</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Motion</Filter>
     </ClInclude>
     <ClInclude Include="BulletSpec.h">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="BulletSpecs.h">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="PatternContext.h">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClInclude>
     <ClInclude Include="BulletPattern.h">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClInclude>
     <ClInclude Include="BulletAttack.h">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClInclude>
     <ClInclude Include="AimedFanPattern.h">
-      <Filter>KSY\Agents\Enemy\Bullet\Pattern</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
     </ClInclude>
     <ClInclude Include="LanceEnemy.h">
-      <Filter>KSY\Agents\Enemy</Filter>
+      <Filter>Game\KSY\Agents\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="Bullet.h">
-      <Filter>KSY\Agents\Enemy\Bullet</Filter>
+      <Filter>Game\KSY\Agents\Enemy\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="ButtonUI.h">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClInclude>
     <ClInclude Include="Character.h">
-      <Filter>KSY\Agents</Filter>
+      <Filter>Game\KSY\Agents</Filter>
     </ClInclude>
     <ClInclude Include="Choice.h">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClInclude>
     <ClInclude Include="Animation.h">
       <Filter>Engine\06. Component\Animation</Filter>
@@ -292,19 +294,19 @@
       <Filter>Engine\99. Headers</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
-      <Filter>KSY\Agents\Enemy</Filter>
+      <Filter>Game\KSY\Agents\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="EnemyType.h">
-      <Filter>KSY\Agents\Enemy</Filter>
+      <Filter>Game\KSY\Agents\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="HealthBarUI.h">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClInclude>
     <ClInclude Include="MainBoxUI.h">
-      <Filter>KSY\BattleScene\UI</Filter>
+      <Filter>Game\KSY\BattleScene\UI</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
-      <Filter>KSY\Agents\Player</Filter>
+      <Filter>Game\KSY\Agents\Player</Filter>
     </ClInclude>
     <ClInclude Include="Berserker.h">
       <Filter>Game\KDS\ConditionArtifact</Filter>
@@ -385,7 +387,7 @@
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
     <ClInclude Include="TimingBar.h">
-      <Filter>KSY\Agents\Player\Class</Filter>
+      <Filter>Game\KSY\Agents\Player\Class</Filter>
     </ClInclude>
     <ClInclude Include="StatArtifact.h">
       <Filter>Game\KDS\ArtifactSystem</Filter>
@@ -418,45 +420,50 @@
       <Filter>Game\KDS\Artifact</Filter>
     </ClInclude>
     <ClInclude Include="Food.h">
-      <Filter>KSY\Inventory\Food</Filter>
+      <Filter>Game\KSY\Inventory\Food</Filter>
+    </ClInclude>
+    <ClInclude Include="IEatable.h">
+      <Filter>Game\KSY\Inventory</Filter>
     </ClInclude>
     <ClInclude Include="Inventory.h">
-      <Filter>KSY\Inventory</Filter>
+      <Filter>Game\KSY\Inventory</Filter>
     </ClInclude>
     <ClInclude Include="InventoryManager.h">
-      <Filter>KSY\Inventory</Filter>
+      <Filter>Game\KSY\Inventory</Filter>
     </ClInclude>
     <ClInclude Include="FadeEffect.h">
       <Filter>Game\KDS\FadeEffect</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\BossPattern.h">
-      <Filter>KSY\Enemy</Filter>
+      <Filter>Game\KSY\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\BossBullets.h">
-      <Filter>KSY\Enemy</Filter>
+      <Filter>Game\KSY\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\BossMotions.h">
-      <Filter>KSY\Enemy</Filter>
+      <Filter>Game\KSY\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\TimeStop.h">
-      <Filter>KSY\Enemy</Filter>
+      <Filter>Game\KSY\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\MirrorEnemy\MirrorEnemy.h">
-      <Filter>KSY\Enemy\MirrorEnemy</Filter>
+      <Filter>Game\KSY\Enemy\MirrorEnemy</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\MirrorEnemy\MirrorPatterns.h">
-      <Filter>KSY\Enemy\MirrorEnemy</Filter>
+      <Filter>Game\KSY\Enemy\MirrorEnemy</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\ClockKeeper\ClockEnemy.h">
-      <Filter>KSY\Enemy\ClockKeeper</Filter>
+      <Filter>Game\KSY\Enemy\ClockKeeper</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\ClockKeeper\ClockPatterns.h">
-      <Filter>KSY\Enemy\ClockKeeper</Filter>
+      <Filter>Game\KSY\Enemy\ClockKeeper</Filter>
     </ClInclude>
     <ClInclude Include="KSY\Enemy\Lancer\LancerPatterns.h">
-      <Filter>KSY\Enemy\Lancer</Filter>
+      <Filter>Game\KSY\Enemy\Lancer</Filter>
     </ClInclude>
-    <ClInclude Include="StudyPattern.h" />
+    <ClInclude Include="StudyPattern.h">
+      <Filter>Game\KSY\Agents\Enemy\Bullet\Pattern</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="261026_Win32Project.rc" />
@@ -466,25 +473,25 @@
     <Image Include="small.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Filter Include="KSY">
+    <Filter Include="Game\KSY">
       <UniqueIdentifier>{3835388a-7e25-4b11-a9cd-700c142b507f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\BattleScene">
+    <Filter Include="Game\KSY\BattleScene">
       <UniqueIdentifier>{0a38a70c-dd24-4de4-9396-a93647b9c51e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\BattleScene\UI">
+    <Filter Include="Game\KSY\BattleScene\UI">
       <UniqueIdentifier>{e3b5a1c3-0708-4da3-b627-abb243ee2ea4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Agents">
+    <Filter Include="Game\KSY\Agents">
       <UniqueIdentifier>{9efc7900-9c44-44ce-9fd2-3d9b15b7645b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Agents\Enemy">
+    <Filter Include="Game\KSY\Agents\Enemy">
       <UniqueIdentifier>{e4eeb589-154a-4c7f-b6bf-d9e0adf624d2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Agents\Player">
+    <Filter Include="Game\KSY\Agents\Player">
       <UniqueIdentifier>{75feb21f-2bf0-46e7-99aa-eff17d1c6ef7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Agents\Player\Class">
+    <Filter Include="Game\KSY\Agents\Player\Class">
       <UniqueIdentifier>{5e5747da-c296-4b7c-ba83-2cc01a1fc79e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine">
@@ -562,33 +569,34 @@
     <Filter Include="Engine\03. Object\Teacher\Effect">
       <UniqueIdentifier>{AB546EE0-8743-4E2E-85B1-24D817953645}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Inventory">
+    <Filter Include="Game\KSY\Inventory">
       <UniqueIdentifier>{62fe332e-8fc2-496b-bbd9-b29a1940a866}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Inventory\Food">
+    <Filter Include="Game\KSY\Inventory\Food">
       <UniqueIdentifier>{b3ff3250-2dea-45f1-aeee-3b5335262ab2}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\KDS\FadeEffect">
       <UniqueIdentifier>{1D286AAF-EA2C-47DB-BBA6-8229584E3587}</UniqueIdentifier>
-    <Filter Include="KSY\Agents\Enemy\Bullet">
+    </Filter>
+    <Filter Include="Game\KSY\Agents\Enemy\Bullet">
       <UniqueIdentifier>{e8b9fa70-fad1-4860-a4cd-ad772e23c528}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Agents\Enemy\Bullet\Motion">
+    <Filter Include="Game\KSY\Agents\Enemy\Bullet\Motion">
       <UniqueIdentifier>{e805727b-7fc0-4cbf-8b1e-3e2f78df91fd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Agents\Enemy\Bullet\Pattern">
+    <Filter Include="Game\KSY\Agents\Enemy\Bullet\Pattern">
       <UniqueIdentifier>{4970ca6e-111d-4f09-837d-4cb5e2a7c888}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Enemy">
+    <Filter Include="Game\KSY\Enemy">
       <UniqueIdentifier>{4c5ded33-5443-409a-91c8-650062cd78ce}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Enemy\MirrorEnemy">
+    <Filter Include="Game\KSY\Enemy\MirrorEnemy">
       <UniqueIdentifier>{c17c9d5b-cc17-4ce0-994d-a3f2545d8a47}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Enemy\ClockKeeper">
+    <Filter Include="Game\KSY\Enemy\ClockKeeper">
       <UniqueIdentifier>{8b73347f-9ad6-4596-ae15-e9f3e3dc602b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KSY\Enemy\Lancer">
+    <Filter Include="Game\KSY\Enemy\Lancer">
       <UniqueIdentifier>{819c5a50-f097-4b7d-aad7-9b222a190165}</UniqueIdentifier>
     </Filter>
   </ItemGroup>

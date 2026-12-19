@@ -45,9 +45,7 @@ vector<StageType> MapGenerator::CreateNormalRules()
     vector<StageType> rules =
     {
         StageType::Battle,
-        StageType::Battle,
         StageType::MiniBoss,
-        StageType::Battle,
         StageType::Rest,
         StageType::Boss,
     };
