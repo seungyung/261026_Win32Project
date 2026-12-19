@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "TitleScene.h"
 #include "MapManager.h"
+#include "SoundManager.h"
 #include "ResourceManager.h"
 #include "Texture.h"
 
@@ -22,6 +23,8 @@ TitleScene::~TitleScene()
 
 void TitleScene::Init()
 {
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\BGM\\BGM_Title_V2.ogg");
+
 	m_elapsed = 0.0;
 	if (!m_logoFont) m_logoFont = CreateTitleFont(64);
 	if (!m_promptFont) m_promptFont = CreateTitleFont(17);
@@ -33,6 +36,7 @@ void TitleScene::OnUpdate()
 
 	if (GET_KEYDOWN(Key::ENTER))
 	{
+		GET_SINGLE(SoundManager)->Play("UI_GameStart");
 		GET_SINGLE(MapManager)->StartRun();
 	}
 }

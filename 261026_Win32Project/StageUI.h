@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 class Object;
+class Artifact;
 
 class DialogTyper
 {
@@ -38,4 +39,9 @@ public:
 
     // 입력
     static void MoveChoice(int& selectedIndex, int count);
+    
+    static void DrawArtifactReward(HDC hdc, const Artifact& artifact, Vec2 pos, Vec2 size);
+    
+private:
+    static void DrawArtifactIcon(HDC hdc, const Artifact& artifact, Vec2 pos, Vec2 size);
 };

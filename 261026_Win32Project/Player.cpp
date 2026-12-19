@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "SoundManager.h"
 #include "Player.h"
 #include "CircleCollider.h"
 #include "MainBoxUI.h"
@@ -39,6 +40,7 @@ void Player::OnCollisionEnter(Collider* other)
 	if (bullet == nullptr)
 		return;
 	TakeDamage((float)bullet->GetDamage());
+	GET_SINGLE(SoundManager)->Play(IsDead() ? "Player_Death" : "Player_Damage");
 	m_invincibleTime = Rule::INVINCIBLE_TIME;
 }
 

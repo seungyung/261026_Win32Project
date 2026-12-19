@@ -4,6 +4,7 @@
 #include "Object.h"
 #include "ResourceManager.h"
 #include "Texture.h"
+#include "Artifact.h"
 
 void DialogTyper::Start(const vector<wstring>& lines)
 {
@@ -136,14 +137,6 @@ void StageUI::DrawContinueMark(HDC hdc, const DialogTyper& typer)
 
 void StageUI::DrawStatusBar(HDC hdc, int hp, int maxHp)
 {
-    Utils::DrawTextFont(hdc, { 74, 322 }, { 100, 20 },
-       L"PLAYER", RGB(255, 255, 255), FontType::NAME,
-       DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-
-    Utils::DrawTextFont(hdc, { 170, 322 }, { 80, 20 },
-        L"LV 1", RGB(255, 255, 255), FontType::NAME,
-        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-
     Utils::DrawTextFont(hdc, { 246, 322 }, { 28, 20 },
         L"HP", RGB(255, 255, 255), FontType::NAME,
         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
@@ -266,6 +259,39 @@ void StageUI::MoveChoice(int& selectedIndex, int count)
         selectedIndex = std::max(selectedIndex - 1, 0);
     else if (GET_KEYDOWN(Key::D))
         selectedIndex = std::min(selectedIndex + 1, count - 1);
+}
+
+void StageUI::DrawArtifactReward(HDC hdc, const Artifact& artifact, Vec2 pos, Vec2 size)
+{
+    Utils::DrawAlpha(hdc, { 320.f, 210.f }, { 580, 120 }, RGB(255, 255, 255), 255);
+    Utils::DrawAlpha(hdc, { 320.f, 210.f }, { 574, 114 }, RGB(0, 0, 0), 255);
+
+    DrawArtifactIcon(hdc, artifact, { 70.f, 210.f }, { 48, 48 });
+    
+    Utils::DrawTextFont(hdc, { 352.f, 178.f }, { 484, 20 },
+        std::format(L"{} 획득!", artifact.GetName()), RGB(255, 216, 0), FontType::DIALOG,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+
+    Utils::DrawTextFont(hdc, { 352.f, 202.f }, { 484, 20 },
+        L"효과: " + effect, RGB(255, 255, 255), FontType::DIALOG,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+
+    Utils::DrawTextFont(hdc, { 352.f, 226.f }, { 484, 20 },
+        L"설명: " + artifact.GetDescription(), RGB(255, 255, 255), FontType::DIALOG,
+        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+
+    Utils::DrawTextFont(hdc, { 554.f, 252.f }, { 80, 20 },
+        L"[Enter]", RGB(128, 128, 128), FontType::SUBTITLE,
+        DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+}
+}
+
+void StageUI::DrawArtifactIcon(HDC hdc, const Artifact& artifact, Vec2 pos, Vec2 size)
+{
+    Texture* icon = GET_SINGLE(ResourceManager)->GetTexture(artifact.GetIconKey());
+    
+    if (icon != nullptr)
+        Utils::DrawTexture(hdc, icon, pos, size);
 }
 
 

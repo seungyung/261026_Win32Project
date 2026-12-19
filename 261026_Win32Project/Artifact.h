@@ -3,8 +3,11 @@
 struct Status;
 
 struct ArtifactContext {
-    int currentHp = 0;
-    int maxHp = 0;
+    float currentHp = 0.f;
+    float maxHp = 0.f;
+    float enemyHp = 0.f;
+    float enemyMaxHp = 0.f;
+    bool lastPatternNoHit = false;
     int enemyCount = 0;
     bool isBossRoom = false;
 };
@@ -23,6 +26,7 @@ public:
     virtual void Apply(Status& stats) = 0;
     virtual void Remove(Status& stats) = 0;
 
+    virtual void OnAcquire(Status& stats) { Apply(stats); }
     virtual void UpdateCondition(Status& stats, const ArtifactContext& context)
     {
     }
@@ -40,6 +44,11 @@ public:
     const wstring& GetDescription() const
     {
         return m_description;
+    }
+    
+    wstring GetIconKey() const
+    {
+        return std::format(L"Artifact_{}", m_id);
     }
 
 protected:

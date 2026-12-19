@@ -1,9 +1,12 @@
 ﻿#include "pch.h"
 #include "RestScene.h"
 #include "MapManager.h"
+#include "SoundManager.h"
 
 void RestScene::Init()
 {
+    GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\BGM\\BGM_Rest.ogg");
+
     SetHighResolution(true);
 
     m_state = RestState::Ready;
@@ -49,7 +52,7 @@ void RestScene::OnRender(HDC hdc)
 
     const Status& stats = GET_SINGLE(MapManager)->GetPlayerStats();
 
-    StageUI::DrawStatusBar(hdc, stats.hp, stats.maxHp);
+    StageUI::DrawStatusBar(hdc, static_cast<int>(std::ceil(stats.hp)), stats.GetMaxHp());
 
     DrawFooter(hdc);
 }
@@ -82,7 +85,10 @@ void RestScene::HandleInput()
 
 void RestScene::HandleReadyInput()
 {
+    int previousIndex = m_selectedIndex;
     StageUI::MoveChoice(m_selectedIndex, OPTION_COUNT);
+    if (previousIndex != m_selectedIndex)
+        GET_SINGLE(SoundManager)->Play("UI_Move");
 
     // 결정 키를 누르지 않았다면 선택 상태 유지
     if (!GET_KEYDOWN(Key::ENTER))
@@ -91,13 +97,17 @@ void RestScene::HandleReadyInput()
     // 휴식을 선택했다면 체력 회복 후 결과 대사 출력
     if (m_selectedIndex == 0)
     {
-        GET_SINGLE(MapManager)->RecoverPlayer();
+        MapManager* map = GET_SINGLE(MapManager);
+        float previousHp = map->GetPlayerStats().hp;
+        map->RecoverPlayer();
+        GET_SINGLE(SoundManager)->Play(map->GetPlayerStats().hp > previousHp ? "Player_Heal" : "UI_Confirm");
 
         m_typer.Start(REST_LINES);
     }
     // 떠나기를 선택했다면 체력 회복 없이 결과 대사 출력
     else
     {
+        GET_SINGLE(SoundManager)->Play("UI_Confirm");
         m_typer.Start(LEAVE_LINES);
     }
 
@@ -109,6 +119,7 @@ void RestScene::HandleRestedInput()
     // 결과 대사를 확인하고 Enter를 누르면 현재 스테이지 종료
     if (GET_KEYDOWN(Key::ENTER))
     {
+        GET_SINGLE(SoundManager)->Play("UI_Confirm");
         GET_SINGLE(MapManager)->CompleteStage();
     }
 }

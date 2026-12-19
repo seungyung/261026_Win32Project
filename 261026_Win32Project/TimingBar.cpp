@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "SoundManager.h"
 #include "TimingBar.h"
 
 using std::fabs;
@@ -11,6 +12,12 @@ void TimingBar::Update()
 		if (GET_KEYDOWN(Key::ENTER))
 		{
 			m_accuracy = 1.f - fabs(m_progress) / HALF;
+			GET_SINGLE(SoundManager)->Play("Battle_AttackSwing", 0.45f);
+			if (m_accuracy >= 0.f)
+			{
+				bool perfect = fabs(m_progress) <= TARGET_SIZE.x * 0.5f;
+				GET_SINGLE(SoundManager)->Play(perfect ? "Battle_AttackPerfect" : "Battle_AttackHit");
+			}
 			m_done = true;
 		}
 		else if (m_progress > HALF)

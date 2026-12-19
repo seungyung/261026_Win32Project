@@ -150,6 +150,7 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Animator.h" />
     <ClInclude Include="Artifact.h" />
+    <ClInclude Include="FadeEffect.h" />
     <ClInclude Include="Inventory.h" />
     <ClInclude Include="BattleSettings.h" />
     <ClInclude Include="Berserker.h" />
@@ -239,6 +240,7 @@
     <ClCompile Include="Choice.cpp" />
     <ClCompile Include="ConditionalStatArtifact.cpp" />
     <ClCompile Include="Dagger.cpp" />
+    <ClCompile Include="FadeEffect.cpp" />
     <ClCompile Include="Food.cpp" />
     <ClCompile Include="GlassCannon.cpp" />
     <ClCompile Include="Bullet.cpp" />
@@ -295,6 +297,9 @@
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Window.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

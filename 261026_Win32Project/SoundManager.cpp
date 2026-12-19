@@ -25,10 +25,26 @@ std::string SoundManager::ToFullPath(const std::wstring& relativePath)
 
 void SoundManager::RegisterSound()
 {
-    //Load("bgm", L"Sound\\Farm_BGM.mp3", false, 3);
-    //// 동시에 3개까지
-    //Load("shoot", L"Sound\\PlayerShoot.mp3", false, 3);
-
+    Load("Battle_AttackHit", L"Sound\\SFX\\Battle\\Battle_AttackHit.wav");
+    Load("Battle_AttackMiss", L"Sound\\SFX\\Battle\\Battle_AttackMiss.wav");
+    Load("Battle_AttackPerfect", L"Sound\\SFX\\Battle\\Battle_AttackPerfect.wav");
+    Load("Battle_AttackStart", L"Sound\\SFX\\Battle\\Battle_AttackStart.wav");
+    Load("Battle_AttackSwing", L"Sound\\SFX\\Battle\\Battle_AttackSwing.wav");
+    Load("Battle_DefendEnd", L"Sound\\SFX\\Battle\\Battle_DefendEnd.wav");
+    Load("Battle_DefendStart", L"Sound\\SFX\\Battle\\Battle_DefendStart.wav");
+    Load("Enemy_AttackReady", L"Sound\\SFX\\Enemy\\Enemy_AttackReady.wav");
+    Load("Enemy_Death", L"Sound\\SFX\\Enemy\\Enemy_Death.wav");
+    Load("Enemy_Shoot", L"Sound\\SFX\\Enemy\\Enemy_Shoot.wav");
+    Load("Enemy_Warning", L"Sound\\SFX\\Enemy\\Enemy_Warning.wav");
+    Load("Player_Damage", L"Sound\\SFX\\Player\\Player_Damage.wav");
+    Load("Player_Death", L"Sound\\SFX\\Player\\Player_Death.wav");
+    Load("Player_Heal", L"Sound\\SFX\\Player\\Player_Heal.wav");
+    Load("Stage_BattleStart", L"Sound\\SFX\\Stage\\Stage_BattleStart.wav");
+    Load("Stage_GameOver", L"Sound\\SFX\\Stage\\Stage_GameOver.wav");
+    Load("Stage_Victory", L"Sound\\SFX\\Stage\\Stage_Victory.wav");
+    Load("UI_Confirm", L"Sound\\SFX\\UI\\UI_Confirm.wav");
+    Load("UI_GameStart", L"Sound\\SFX\\UI\\UI_GameStart.wav");
+    Load("UI_Move", L"Sound\\SFX\\UI\\UI_Move.wav");
 }
 
 void SoundManager::Init()

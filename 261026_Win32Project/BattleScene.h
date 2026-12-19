@@ -49,6 +49,8 @@ private:
 	//Player
 	Player* m_player;
 	int m_lastDamage;
+	int m_hitsAtPatternStart = 0;
+	bool m_lastPatternNoHit = false;
 
 	//UI
 	MainBoxUI* m_mainBox;

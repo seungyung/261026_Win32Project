@@ -12,9 +12,14 @@ public:
 	void FailRun();
 
 	const Artifact* ClaimReward();
+	Status GetAttackStats(const ArtifactContext& context) const;
 	const Status& GetPlayerStats() const { return m_playerStats; }
-	void SavePlayerHp(int hp) { m_playerStats.hp = hp; }
-	void RecoverPlayer() { m_playerStats.hp = m_playerStats.maxHp; }
+	void SavePlayerHp(float hp) { m_playerStats.hp = hp; }
+	void AddPlayerBaseStats(float atk, float def, int maxHp)
+	{
+		m_playerStats.AddBaseStats(atk, def, maxHp);
+	}
+	void RecoverPlayer() { m_playerStats.hp = m_playerStats.GetMaxHp(); }
 
 public:
 	const CycleConfig& GetCurrentCycleConfig() const;

@@ -9,12 +9,12 @@ Reduction::Reduction()
 
 void Reduction::Apply(Status& stats)
 {
-	stats.ChangeMaxHp(0, -10);
-	stats.def *= 1.2f;
+	stats.ScaleMaxHp(0.9);
+	stats.ScaleDef(1.2f);
 }
 
 void Reduction::Remove(Status& stats)
 {
-	stats.ChangeMaxHp(0, 10);
-	stats.def /= 1.2f;
+	stats.ScaleMaxHp(1.f / 0.9);
+	stats.ScaleDef(1.f / 1.2f);
 }

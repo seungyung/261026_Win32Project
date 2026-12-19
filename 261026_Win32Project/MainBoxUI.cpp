@@ -1,4 +1,5 @@
 #include "MainBoxUI.h"
+#include "SoundManager.h"
 #include "ResourceManager.h"
 
 using std::min;
@@ -37,6 +38,7 @@ void MainBoxUI::ConfirmChoice()
 	Choice choice = m_choices[m_selectChoice];
 	if (choice.GetName().empty()) return;
 
+	GET_SINGLE(SoundManager)->Play("UI_Confirm", 0.5f);
 	choice.Confirm();
 }
 
@@ -138,6 +140,8 @@ void MainBoxUI::MoveChoice(Vec2 dir)
 	if (m_choices[idx].GetName().empty())
 		return;
 	
+	if (idx != m_selectChoice)
+		GET_SINGLE(SoundManager)->Play("UI_Move");
 	m_selectChoicePointer = next;
 	m_selectChoice = idx;
 }

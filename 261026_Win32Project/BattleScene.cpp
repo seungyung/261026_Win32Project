@@ -13,6 +13,7 @@
 #include "Inventory.h"
 #include "IEatable.h"
 #include "MapManager.h"
+#include "SoundManager.h"
 #include "EnemyType.h"
 #include "Food.h"
 #include "InventoryManager.h"
@@ -28,7 +29,16 @@ using std::round;
 
 void BattleScene::Init()
 {
+	const StageType stageType = GET_SINGLE(MapManager)->GetCurrentStage().type;
+	const bool isBoss = stageType == StageType::MiniBoss || stageType == StageType::Boss;
+	GET_SINGLE(SoundManager)->PlayBGM(isBoss
+	    ? L"Sound\\BGM\\BGM_Boss.ogg"
+	    : L"Sound\\BGM\\BGM_Battle.ogg");
+
 	m_phaseTime = 0.f;
+	m_phase = BattlePhase::ActionMenu;
+	GET_SINGLE(SoundManager)->Play("Stage_BattleStart", 0.6f);
+	m_lastPatternNoHit = false;
 	m_attack = nullptr;
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Bullet, true);
 
@@ -118,6 +128,9 @@ void BattleScene::OnUpdate()
 			ChangePhase(BattlePhase::ActionMenu);
 		break;
 	case BattlePhase::Win:
+		if (GET_KEYDOWN(Key::ENTER))
+			GET_SINGLE(MapManager)->CompleteStage();
+		break;
 	case BattlePhase::GameOver:
 		if (GET_KEYDOWN(Key::ENTER))
 			GET_SINGLE(SceneManager)->LoadScene(L"Title");
@@ -131,12 +144,23 @@ void BattleScene::ApplyPlayerAttack()
 	if (accuracy < 0.f)
 	{
 		m_lastDamage = -1;
+		GET_SINGLE(SoundManager)->Play("Battle_AttackMiss");
 		return;
 	}
-	int raw = (m_player->GetAtk() - m_enemy->GetDef() * accuracy);
-	m_lastDamage = max(1, (int)round(raw));
+	ArtifactContext context;
+	context.currentHp = m_player->GetHp();
+	context.maxHp = m_player->GetMaxHp();
+	context.enemyHp = m_enemy->GetHp();
+	context.enemyMaxHp = m_enemy->GetMaxHp();
+	context.lastPatternNoHit = m_lastPatternNoHit;
+
+	const Status stats = GET_SINGLE(MapManager)->GetAttackStats(context);
+	float raw = stats.GetAtk() - m_enemy->GetDef() * accuracy;
+	m_lastDamage = max(1, (int)round(raw)) * stats.damageMultiplier;
 	//´ë¹ÌÁö ÆÇÁ¤¤¤
 	m_enemy->TakeDamage(m_lastDamage);
+	if (m_enemy->IsDead())
+		GET_SINGLE(SoundManager)->Play("Enemy_Death");
 }
 
 void BattleScene::ExitPhase(BattlePhase prev)
@@ -153,6 +177,7 @@ void BattleScene::ExitPhase(BattlePhase prev)
 		m_enemyHpBar->SetActive(false);
 		break;
 	case BattlePhase::Defend:
+		m_lastPatternNoHit = m_attack && m_player->GetHitCount() == m_hitsAtPatternStart;
 		if (m_attack)
 			m_attack->End();
 		m_attack = nullptr;
@@ -168,6 +193,8 @@ void BattleScene::ChangePhase(BattlePhase next)
 {
 	m_phaseTime = 0.f;
 	ExitPhase(m_phase);
+	if (m_phase == BattlePhase::Defend && next == BattlePhase::ActionMenu)
+		GET_SINGLE(SoundManager)->Play("Battle_DefendEnd");
 	m_phase = next;
 
 	switch (next)
@@ -180,6 +207,7 @@ void BattleScene::ChangePhase(BattlePhase next)
 		break;
 	case BattlePhase::ChoiceMenu:
 		DeselectButton();
+		GET_SINGLE(SoundManager)->Play("UI_Confirm");
 		m_mainBox->SelectFirstChoice();
 		break;
 	case BattlePhase::Attack:
@@ -188,6 +216,7 @@ void BattleScene::ChangePhase(BattlePhase next)
 
 		m_actionCommand->SetActive(true);
 		m_actionCommand->Start();
+		GET_SINGLE(SoundManager)->Play("Battle_AttackStart");
 		break;
 	case BattlePhase::AttackResult:
 		AllButtonSetActive(false);
@@ -198,9 +227,13 @@ void BattleScene::ChangePhase(BattlePhase next)
 		break;
 	case BattlePhase::BoxResize:
 		m_attack = m_enemy->NextAttack();
+		if (m_attack)
+			GET_SINGLE(SoundManager)->Play("Enemy_AttackReady");
 		m_mainBox->SetTarget(Layout::DEFEND_BOX_POS, m_attack ? m_attack->GetBoxSize() : Layout::DEFEND_BOX_SIZE);
 		break;
 	case BattlePhase::Defend:
+		m_hitsAtPatternStart = m_player->GetHitCount();
+		GET_SINGLE(SoundManager)->Play("Battle_DefendStart");
 		AllButtonSetActive(false);
 		m_mainBox->RemoveTextAll();
 
@@ -210,7 +243,17 @@ void BattleScene::ChangePhase(BattlePhase next)
 			m_attack->Start({ this, m_mainBox, m_player, m_enemy });
 		break;
 	case BattlePhase::Win:
+	{
+		MapManager* map = GET_SINGLE(MapManager);
+		map->SavePlayerHp(m_player->GetHp());
+		GET_SINGLE(SoundManager)->Play("Stage_Victory");
+		const Artifact* reward = map->ClaimReward();
+		m_player->SetStats(map->GetPlayerStats());
+		m_mainBox->SetChoiceResult(reward ? format(L"{} È¹µæ!  [Enter]", reward->GetName()) : L"½Â¸®!  [Enter]");
+		break;
+	}
 	case BattlePhase::GameOver:
+		GET_SINGLE(SoundManager)->Play("Stage_GameOver", 0.65f);
 		break;
 	}
 }
@@ -229,6 +272,8 @@ void BattleScene::DeselectButton()
 void BattleScene::SelectButton(int idx)
 {
 	idx = clamp(idx, 0, Layout::BUTTON_COUNT - 1);
+	if (idx != m_btnSelectedIdx)
+		GET_SINGLE(SoundManager)->Play("UI_Move");
 
 	m_buttons[m_btnSelectedIdx]->Deselect();
 	m_btnSelectedIdx = idx;
@@ -244,6 +289,7 @@ void BattleScene::GenerateObject()
 void BattleScene::GeneratePlayer()
 {
 	m_player = AddObject<Player>(Layer::Player);
+	m_player->SetStats(GET_SINGLE(MapManager)->GetPlayerStats());
 	m_player->SetPos(Layout::DEFAULT_PLAYER_POS);
 	m_player->SetSize(Layout::DEFAULT_PLAYER_SIZE);
 	
@@ -311,7 +357,10 @@ array<Choice, Layout::CHOICE_COUNT> BattleScene::BuildBagChoice()
 		IEatable& eatable = *elements[i];
 		auto onConfirm = [this, &eatable, &inventory, i]()
 			{
+				float previousHp = m_player->GetHp();
 				eatable.Eat(*m_player);
+				if (m_player->GetHp() > previousHp)
+					GET_SINGLE(SoundManager)->Play("Player_Heal");
 				m_mainBox->SetChoices({});
 				m_mainBox->SetChoiceResult(format(L"HP°¡ {} È¸º¹µÇ¾ú´Ù!", eatable.GetHealAmount()));
 				inventory.RemoveElement(i);

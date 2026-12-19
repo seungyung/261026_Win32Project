@@ -181,6 +181,9 @@
     <ClCompile Include="InventoryManager.cpp">
       <Filter>KSY\Inventory</Filter>
     </ClCompile>
+    <ClCompile Include="FadeEffect.cpp">
+      <Filter>Game\KDS\FadeEffect</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="261026_Win32Project.h" />
@@ -413,6 +416,9 @@
     <ClInclude Include="InventoryManager.h">
       <Filter>KSY\Inventory</Filter>
     </ClInclude>
+    <ClInclude Include="FadeEffect.h">
+      <Filter>Game\KDS\FadeEffect</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="261026_Win32Project.rc" />
@@ -532,6 +538,9 @@
     </Filter>
     <Filter Include="KSY\Inventory\Food">
       <UniqueIdentifier>{b3ff3250-2dea-45f1-aeee-3b5335262ab2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\KDS\FadeEffect">
+      <UniqueIdentifier>{1D286AAF-EA2C-47DB-BBA6-8229584E3587}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

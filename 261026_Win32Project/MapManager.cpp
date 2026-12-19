@@ -3,6 +3,7 @@
 #include "MapGenerator.h"
 #include "SceneManager.h"
 #include "Dagger.h"
+#include "Berserker.h"
 #include "GlassCannon.h"
 #include "Reduction.h"
 #include "SecondHeart.h"
@@ -16,6 +17,9 @@ void MapManager::StartRun()
 	m_rewardPool.push_back(std::make_unique<Dagger>());
 	m_rewardPool.push_back(std::make_unique<GlassCannon>());
 	m_rewardPool.push_back(std::make_unique<SecondHeart>());
+	m_rewardPool.push_back(std::make_unique<Berserker>());
+	m_rewardPool.push_back(std::make_unique<ProGamer>());
+	m_rewardPool.push_back(std::make_unique<FinalStrike>());
 	MapGenerator::Shuffle(m_rewardPool);
 
 	m_cycleConfigs = CreateCycleConfigs();
@@ -47,11 +51,19 @@ const Artifact* MapManager::ClaimReward()
 	m_rewardPool.pop_back();
 	
 	Artifact* artifact = m_artifacts.back().get();
-	artifact->Apply(m_playerStats);
+	artifact->OnAcquire(m_playerStats);
 	
 	stage.rewardClaimed = true;
 	
 	return artifact;
+}
+
+Status MapManager::GetAttackStats(const ArtifactContext& context) const
+{
+	Status stats = m_playerStats;
+	for (const auto& artifact : m_artifacts)
+		artifact->UpdateCondition(stats, context);
+	return stats;
 }
 
 void MapManager::CompleteStage()

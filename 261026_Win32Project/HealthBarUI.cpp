@@ -40,7 +40,7 @@ void HealthBarUI::Render(HDC hdc)
 
 	if (m_showText)
 	{
-		wstring hpInfo = format(L"{} / {}", hp, maxHp);
+		wstring hpInfo = format(L"{:.0f} / {:.0f}", std::ceil(hp), maxHp);
 		// HP bar right side: "20 / 20"
 		Vec2 infoPos = { right + Layout::HPBAR_TEXT_GAP, pos.y - Layout::HPBAR_TEXT_SIZE.y / 2.f };
 		Utils::DrawTextColor(hdc, infoPos, hpInfo, Colors::White);

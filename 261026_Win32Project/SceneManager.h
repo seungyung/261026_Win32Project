@@ -1,6 +1,7 @@
 ﻿#pragma once
 //class Scene; // 클래스 전방선언
 #include "Scene.h"
+#include "FadeEffect.h"
 template<typename T>
 concept SceneType = std::is_convertible_v<T*, Scene*>;
 class SceneManager
@@ -18,6 +19,13 @@ public:
 public:
 	void LoadScene(const wstring& sceneName);
 	Scene* GetCurScene() const { return m_curScene; }
+	
+	bool IsTransitioning() const { return m_isTransitioning; }
+
+private:
+	void ChangeSceneWithFade(Scene* targetScene);
+	void UpdateFade(float deltaTime);
+	void RenderFade(HDC hdc, int width, int height);
 private:
 	template<SceneType T>
 	void RegisterScene(const wstring& sceneName)
@@ -36,6 +44,15 @@ private:
 	// 역할: Scene들을 모아서 관리
 	// 씬 전환, 등록
 	// unordered_map
+	
+private:
+	FadeEffect m_fadeEffect;
+
+	// 페이드 아웃이 끝나면 넘어갈 씬
+	Scene* m_pendingScene = nullptr;
+
+	bool m_isTransitioning = false;
+	bool m_isFadeOut = false;
 
 };
 
