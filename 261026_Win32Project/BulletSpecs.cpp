@@ -3,12 +3,13 @@
 #include "AccelMotion.h"
 
 using std::make_shared;
+using std::shared_ptr;
 
 namespace BulletSpecs
 {
-	BulletSpecPtr Spear()
+	shared_ptr<const BulletSpec> Spear()
 	{
-		static BulletSpecPtr spec = [] {
+		static shared_ptr<const BulletSpec> spec = [] {
 			auto s = make_shared<BulletSpec>(BulletDesc{
 				.textureKey = L"Bullet_Spear",
 				.size = { 32.f, 8.f },

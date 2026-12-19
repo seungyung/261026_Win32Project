@@ -127,7 +127,8 @@ void Bullet::Render(HDC hdc)
 
 void Bullet::Draw(HDC hdc) const
 {
-	Utils::DrawTextureRotated(hdc, m_spec.GetTexture(), GetPos(), GetSize(), GetAngle());
+	Texture* texture = m_texture != nullptr ? m_texture : m_spec.GetTexture();
+	Utils::DrawTextureRotated(hdc, texture, GetPos(), GetSize(), GetAngle());
 }
 
 void Bullet::OnCollisionEnter(Collider* other)

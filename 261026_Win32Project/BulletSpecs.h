@@ -1,7 +1,9 @@
 #pragma once
 #include "BulletSpec.h"
 
+using std::shared_ptr;
+
 namespace BulletSpecs
 {
-	BulletSpecPtr Spear();
+	shared_ptr<const BulletSpec> Spear();
 }
